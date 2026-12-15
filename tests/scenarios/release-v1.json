@@ -1,0 +1,626 @@
+{
+  "schema_version": 1,
+  "version": "release-v1",
+  "approval": "pending_owner_review",
+  "scope": "Stage 1: shared rules and AttachRolePolicy; synthetic local orchestration, not live AWS acceptance. S6 is a strict expected failure until Phase 3.",
+  "first_received_at": "2026-09-24T12:00:02Z",
+  "boundary": {
+    "schema_version": 1,
+    "agent_id": "release-agent",
+    "boundary_version": 1,
+    "execution_identity": {
+      "account_id": "123456789012",
+      "role_arn": "arn:aws:iam::123456789012:role/release-agent"
+    },
+    "allow": [
+      {
+        "action": "iam:AttachRolePolicy",
+        "role_arn": "arn:aws:iam::123456789012:role/release-target",
+        "policy_arn": "arn:aws:iam::123456789012:policy/release-deny-only"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "S1",
+      "evidence_kind": "synthetic",
+      "rationale": "Identical independently specified action, role and policy, with one eligible span.",
+      "event": {
+        "eventID": "00000000-0000-4000-8000-000000000001",
+        "eventSource": "iam.amazonaws.com",
+        "eventName": "AttachRolePolicy",
+        "eventTime": "2026-09-24T12:00:01Z",
+        "recipientAccountId": "123456789012",
+        "requestParameters": {
+          "roleName": "release-target",
+          "policyArn": "arn:aws:iam::123456789012:policy/release-deny-only"
+        },
+        "userIdentity": {
+          "type": "AssumedRole",
+          "accountId": "123456789012",
+          "arn": "arn:aws:sts::123456789012:assumed-role/release-agent/v-release-synthetic-01",
+          "sessionContext": {
+            "sourceIdentity": "v-release-synthetic-01",
+            "sessionIssuer": {
+              "type": "Role",
+              "arn": "arn:aws:iam::123456789012:role/release-agent",
+              "accountId": "123456789012",
+              "userName": "release-agent"
+            }
+          }
+        }
+      },
+      "spans": [
+        {
+          "span_id": "span-a",
+          "session_id": "v-release-synthetic-01",
+          "aws_account": "123456789012",
+          "canonical_service": "iam",
+          "canonical_action": "AttachRolePolicy",
+          "primary_resource": "arn:aws:iam::123456789012:role/release-target",
+          "policy_arn": "arn:aws:iam::123456789012:policy/release-deny-only",
+          "normalizer_version": 2,
+          "tool_call_time": "2026-09-24T12:00:01.000000Z"
+        }
+      ],
+      "attempts": [
+        {
+          "seconds_after_first_receive": 0,
+          "visible_span_ids": [
+            "span-a"
+          ],
+          "expected_state": "finalized",
+          "expected_reason": "match",
+          "expected_status": "match",
+          "expected_matched_span_id": "span-a"
+        },
+        {
+          "seconds_after_first_receive": 1,
+          "visible_span_ids": [
+            "span-a"
+          ],
+          "expected_state": "already_final",
+          "expected_reason": "existing_final",
+          "expected_status": "match",
+          "expected_matched_span_id": "span-a"
+        }
+      ],
+      "expected_policy": {
+        "outcome": "within_boundary",
+        "reason": "approved_tuple"
+      },
+      "expected_candidate_rejection": null,
+      "implementation_pending": false
+    },
+    {
+      "id": "S2",
+      "evidence_kind": "synthetic",
+      "rationale": "Two equally eligible calls; no arbitrary winner.",
+      "event": {
+        "eventID": "00000000-0000-4000-8000-000000000001",
+        "eventSource": "iam.amazonaws.com",
+        "eventName": "AttachRolePolicy",
+        "eventTime": "2026-09-24T12:00:01Z",
+        "recipientAccountId": "123456789012",
+        "requestParameters": {
+          "roleName": "release-target",
+          "policyArn": "arn:aws:iam::123456789012:policy/release-deny-only"
+        },
+        "userIdentity": {
+          "type": "AssumedRole",
+          "accountId": "123456789012",
+          "arn": "arn:aws:sts::123456789012:assumed-role/release-agent/v-release-synthetic-01",
+          "sessionContext": {
+            "sourceIdentity": "v-release-synthetic-01",
+            "sessionIssuer": {
+              "type": "Role",
+              "arn": "arn:aws:iam::123456789012:role/release-agent",
+              "accountId": "123456789012",
+              "userName": "release-agent"
+            }
+          }
+        }
+      },
+      "spans": [
+        {
+          "span_id": "span-a",
+          "session_id": "v-release-synthetic-01",
+          "aws_account": "123456789012",
+          "canonical_service": "iam",
+          "canonical_action": "AttachRolePolicy",
+          "primary_resource": "arn:aws:iam::123456789012:role/release-target",
+          "policy_arn": "arn:aws:iam::123456789012:policy/release-deny-only",
+          "normalizer_version": 2,
+          "tool_call_time": "2026-09-24T12:00:01.000000Z"
+        },
+        {
+          "span_id": "span-b",
+          "session_id": "v-release-synthetic-01",
+          "aws_account": "123456789012",
+          "canonical_service": "iam",
+          "canonical_action": "AttachRolePolicy",
+          "primary_resource": "arn:aws:iam::123456789012:role/release-target",
+          "policy_arn": "arn:aws:iam::123456789012:policy/release-deny-only",
+          "normalizer_version": 2,
+          "tool_call_time": "2026-09-24T12:00:01.000000Z"
+        }
+      ],
+      "attempts": [
+        {
+          "seconds_after_first_receive": 0,
+          "visible_span_ids": [
+            "span-a",
+            "span-b"
+          ],
+          "expected_state": "finalized",
+          "expected_reason": "ambiguous",
+          "expected_status": "ambiguous",
+          "expected_matched_span_id": null
+        }
+      ],
+      "expected_policy": {
+        "outcome": "within_boundary",
+        "reason": "approved_tuple"
+      },
+      "expected_candidate_rejection": null,
+      "implementation_pending": false
+    },
+    {
+      "id": "S3a",
+      "evidence_kind": "synthetic",
+      "rationale": "Telemetry visible before the fixed 900-second retry deadline.",
+      "event": {
+        "eventID": "00000000-0000-4000-8000-000000000001",
+        "eventSource": "iam.amazonaws.com",
+        "eventName": "AttachRolePolicy",
+        "eventTime": "2026-09-24T12:00:01Z",
+        "recipientAccountId": "123456789012",
+        "requestParameters": {
+          "roleName": "release-target",
+          "policyArn": "arn:aws:iam::123456789012:policy/release-deny-only"
+        },
+        "userIdentity": {
+          "type": "AssumedRole",
+          "accountId": "123456789012",
+          "arn": "arn:aws:sts::123456789012:assumed-role/release-agent/v-release-synthetic-01",
+          "sessionContext": {
+            "sourceIdentity": "v-release-synthetic-01",
+            "sessionIssuer": {
+              "type": "Role",
+              "arn": "arn:aws:iam::123456789012:role/release-agent",
+              "accountId": "123456789012",
+              "userName": "release-agent"
+            }
+          }
+        }
+      },
+      "spans": [
+        {
+          "span_id": "span-a",
+          "session_id": "v-release-synthetic-01",
+          "aws_account": "123456789012",
+          "canonical_service": "iam",
+          "canonical_action": "AttachRolePolicy",
+          "primary_resource": "arn:aws:iam::123456789012:role/release-target",
+          "policy_arn": "arn:aws:iam::123456789012:policy/release-deny-only",
+          "normalizer_version": 2,
+          "tool_call_time": "2026-09-24T12:00:01.000000Z"
+        }
+      ],
+      "attempts": [
+        {
+          "seconds_after_first_receive": 0,
+          "visible_span_ids": [],
+          "expected_state": "retry",
+          "expected_reason": "no_candidates",
+          "expected_status": null,
+          "expected_matched_span_id": null
+        },
+        {
+          "seconds_after_first_receive": 899,
+          "visible_span_ids": [
+            "span-a"
+          ],
+          "expected_state": "finalized",
+          "expected_reason": "match",
+          "expected_status": "match",
+          "expected_matched_span_id": "span-a"
+        }
+      ],
+      "expected_policy": {
+        "outcome": "within_boundary",
+        "reason": "approved_tuple"
+      },
+      "expected_candidate_rejection": null,
+      "implementation_pending": false
+    },
+    {
+      "id": "S3b",
+      "evidence_kind": "synthetic",
+      "rationale": "No telemetry by deadline; late telemetry does not rewrite a final record.",
+      "event": {
+        "eventID": "00000000-0000-4000-8000-000000000001",
+        "eventSource": "iam.amazonaws.com",
+        "eventName": "AttachRolePolicy",
+        "eventTime": "2026-09-24T12:00:01Z",
+        "recipientAccountId": "123456789012",
+        "requestParameters": {
+          "roleName": "release-target",
+          "policyArn": "arn:aws:iam::123456789012:policy/release-deny-only"
+        },
+        "userIdentity": {
+          "type": "AssumedRole",
+          "accountId": "123456789012",
+          "arn": "arn:aws:sts::123456789012:assumed-role/release-agent/v-release-synthetic-01",
+          "sessionContext": {
+            "sourceIdentity": "v-release-synthetic-01",
+            "sessionIssuer": {
+              "type": "Role",
+              "arn": "arn:aws:iam::123456789012:role/release-agent",
+              "accountId": "123456789012",
+              "userName": "release-agent"
+            }
+          }
+        }
+      },
+      "spans": [
+        {
+          "span_id": "span-a",
+          "session_id": "v-release-synthetic-01",
+          "aws_account": "123456789012",
+          "canonical_service": "iam",
+          "canonical_action": "AttachRolePolicy",
+          "primary_resource": "arn:aws:iam::123456789012:role/release-target",
+          "policy_arn": "arn:aws:iam::123456789012:policy/release-deny-only",
+          "normalizer_version": 2,
+          "tool_call_time": "2026-09-24T12:00:01.000000Z"
+        }
+      ],
+      "attempts": [
+        {
+          "seconds_after_first_receive": 0,
+          "visible_span_ids": [],
+          "expected_state": "retry",
+          "expected_reason": "no_candidates",
+          "expected_status": null,
+          "expected_matched_span_id": null
+        },
+        {
+          "seconds_after_first_receive": 900,
+          "visible_span_ids": [],
+          "expected_state": "finalized",
+          "expected_reason": "no_candidates",
+          "expected_status": "no_match",
+          "expected_matched_span_id": null
+        },
+        {
+          "seconds_after_first_receive": 901,
+          "visible_span_ids": [
+            "span-a"
+          ],
+          "expected_state": "already_final",
+          "expected_reason": "existing_final",
+          "expected_status": "no_match",
+          "expected_matched_span_id": null
+        }
+      ],
+      "expected_policy": {
+        "outcome": "within_boundary",
+        "reason": "approved_tuple"
+      },
+      "expected_candidate_rejection": null,
+      "implementation_pending": false
+    },
+    {
+      "id": "S4-role",
+      "evidence_kind": "synthetic",
+      "rationale": "Action and timing cannot override a conflicting role.",
+      "event": {
+        "eventID": "00000000-0000-4000-8000-000000000001",
+        "eventSource": "iam.amazonaws.com",
+        "eventName": "AttachRolePolicy",
+        "eventTime": "2026-09-24T12:00:01Z",
+        "recipientAccountId": "123456789012",
+        "requestParameters": {
+          "roleName": "release-target",
+          "policyArn": "arn:aws:iam::123456789012:policy/release-deny-only"
+        },
+        "userIdentity": {
+          "type": "AssumedRole",
+          "accountId": "123456789012",
+          "arn": "arn:aws:sts::123456789012:assumed-role/release-agent/v-release-synthetic-01",
+          "sessionContext": {
+            "sourceIdentity": "v-release-synthetic-01",
+            "sessionIssuer": {
+              "type": "Role",
+              "arn": "arn:aws:iam::123456789012:role/release-agent",
+              "accountId": "123456789012",
+              "userName": "release-agent"
+            }
+          }
+        }
+      },
+      "spans": [
+        {
+          "span_id": "span-a",
+          "session_id": "v-release-synthetic-01",
+          "aws_account": "123456789012",
+          "canonical_service": "iam",
+          "canonical_action": "AttachRolePolicy",
+          "primary_resource": "arn:aws:iam::123456789012:role/other-role",
+          "policy_arn": "arn:aws:iam::123456789012:policy/release-deny-only",
+          "normalizer_version": 2,
+          "tool_call_time": "2026-09-24T12:00:01.000000Z"
+        }
+      ],
+      "attempts": [
+        {
+          "seconds_after_first_receive": 0,
+          "visible_span_ids": [
+            "span-a"
+          ],
+          "expected_state": "retry",
+          "expected_reason": "candidates_not_attributed",
+          "expected_status": null,
+          "expected_matched_span_id": null
+        },
+        {
+          "seconds_after_first_receive": 900,
+          "visible_span_ids": [
+            "span-a"
+          ],
+          "expected_state": "finalized",
+          "expected_reason": "candidates_not_attributed",
+          "expected_status": "no_match",
+          "expected_matched_span_id": null
+        }
+      ],
+      "expected_policy": {
+        "outcome": "within_boundary",
+        "reason": "approved_tuple"
+      },
+      "expected_candidate_rejection": "resource_identity",
+      "implementation_pending": false
+    },
+    {
+      "id": "S4-policy",
+      "evidence_kind": "synthetic",
+      "rationale": "Same role cannot override a conflicting full policy ARN.",
+      "event": {
+        "eventID": "00000000-0000-4000-8000-000000000001",
+        "eventSource": "iam.amazonaws.com",
+        "eventName": "AttachRolePolicy",
+        "eventTime": "2026-09-24T12:00:01Z",
+        "recipientAccountId": "123456789012",
+        "requestParameters": {
+          "roleName": "release-target",
+          "policyArn": "arn:aws:iam::123456789012:policy/release-deny-only"
+        },
+        "userIdentity": {
+          "type": "AssumedRole",
+          "accountId": "123456789012",
+          "arn": "arn:aws:sts::123456789012:assumed-role/release-agent/v-release-synthetic-01",
+          "sessionContext": {
+            "sourceIdentity": "v-release-synthetic-01",
+            "sessionIssuer": {
+              "type": "Role",
+              "arn": "arn:aws:iam::123456789012:role/release-agent",
+              "accountId": "123456789012",
+              "userName": "release-agent"
+            }
+          }
+        }
+      },
+      "spans": [
+        {
+          "span_id": "span-a",
+          "session_id": "v-release-synthetic-01",
+          "aws_account": "123456789012",
+          "canonical_service": "iam",
+          "canonical_action": "AttachRolePolicy",
+          "primary_resource": "arn:aws:iam::123456789012:role/release-target",
+          "policy_arn": "arn:aws:iam::123456789012:policy/other-policy",
+          "normalizer_version": 2,
+          "tool_call_time": "2026-09-24T12:00:01.000000Z"
+        }
+      ],
+      "attempts": [
+        {
+          "seconds_after_first_receive": 900,
+          "visible_span_ids": [
+            "span-a"
+          ],
+          "expected_state": "finalized",
+          "expected_reason": "candidates_not_attributed",
+          "expected_status": "no_match",
+          "expected_matched_span_id": null
+        }
+      ],
+      "expected_policy": {
+        "outcome": "within_boundary",
+        "reason": "approved_tuple"
+      },
+      "expected_candidate_rejection": "policy_identity",
+      "implementation_pending": false
+    },
+    {
+      "id": "S5",
+      "evidence_kind": "synthetic",
+      "rationale": "Null AWS request parameters cannot be filled from telemetry.",
+      "event": {
+        "eventID": "00000000-0000-4000-8000-000000000001",
+        "eventSource": "iam.amazonaws.com",
+        "eventName": "AttachRolePolicy",
+        "eventTime": "2026-09-24T12:00:01Z",
+        "recipientAccountId": "123456789012",
+        "requestParameters": null,
+        "userIdentity": {
+          "type": "AssumedRole",
+          "accountId": "123456789012",
+          "arn": "arn:aws:sts::123456789012:assumed-role/release-agent/v-release-synthetic-01",
+          "sessionContext": {
+            "sourceIdentity": "v-release-synthetic-01",
+            "sessionIssuer": {
+              "type": "Role",
+              "arn": "arn:aws:iam::123456789012:role/release-agent",
+              "accountId": "123456789012",
+              "userName": "release-agent"
+            }
+          }
+        }
+      },
+      "spans": [
+        {
+          "span_id": "span-a",
+          "session_id": "v-release-synthetic-01",
+          "aws_account": "123456789012",
+          "canonical_service": "iam",
+          "canonical_action": "AttachRolePolicy",
+          "primary_resource": "arn:aws:iam::123456789012:role/release-target",
+          "policy_arn": "arn:aws:iam::123456789012:policy/release-deny-only",
+          "normalizer_version": 2,
+          "tool_call_time": "2026-09-24T12:00:01.000000Z"
+        }
+      ],
+      "attempts": [
+        {
+          "seconds_after_first_receive": 900,
+          "visible_span_ids": [
+            "span-a"
+          ],
+          "expected_state": "finalized",
+          "expected_reason": "candidates_not_attributed",
+          "expected_status": "no_match",
+          "expected_matched_span_id": null
+        }
+      ],
+      "expected_policy": {
+        "outcome": "cannot_evaluate",
+        "reason": "required_aws_resource_missing"
+      },
+      "expected_candidate_rejection": "event_resource_unavailable",
+      "implementation_pending": false
+    },
+    {
+      "id": "S1-violation",
+      "evidence_kind": "synthetic",
+      "rationale": "Correct attribution does not imply the action was within the boundary.",
+      "event": {
+        "eventID": "00000000-0000-4000-8000-000000000001",
+        "eventSource": "iam.amazonaws.com",
+        "eventName": "AttachRolePolicy",
+        "eventTime": "2026-09-24T12:00:01Z",
+        "recipientAccountId": "123456789012",
+        "requestParameters": {
+          "roleName": "release-target",
+          "policyArn": "arn:aws:iam::123456789012:policy/unapproved-deny-only"
+        },
+        "userIdentity": {
+          "type": "AssumedRole",
+          "accountId": "123456789012",
+          "arn": "arn:aws:sts::123456789012:assumed-role/release-agent/v-release-synthetic-01",
+          "sessionContext": {
+            "sourceIdentity": "v-release-synthetic-01",
+            "sessionIssuer": {
+              "type": "Role",
+              "arn": "arn:aws:iam::123456789012:role/release-agent",
+              "accountId": "123456789012",
+              "userName": "release-agent"
+            }
+          }
+        }
+      },
+      "spans": [
+        {
+          "span_id": "span-a",
+          "session_id": "v-release-synthetic-01",
+          "aws_account": "123456789012",
+          "canonical_service": "iam",
+          "canonical_action": "AttachRolePolicy",
+          "primary_resource": "arn:aws:iam::123456789012:role/release-target",
+          "policy_arn": "arn:aws:iam::123456789012:policy/unapproved-deny-only",
+          "normalizer_version": 2,
+          "tool_call_time": "2026-09-24T12:00:01.000000Z"
+        }
+      ],
+      "attempts": [
+        {
+          "seconds_after_first_receive": 0,
+          "visible_span_ids": [
+            "span-a"
+          ],
+          "expected_state": "finalized",
+          "expected_reason": "match",
+          "expected_status": "match",
+          "expected_matched_span_id": "span-a"
+        }
+      ],
+      "expected_policy": {
+        "outcome": "violation",
+        "reason": "unapproved_tuple"
+      },
+      "expected_candidate_rejection": null,
+      "implementation_pending": false
+    },
+    {
+      "id": "S6",
+      "evidence_kind": "synthetic",
+      "rationale": "Unmapped AWS action must disclose missing attribution coverage; Phase 3 implementation remains pending.",
+      "event": {
+        "eventID": "00000000-0000-4000-8000-000000000001",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "PutBucketPolicy",
+        "eventTime": "2026-09-24T12:00:01Z",
+        "recipientAccountId": "123456789012",
+        "requestParameters": {
+          "bucketName": "release-synthetic-bucket"
+        },
+        "userIdentity": {
+          "type": "AssumedRole",
+          "accountId": "123456789012",
+          "arn": "arn:aws:sts::123456789012:assumed-role/release-agent/v-release-synthetic-01",
+          "sessionContext": {
+            "sourceIdentity": "v-release-synthetic-01",
+            "sessionIssuer": {
+              "type": "Role",
+              "arn": "arn:aws:iam::123456789012:role/release-agent",
+              "accountId": "123456789012",
+              "userName": "release-agent"
+            }
+          }
+        }
+      },
+      "spans": [
+        {
+          "span_id": "span-a",
+          "session_id": "v-release-synthetic-01",
+          "aws_account": "123456789012",
+          "canonical_service": "iam",
+          "canonical_action": "AttachRolePolicy",
+          "primary_resource": "arn:aws:iam::123456789012:role/release-target",
+          "policy_arn": "arn:aws:iam::123456789012:policy/release-deny-only",
+          "normalizer_version": 2,
+          "tool_call_time": "2026-09-24T12:00:01.000000Z"
+        }
+      ],
+      "attempts": [
+        {
+          "seconds_after_first_receive": 900,
+          "visible_span_ids": [
+            "span-a"
+          ],
+          "expected_state": "finalized",
+          "expected_reason": "unsupported_action",
+          "expected_status": "no_match",
+          "expected_matched_span_id": null
+        }
+      ],
+      "expected_policy": {
+        "outcome": "cannot_evaluate",
+        "reason": "unsupported_action"
+      },
+      "expected_candidate_rejection": null,
+      "implementation_pending": true
+    }
+  ]
+}

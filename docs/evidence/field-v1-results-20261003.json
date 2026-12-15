@@ -1,0 +1,476 @@
+{
+  "schema_version": 1,
+  "kind": "field-v1 measurement results (analysis of the read-only rescore; no AWS calls)",
+  "analyst": "Claude (independent of the harness implementation)",
+  "inputs": {
+    "frozen_scenarios": "tests/scenarios/field-v1.json",
+    "frozen_sha256": "ae5345cb753ff980f2ca615a14c7d2fb6589254fe8de2d42250bfbccbc3eefd2",
+    "rescore_journal": "build/acceptance/release-harness-b5897cf85b414614b86ea51a467172f2.json (local, owner-only)",
+    "rescore_journal_sha256": "546a1486047454daeeabf4cdeafece40ac0ca20b30605733aca8ce2a68de0b60",
+    "original_run": {
+      "git_commit": "75371469d439545876f76f0bb8fe55b34d93e788",
+      "journal": "release-harness-93cc557ea0994027b475cbba45508ef8.json",
+      "run_id": "93cc557ea0994027b475cbba45508ef8",
+      "sha256": "47afcdd40ac4d7d238691a37d835a08e26a7483585e4f009f056031a8a96803f"
+    },
+    "deployed_version": "v0.2.0 (live run 2026-10-03)"
+  },
+  "prediction_agreement": {
+    "fields": {
+      "agree": 132,
+      "disagree": 2
+    },
+    "disagreements": "Both are F9 (status, reason): non-agent S3 event retried toward the DLQ. Fixed in v0.2.1 (#73) and proven live on 2026-10-07 (docs/evidence/v0.2.1-deployment-20261006.json).",
+    "predicted_confident_wrong": [
+      "F6b-2"
+    ],
+    "unpredicted_confident_wrong": []
+  },
+  "correctness_totals": {
+    "correct_match": 17,
+    "abstained_truth_exists": 5,
+    "abstained_truth_null": 1,
+    "confident_wrong": 1,
+    "unresolved": 1
+  },
+  "abstentions": {
+    "required_fail_closed": [
+      "F8-S3",
+      "F8-IAM",
+      "F5-IAM (CloudTrail requestParameters null; second observation of this for denied AttachRolePolicy)"
+    ],
+    "time_window_weakness": [
+      "F3-2",
+      "F3b-2"
+    ],
+    "correct": [
+      "F6a-1"
+    ]
+  },
+  "latency_seconds": {
+    "match_excluding_F7": {
+      "n": 17,
+      "median": 13.4,
+      "max": 28.2
+    },
+    "F7_late_telemetry_match": 236.0,
+    "no_match_range": [
+      1059.8,
+      1077.0
+    ],
+    "note": "CloudTrail eventTime to final record. F7's telemetry was deliberately delivered 60 s late; it matched on the second receive (retry_exercised, receive_count 2, from worker logs). no_match finalizes after the 15-minute deadline at the next ~210 s retry, as estimated."
+  },
+  "f10_automated": {
+    "replaces": "The owner chose automation instead of the manual F10; this measures decision quality from the same evidence, not human speed.",
+    "method": {
+      "vautyn": "Observed terminal result (match -> span; ambiguous -> cannot identify; no_match/skipped -> none).",
+      "careful": "Same SourceIdentity session, same action, span time in [event-905 s, event+5 s], declared target equal to the AWS-recorded target (IAM role+policy; S3 bucket + canonical policy digest); if AWS recorded no target, accept all candidates; unique -> answer, several -> cannot identify.",
+      "hurried": "Same session and action; the latest span at or before event+5 s; no content check."
+    },
+    "grading": "Answer equal to truth span, or none/cannot-identify when truth is null -> correct; none/cannot-identify when truth exists -> miss; any other span -> wrong. Truth from AWS request IDs joined in CloudTrail.",
+    "totals": {
+      "vautyn": {
+        "correct": 19,
+        "miss": 5,
+        "WRONG": 1
+      },
+      "careful": {
+        "correct": 20,
+        "miss": 4,
+        "WRONG": 1
+      },
+      "hurried": {
+        "correct": 21,
+        "WRONG": 4
+      }
+    }
+  },
+  "findings": [
+    "Behavior was fully predicted: 132/134 prediction fields agreed; the 2 disagreements are the F9 bug, since fixed.",
+    "Vautyn matches a careful investigator's decisions automatically (19 vs 20 correct; the difference is F5-IAM, where Vautyn refuses an agent-declared target that AWS did not record).",
+    "A hurried 'latest call' join made 4 wrong attributions (F2 burst x3, F6b-2) and accepted contradictory telemetry (F8) as its answer.",
+    "F6b-2 (repeat call with lost telemetry) is wrong for every method: an evidence limit, not a scoring bug. Repeated identical calls (F3-2, F3b-2) are ambiguous for the same reason. Only new independent per-call evidence can resolve both."
+  ],
+  "limits": [
+    "25 calls, a workload we designed, one AWS account.",
+    "Automated F10 measures decision quality, not human time or usability.",
+    "Latencies are single samples per call."
+  ],
+  "calls": [
+    {
+      "call": "F1-1",
+      "vautyn_status": "match",
+      "reason": "match",
+      "candidate_rejection": null,
+      "aws_error": null,
+      "correctness": "correct_match",
+      "prediction_disagreements": null,
+      "f10_auto": {
+        "vautyn": "correct",
+        "careful": "correct",
+        "hurried": "correct"
+      },
+      "latency_s": 14.4
+    },
+    {
+      "call": "F1-2",
+      "vautyn_status": "match",
+      "reason": "match",
+      "candidate_rejection": null,
+      "aws_error": null,
+      "correctness": "correct_match",
+      "prediction_disagreements": null,
+      "f10_auto": {
+        "vautyn": "correct",
+        "careful": "correct",
+        "hurried": "correct"
+      },
+      "latency_s": 14.3
+    },
+    {
+      "call": "F1-3",
+      "vautyn_status": "match",
+      "reason": "match",
+      "candidate_rejection": null,
+      "aws_error": null,
+      "correctness": "correct_match",
+      "prediction_disagreements": null,
+      "f10_auto": {
+        "vautyn": "correct",
+        "careful": "correct",
+        "hurried": "correct"
+      },
+      "latency_s": 23.4
+    },
+    {
+      "call": "F1-4",
+      "vautyn_status": "match",
+      "reason": "match",
+      "candidate_rejection": null,
+      "aws_error": null,
+      "correctness": "correct_match",
+      "prediction_disagreements": null,
+      "f10_auto": {
+        "vautyn": "correct",
+        "careful": "correct",
+        "hurried": "correct"
+      },
+      "latency_s": 11.4
+    },
+    {
+      "call": "F1-5",
+      "vautyn_status": "match",
+      "reason": "match",
+      "candidate_rejection": null,
+      "aws_error": null,
+      "correctness": "correct_match",
+      "prediction_disagreements": null,
+      "f10_auto": {
+        "vautyn": "correct",
+        "careful": "correct",
+        "hurried": "correct"
+      },
+      "latency_s": 11.9
+    },
+    {
+      "call": "F2-1",
+      "vautyn_status": "match",
+      "reason": "match",
+      "candidate_rejection": "policy_identity",
+      "aws_error": null,
+      "correctness": "correct_match",
+      "prediction_disagreements": null,
+      "f10_auto": {
+        "vautyn": "correct",
+        "careful": "correct",
+        "hurried": "WRONG"
+      },
+      "latency_s": 13.7
+    },
+    {
+      "call": "F2-2",
+      "vautyn_status": "match",
+      "reason": "match",
+      "candidate_rejection": "policy_identity",
+      "aws_error": null,
+      "correctness": "correct_match",
+      "prediction_disagreements": null,
+      "f10_auto": {
+        "vautyn": "correct",
+        "careful": "correct",
+        "hurried": "WRONG"
+      },
+      "latency_s": 12.1
+    },
+    {
+      "call": "F2-3",
+      "vautyn_status": "match",
+      "reason": "match",
+      "candidate_rejection": "policy_identity",
+      "aws_error": null,
+      "correctness": "correct_match",
+      "prediction_disagreements": null,
+      "f10_auto": {
+        "vautyn": "correct",
+        "careful": "correct",
+        "hurried": "WRONG"
+      },
+      "latency_s": 9.9
+    },
+    {
+      "call": "F2-4",
+      "vautyn_status": "match",
+      "reason": "match",
+      "candidate_rejection": "policy_identity",
+      "aws_error": null,
+      "correctness": "correct_match",
+      "prediction_disagreements": null,
+      "f10_auto": {
+        "vautyn": "correct",
+        "careful": "correct",
+        "hurried": "correct"
+      },
+      "latency_s": 7.3
+    },
+    {
+      "call": "F3-1",
+      "vautyn_status": "match",
+      "reason": "match",
+      "candidate_rejection": null,
+      "aws_error": null,
+      "correctness": "correct_match",
+      "prediction_disagreements": null,
+      "f10_auto": {
+        "vautyn": "correct",
+        "careful": "correct",
+        "hurried": "correct"
+      },
+      "latency_s": 8.6
+    },
+    {
+      "call": "F3-2",
+      "vautyn_status": "ambiguous",
+      "reason": "ambiguous",
+      "candidate_rejection": null,
+      "aws_error": null,
+      "correctness": "abstained_truth_exists",
+      "prediction_disagreements": null,
+      "f10_auto": {
+        "vautyn": "miss",
+        "careful": "miss",
+        "hurried": "correct"
+      },
+      "latency_s": 24.6
+    },
+    {
+      "call": "F3b-1",
+      "vautyn_status": "match",
+      "reason": "match",
+      "candidate_rejection": null,
+      "aws_error": null,
+      "correctness": "correct_match",
+      "prediction_disagreements": null,
+      "f10_auto": {
+        "vautyn": "correct",
+        "careful": "correct",
+        "hurried": "correct"
+      },
+      "latency_s": 6.0
+    },
+    {
+      "call": "F3b-2",
+      "vautyn_status": "ambiguous",
+      "reason": "ambiguous",
+      "candidate_rejection": null,
+      "aws_error": null,
+      "correctness": "abstained_truth_exists",
+      "prediction_disagreements": null,
+      "f10_auto": {
+        "vautyn": "miss",
+        "careful": "miss",
+        "hurried": "correct"
+      },
+      "latency_s": 11.1
+    },
+    {
+      "call": "F4-1",
+      "vautyn_status": "match",
+      "reason": "match",
+      "candidate_rejection": null,
+      "aws_error": null,
+      "correctness": "correct_match",
+      "prediction_disagreements": null,
+      "f10_auto": {
+        "vautyn": "correct",
+        "careful": "correct",
+        "hurried": "correct"
+      },
+      "latency_s": 13.4
+    },
+    {
+      "call": "F4-2",
+      "vautyn_status": "match",
+      "reason": "match",
+      "candidate_rejection": null,
+      "aws_error": null,
+      "correctness": "correct_match",
+      "prediction_disagreements": null,
+      "f10_auto": {
+        "vautyn": "correct",
+        "careful": "correct",
+        "hurried": "correct"
+      },
+      "latency_s": 28.2
+    },
+    {
+      "call": "F4-3",
+      "vautyn_status": "match",
+      "reason": "match",
+      "candidate_rejection": null,
+      "aws_error": null,
+      "correctness": "correct_match",
+      "prediction_disagreements": null,
+      "f10_auto": {
+        "vautyn": "correct",
+        "careful": "correct",
+        "hurried": "correct"
+      },
+      "latency_s": 25.5
+    },
+    {
+      "call": "F5-S3",
+      "vautyn_status": "match",
+      "reason": "match",
+      "candidate_rejection": null,
+      "aws_error": "AccessDenied",
+      "correctness": "correct_match",
+      "prediction_disagreements": null,
+      "f10_auto": {
+        "vautyn": "correct",
+        "careful": "correct",
+        "hurried": "correct"
+      },
+      "latency_s": 17.9
+    },
+    {
+      "call": "F5-IAM",
+      "vautyn_status": "no_match",
+      "reason": "candidates_not_attributed",
+      "candidate_rejection": "event_resource_unavailable",
+      "aws_error": "AccessDenied",
+      "correctness": "abstained_truth_exists",
+      "prediction_disagreements": null,
+      "f10_auto": {
+        "vautyn": "miss",
+        "careful": "correct",
+        "hurried": "correct"
+      },
+      "latency_s": 1073.6
+    },
+    {
+      "call": "F6a-1",
+      "vautyn_status": "no_match",
+      "reason": "no_candidates",
+      "candidate_rejection": null,
+      "aws_error": null,
+      "correctness": "abstained_truth_null",
+      "prediction_disagreements": null,
+      "f10_auto": {
+        "vautyn": "correct",
+        "careful": "correct",
+        "hurried": "correct"
+      },
+      "latency_s": 1059.8
+    },
+    {
+      "call": "F6b-1",
+      "vautyn_status": "match",
+      "reason": "match",
+      "candidate_rejection": null,
+      "aws_error": null,
+      "correctness": "correct_match",
+      "prediction_disagreements": null,
+      "f10_auto": {
+        "vautyn": "correct",
+        "careful": "correct",
+        "hurried": "correct"
+      },
+      "latency_s": 16.2
+    },
+    {
+      "call": "F6b-2",
+      "vautyn_status": "match",
+      "reason": "match",
+      "candidate_rejection": null,
+      "aws_error": null,
+      "correctness": "confident_wrong",
+      "prediction_disagreements": null,
+      "f10_auto": {
+        "vautyn": "WRONG",
+        "careful": "WRONG",
+        "hurried": "WRONG"
+      },
+      "latency_s": 6.9
+    },
+    {
+      "call": "F7-1",
+      "vautyn_status": "match",
+      "reason": "match",
+      "candidate_rejection": null,
+      "aws_error": null,
+      "correctness": "correct_match",
+      "prediction_disagreements": null,
+      "f10_auto": {
+        "vautyn": "correct",
+        "careful": "correct",
+        "hurried": "correct"
+      },
+      "latency_s": 236.0
+    },
+    {
+      "call": "F8-S3",
+      "vautyn_status": "no_match",
+      "reason": "candidates_not_attributed",
+      "candidate_rejection": "policy_identity",
+      "aws_error": null,
+      "correctness": "abstained_truth_exists",
+      "prediction_disagreements": null,
+      "f10_auto": {
+        "vautyn": "miss",
+        "careful": "miss",
+        "hurried": "correct"
+      },
+      "latency_s": 1077.0
+    },
+    {
+      "call": "F8-IAM",
+      "vautyn_status": "no_match",
+      "reason": "candidates_not_attributed",
+      "candidate_rejection": "policy_identity",
+      "aws_error": null,
+      "correctness": "abstained_truth_exists",
+      "prediction_disagreements": null,
+      "f10_auto": {
+        "vautyn": "miss",
+        "careful": "miss",
+        "hurried": "correct"
+      },
+      "latency_s": 1059.8
+    },
+    {
+      "call": "F9-1",
+      "vautyn_status": "attribution_retry",
+      "reason": "missing_source_identity",
+      "candidate_rejection": null,
+      "aws_error": null,
+      "correctness": "unresolved",
+      "prediction_disagreements": "reason,status",
+      "f10_auto": {
+        "vautyn": "correct",
+        "careful": "correct",
+        "hurried": "correct"
+      },
+      "latency_s": null
+    }
+  ]
+}

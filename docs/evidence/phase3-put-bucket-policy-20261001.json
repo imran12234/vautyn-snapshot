@@ -1,0 +1,222 @@
+{
+  "captured_at": "2026-10-01T01:02:42.446930+00:00",
+  "updated_at": "2026-10-01T01:16:41Z",
+  "label": "discovery (not attribution acceptance)",
+  "candidate_action": "s3:PutBucketPolicy",
+  "region": "us-east-1",
+  "observed_event_samples": [
+    {
+      "scenario": "success",
+      "event_id": "77723b41-e4a5-4d48-9c04-21f4d77899a3",
+      "event_time": "2026-09-24T17:29:14Z",
+      "request_id": "MN2MDS0569QFM5VQ",
+      "event_source": "s3.amazonaws.com",
+      "event_name": "PutBucketPolicy",
+      "event_category": "Management",
+      "recipient_account_id": "623242866475",
+      "bucket_name": "vautyn-tfstate-623242866475-us-east-1",
+      "request_parameter_keys": [
+        "Host",
+        "bucketName",
+        "bucketPolicy",
+        "policy"
+      ],
+      "bucket_policy_recorded_as_object": true,
+      "bucket_policy_top_level_keys": [
+        "Statement",
+        "Version"
+      ],
+      "bucket_policy_observed_json_bytes": 309,
+      "separate_policy_field_empty": true,
+      "resources": [
+        {
+          "arn": "arn:aws:s3:::vautyn-tfstate-623242866475-us-east-1",
+          "type": "AWS::S3::Bucket",
+          "account_id": "623242866475"
+        }
+      ],
+      "error_code": null,
+      "source_identity": null,
+      "recorded_policy_equals_current": true
+    },
+    {
+      "scenario": "success",
+      "event_id": "db7d6e08-86af-48f2-810c-5d9a90bd570c",
+      "event_time": "2026-09-11T22:48:13Z",
+      "request_id": "Z5ZDNSYJ8CA7VGVZ",
+      "event_source": "s3.amazonaws.com",
+      "event_name": "PutBucketPolicy",
+      "event_category": "Management",
+      "recipient_account_id": "623242866475",
+      "bucket_name": "vautyn-investigator-ui-30258319",
+      "request_parameter_keys": [
+        "Host",
+        "bucketName",
+        "bucketPolicy",
+        "policy"
+      ],
+      "bucket_policy_recorded_as_object": true,
+      "bucket_policy_top_level_keys": [
+        "Statement",
+        "Version"
+      ],
+      "bucket_policy_observed_json_bytes": 346,
+      "separate_policy_field_empty": true,
+      "resources": [
+        {
+          "arn": "arn:aws:s3:::vautyn-investigator-ui-30258319",
+          "type": "AWS::S3::Bucket",
+          "account_id": "623242866475"
+        }
+      ],
+      "error_code": null,
+      "source_identity": null,
+      "recorded_policy_equals_current": true
+    },
+    {
+      "scenario": "success",
+      "event_id": "112ef629-911d-432b-ad31-f5950c5403b9",
+      "event_time": "2026-08-27T18:01:20Z",
+      "request_id": "E3PK07QSS2GFRWQS",
+      "event_source": "s3.amazonaws.com",
+      "event_name": "PutBucketPolicy",
+      "event_category": "Management",
+      "recipient_account_id": "623242866475",
+      "bucket_name": "vautyn-cloudtrail-a38aa1e0",
+      "request_parameter_keys": [
+        "Host",
+        "bucketName",
+        "bucketPolicy",
+        "policy"
+      ],
+      "bucket_policy_recorded_as_object": true,
+      "bucket_policy_top_level_keys": [
+        "Statement",
+        "Version"
+      ],
+      "bucket_policy_observed_json_bytes": 712,
+      "separate_policy_field_empty": true,
+      "resources": [
+        {
+          "arn": "arn:aws:s3:::vautyn-cloudtrail-a38aa1e0",
+          "type": "AWS::S3::Bucket",
+          "account_id": "623242866475"
+        }
+      ],
+      "error_code": null,
+      "source_identity": null,
+      "recorded_policy_equals_current": true
+    },
+    {
+      "scenario": "nonexistent_bucket",
+      "event_id": "2c1300c7-f403-4422-9b73-04c376bc504d",
+      "event_time": "2026-10-01T00:57:46Z",
+      "request_id": "H42YFSH00K9222T9",
+      "event_source": "s3.amazonaws.com",
+      "event_name": "PutBucketPolicy",
+      "event_category": "Management",
+      "recipient_account_id": "623242866475",
+      "bucket_name": "vautyn-phase3-denied-6821e4d42e914dd39f1a",
+      "request_parameter_keys": [
+        "Host",
+        "bucketName",
+        "bucketPolicy",
+        "policy"
+      ],
+      "bucket_policy_recorded_as_object": true,
+      "bucket_policy_top_level_keys": [
+        "Statement",
+        "Version"
+      ],
+      "bucket_policy_observed_json_bytes": 207,
+      "separate_policy_field_empty": true,
+      "resources": [],
+      "error_code": "NoSuchBucket",
+      "source_identity": "vautyn-phase3-6821e4d42e914dd3",
+      "execution_role_arn": "arn:aws:iam::623242866475:role/vautyn-agent-role-tf",
+      "probe_session_policy": "explicit deny of s3:PutBucketPolicy"
+    },
+    {
+      "scenario": "access_denied",
+      "event_id": "7d6c718f-d807-4bdd-afdb-234bf56379f5",
+      "event_time": "2026-10-01T01:00:06Z",
+      "request_id": "0WKG7AMQ3YJH5NK6",
+      "event_source": "s3.amazonaws.com",
+      "event_name": "PutBucketPolicy",
+      "event_category": "Management",
+      "recipient_account_id": "623242866475",
+      "bucket_name": "vautyn-investigator-ui-30258319",
+      "request_parameter_keys": [
+        "Host",
+        "bucketName",
+        "bucketPolicy",
+        "policy"
+      ],
+      "bucket_policy_recorded_as_object": true,
+      "bucket_policy_top_level_keys": [
+        "Statement",
+        "Version"
+      ],
+      "bucket_policy_observed_json_bytes": 346,
+      "separate_policy_field_empty": true,
+      "resources": [
+        {
+          "arn": "arn:aws:s3:::vautyn-investigator-ui-30258319",
+          "type": "AWS::S3::Bucket",
+          "account_id": "623242866475"
+        }
+      ],
+      "error_code": "AccessDenied",
+      "source_identity": "vautyn-phase3-c3afbd81981645dd",
+      "execution_role_arn": "arn:aws:iam::623242866475:role/vautyn-agent-role-tf",
+      "probe_session_policy": "explicit deny of s3:PutBucketPolicy",
+      "recorded_policy_equals_current": true
+    },
+    {
+      "scenario": "nonexistent_bucket_policy_format",
+      "event_id": "5b879d1b-4785-4c82-b9e0-b178814aaf4b",
+      "event_time": "2026-10-01T01:14:50Z",
+      "request_id": "SBDBR8E7FV989G8C",
+      "event_source": "s3.amazonaws.com",
+      "event_name": "PutBucketPolicy",
+      "recipient_account_id": "623242866475",
+      "bucket_name": "vautyn-phase3-format-1dafd76785614d78b9be",
+      "request_parameter_keys": ["Host", "bucketName", "bucketPolicy", "policy"],
+      "bucket_policy_recorded_as_object": true,
+      "bucket_policy_top_level_keys": ["Statement", "Version"],
+      "submitted_policy_format": {
+        "top_level_order": ["Statement", "Version"],
+        "whitespace": "indented with trailing newline",
+        "action_type": "string"
+      },
+      "recorded_action_type": "string",
+      "submitted_policy_raw_sha256": "af265ccf9d643bb91a3bb7a1b2803c84d09648e5913631d126c7eac89cc26b60",
+      "submitted_policy_canonical_sha256": "cd19ecd9ad1d080d85b7e564e730395c8367688334c2ffb023307a11e6576a27",
+      "recorded_policy_canonical_sha256": "cd19ecd9ad1d080d85b7e564e730395c8367688334c2ffb023307a11e6576a27",
+      "canonical_matches_submitted": true,
+      "resources": [],
+      "error_code": "NoSuchBucket",
+      "source_identity": "vautyn-phase3-format-1dafd76785614d78",
+      "execution_role_arn": "arn:aws:iam::623242866475:role/vautyn-agent-role-tf",
+      "probe_session_policy": "explicit deny of s3:PutBucketPolicy",
+      "probe_put_calls": 1
+    }
+  ],
+  "documented_limits": {
+    "s3_bucket_policy_max_kb": 20,
+    "cloudtrail_request_parameters_max_kb": 100,
+    "cloudtrail_request_parameters_over_limit": "omitted for standard management event records"
+  },
+  "limits": [
+    "Six events in one AWS account; the three successful events are older Terraform calls without SourceIdentity, while three probes assumed vautyn-agent-role-tf with an explicit-deny session policy. The AccessDenied probe submitted the bucket’s unchanged current policy.",
+    "The format probe shows that CloudTrail parsed JSON despite key order and whitespace changes and preserved Action as a string. It does not establish equivalence between a string Action and a one-item Action list.",
+    "CloudTrail can omit requestParameters when the field exceeds its size limit; missing bucket or policy evidence must fail closed.",
+    "No oversized-policy or other denial mechanism was tested."
+  ],
+  "official_sources": [
+    "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketPolicy.html",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/cloudtrail-logging-s3-info.html",
+    "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-record-contents.html",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+  ]
+}

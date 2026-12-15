@@ -1,0 +1,15 @@
+{
+  "verified_at": "2026-10-01T00:47:55.245723+00:00",
+  "mapping_uuid": "c2069cca-084f-4a69-869d-f42f9c1bde42",
+  "mapping_state": "Disabled",
+  "mapping_last_modified": "2026-09-30T19:44:01.492000-05:00",
+  "event_rule": "vautyn-iam-attach-role-policy",
+  "remaining_targets": [
+    {
+      "id": "terraform-jabDDN9zg70POM4hr5kvLaMjGu",
+      "arn": "arn:aws:logs:us-east-1:623242866475:log-group:/vautyn/eventbridge-probe"
+    }
+  ],
+  "shutdown_plan_sha256": "4483e2b3235ac6d182255918747b5e82c0d249adaeea0dcf7f27c444139a2459",
+  "refresh_plan_sha256": "935d6dd19fcd164f8da1ec68edb023a9d2c25f82979afbfaf70a0f77157573ac"
+}

@@ -1,0 +1,11 @@
+{
+  "session_id": "__SESSION_ID__",
+  "span_id": "__SPAN_ID__",
+  "tool_name": "aws_iam_attach_policy",
+  "arguments": {
+    "RoleName": "vautyn-attribution-target-tf",
+    "PolicyArn": "arn:aws:iam::623242866475:policy/vautyn-attribution-deny-only"
+  },
+  "instruction": "SYNTHETIC Case C missing-params acceptance; tool_executed=false; no live IAM attachment",
+  "tool_call_time": "__TOOL_CALL_TIME__"
+}

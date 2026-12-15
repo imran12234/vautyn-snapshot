@@ -1,0 +1,96 @@
+{
+  "kind": "preserved-live-event / missing-finding",
+  "part": "6.1",
+  "case": "C",
+  "status": "prepared_not_executed",
+  "live_execute_blocked": true,
+  "envelope_recovered": false,
+  "not": [
+    "first processing of both records",
+    "duplicate handling of both records",
+    "a successful denied-path match",
+    "a new AWS action",
+    "a fresh EventBridge-delivery test",
+    "a reconstructed LookupEvents envelope"
+  ],
+  "account": "623242866475",
+  "region": "us-east-1",
+  "event_id": "b0dbaad7-ac41-4115-afa7-33089e2871ae",
+  "event_time": "2026-09-11T05:06:41Z",
+  "session_id": "v3e7e83aec4da47cc8f7856f3f961628d",
+  "span_id": "01M27DRKHXWS5GXMPZMK8FSRST",
+  "execution_role_arn": "arn:aws:iam::623242866475:role/vautyn-agent-role-tf",
+  "error_code": "AccessDenied",
+  "request_parameters": null,
+  "envelope_path": "build/acceptance/part6-1-denied-b0dbaad7-eventbridge-envelope.json",
+  "envelope_bytes": null,
+  "envelope_sha256": null,
+  "envelope_blocker": "EventBridge probe log group /vautyn/eventbridge-probe has retentionInDays=1. Stream a9cc0903-e85b-3d0d-9bac-354cbaa7898d matches CloudTrail eventTime 2026-09-11T05:06:41Z but GetLogEvents returned 0 events. FilterLogEvents for the event ID returned 0 events. Do not reconstruct the body from LookupEvents.",
+  "envelope_provenance": {
+    "source": "/vautyn/eventbridge-probe",
+    "log_stream": "a9cc0903-e85b-3d0d-9bac-354cbaa7898d",
+    "log_timestamp_ms": 1789103201000,
+    "reconstructed_from_lookup_events": false,
+    "events_remaining": 0
+  },
+  "finding_key": {
+    "PK": "ACCOUNT#623242866475",
+    "SK": "FINDING#b0dbaad7-ac41-4115-afa7-33089e2871ae#us-east-1#VAUTYN-IAM-001#1#1#82cc79b80360d2965d778575cbd4233b436e78f9ac8163e8f68162ba78d045a7"
+  },
+  "correlation_key": {
+    "PK": "SESSION#v3e7e83aec4da47cc8f7856f3f961628d",
+    "SK": "CORRELATION#b0dbaad7-ac41-4115-afa7-33089e2871ae"
+  },
+  "span_key": {
+    "PK": "SESSION#v3e7e83aec4da47cc8f7856f3f961628d",
+    "SK": "SPAN#01M27DRKHXWS5GXMPZMK8FSRST"
+  },
+  "expected_finding": {
+    "rule_id": "VAUTYN-IAM-001",
+    "rule_version": 1,
+    "outcome": "cannot_evaluate",
+    "reason": "required_aws_resource_missing",
+    "severity": null,
+    "boundary_considered": true,
+    "boundary_applicable": true,
+    "considered_boundary_version": 1,
+    "considered_boundary_digest": "82cc79b80360d2965d778575cbd4233b436e78f9ac8163e8f68162ba78d045a7",
+    "considered_agent_id": "vautyn-agent-role-tf",
+    "agent_id": "vautyn-agent-role-tf",
+    "observed_role_name": null,
+    "observed_policy_arn": null,
+    "error_code": "AccessDenied",
+    "missing_evidence": ["requestParameters"]
+  },
+  "original_correlation": {
+    "terminal": true,
+    "status": "no_match",
+    "finalization_reason": "candidates_not_attributed",
+    "matched_span_id": null,
+    "first_received_at": "2026-09-11T05:06:43.705000Z",
+    "retry_deadline": "2026-09-11T05:21:43.705000Z",
+    "correlated_at": "2026-09-11T05:24:20.387115Z",
+    "receive_count": 6,
+    "eligibility_reason": "event_resource_unavailable"
+  },
+  "evidence": {
+    "bucket": "vautyn-evidence-d67a1fda",
+    "raw_s3_key": "spans/v3e7e83aec4da47cc8f7856f3f961628d/01M27DRKHXWS5GXMPZMK8FSRST.json",
+    "raw_s3_version_id": "d9fpc_epvThSCcgUgn8QHQLem6_dsP0h",
+    "tool_call_time": "2026-09-11T05:06:38.024088Z"
+  },
+  "expected_delivery_log": {
+    "policy_processing": "required",
+    "finding_status": "created",
+    "attribution_state": "already_final",
+    "message_completed": true
+  },
+  "readonly_baseline_at": "2026-09-16T22:21:03.054064Z",
+  "future_authorization_env": "VAUTYN_PART61_MISSING_FINDING_AUTHORIZED",
+  "must_not_reuse_env": [
+    "VAUTYN_PART44_INTEGRATED_WORKER_AUTHORIZED",
+    "VAUTYN_PART61_DUPLICATE_DELIVERY_AUTHORIZED"
+  ],
+  "observation_window_minutes": 5,
+  "future_command": "VAUTYN_PART61_MISSING_FINDING_AUTHORIZED=1 python3 scripts/run_integrated_worker_acceptance.py --missing-finding --execute"
+}

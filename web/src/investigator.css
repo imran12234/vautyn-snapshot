@@ -1,0 +1,20 @@
+/* Imported only by main.tsx. The landing entry never loads Tailwind/preflight. */
+@import "tailwindcss" source(none);
+@source "./components/ui";
+@source "./App.tsx";
+@source "./Verdict.tsx";
+
+@theme inline {
+  --color-background: #f5f3ed;
+  --color-foreground: #232721;
+  --color-primary: #233028;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #e6e9de;
+  --color-secondary-foreground: #232721;
+  --color-accent: #e6e9de;
+  --color-accent-foreground: #232721;
+  --color-input: #89977b;
+  --color-ring: #99502d;
+  --color-muted-foreground: #4c5944;
+  --color-border: #cfd5c6;
+}

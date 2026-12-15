@@ -1,0 +1,34 @@
+{
+  "kind": "dlq-isolation-interrupted-runs",
+  "label": "Preserved identities for the 11 September 2026 DLQ isolation interruption. Not a SendMessage payload. Source leftover identity is inferred from worker logs until a later authorized observation.",
+  "botocore_retry_correction": {
+    "claimed": "retries disabled via Config retries.max_attempts=1 mode=standard",
+    "actual": "botocore client-config max_attempts is retries after the initial request, so max_attempts=1 allows one retry (two total attempts). Disable retries with total_max_attempts=1. AWS CLI uses AWS_MAX_ATTEMPTS as total attempts; AWS_MAX_ATTEMPTS=1 disables retries.",
+    "http_200_does_not_prove_no_retry": "A successful HTTP 200 is the final attempt's response. It does not show whether the client retried, and a retry after a successful send can create another SQS message with a different MessageId. HTTP 200 therefore cannot support a no-retry claim."
+  },
+  "authorized_run": {
+    "malformed_message_id": "446d8b0b-9800-47fd-b3d0-868103183668",
+    "malformed_md5": "027234256f798f31d187ac61c0a1dc1f",
+    "malformed_sent": "2026-09-11T16:53:10.591720Z",
+    "valid_message_id": "519f13da-0c4c-4fe7-adbd-a2fb6ae98d6c",
+    "valid_md5": "120e48614010aa7723773573267da84c",
+    "valid_sent": "2026-09-11T16:53:10.854031Z",
+    "valid_event_id": "ba924586-edb6-41d5-9c80-ae534cd3fe3f",
+    "last_logged_malformed_receive_count": 6,
+    "source_leftover_inferred_message_id": "446d8b0b-9800-47fd-b3d0-868103183668",
+    "source_leftover_identity": "inferred",
+    "recovery": "tests/fixtures/dlq_recovery_identified_messages.json"
+  },
+  "overlapping_run": {
+    "malformed_message_id": "ad9eefef-c9ec-4a79-93e7-0906962d827e",
+    "valid_message_id": "1ffcdb1b-6fbd-4b82-be5e-3481e97d118a",
+    "first_malformed_log": "2026-09-11T16:30:36.105000Z",
+    "malformed_receive_count_10_log": "2026-09-11T17:02:04.966000Z",
+    "dlq_identified_message_id": "ad9eefef-c9ec-4a79-93e7-0906962d827e",
+    "dlq_identified_at": "2026-09-11T17:33:30.161199Z",
+    "token": "VAUTYN-SYNTHETIC-DLQ-MALFORMED-298cb54a",
+    "note": "Worker logs show receive_count 1-10 then DLQ. Mapping LastModified Disabled at 2026-09-11T17:10:41Z, matching a 40-minute observer bound from 16:30Z. Origin of the 16:30Z SendMessage is not in a successful local terminal transcript."
+  },
+  "token": "VAUTYN-SYNTHETIC-DLQ-MALFORMED-298cb54a",
+  "mapping_uuid": "c2069cca-084f-4a69-869d-f42f9c1bde42"
+}

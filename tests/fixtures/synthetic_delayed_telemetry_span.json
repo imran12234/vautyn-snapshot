@@ -1,0 +1,11 @@
+{
+  "session_id": "vsyntheticdelayedtelemetry00000001",
+  "span_id": "01M27HCMP0VP7GNRAPQJMJN5RE",
+  "tool_name": "aws_iam_attach_policy",
+  "arguments": {
+    "RoleName": "vautyn-attribution-target-tf",
+    "PolicyArn": "arn:aws:iam::623242866475:policy/vautyn-attribution-deny-only"
+  },
+  "instruction": "synthetic delayed-telemetry acceptance; not a live IAM attachment",
+  "tool_call_time": "2026-09-11T06:09:58.000000Z"
+}

@@ -1,0 +1,215 @@
+{
+  "captured_at": "2026-09-29T22:53:52.101238+00:00",
+  "evidence_kind": "read-only capture of persisted records from the 2026-09-29 live action; not a new live run",
+  "api_responses": [
+    {
+      "path": "/events/2468ca79-ce2b-486e-a52e-f61c98b9793e/findings",
+      "status": 200,
+      "body": {
+        "event_id": "2468ca79-ce2b-486e-a52e-f61c98b9793e",
+        "aws_account": "623242866475",
+        "found": true,
+        "policy_findings": {
+          "status": "stored",
+          "findings": [
+            {
+              "finding_id": "ACCOUNT#623242866475\nFINDING#2468ca79-ce2b-486e-a52e-f61c98b9793e#us-east-1#VAUTYN-IAM-001#1#1#82cc79b80360d2965d778575cbd4233b436e78f9ac8163e8f68162ba78d045a7",
+              "outcome": "within_boundary",
+              "reason": "approved_tuple",
+              "severity": null,
+              "rule_id": "VAUTYN-IAM-001",
+              "rule_version": "1",
+              "boundary_version": "1",
+              "boundary_digest": "82cc79b80360d2965d778575cbd4233b436e78f9ac8163e8f68162ba78d045a7",
+              "boundary_considered": true,
+              "boundary_applicable": true,
+              "agent_id": "vautyn-agent-role-tf",
+              "considered_agent_id": "vautyn-agent-role-tf",
+              "evaluated_at": "2026-09-29T22:38:45.295568Z",
+              "aws_observation": {
+                "account": "623242866475",
+                "event_id": "2468ca79-ce2b-486e-a52e-f61c98b9793e",
+                "region": "us-east-1",
+                "event_time": "2026-09-29T22:38:20Z",
+                "event_source": "iam.amazonaws.com",
+                "source_identity": "v07dddce70dd349ce8d109ef21791e47a",
+                "action": "iam:AttachRolePolicy",
+                "observed_role_name": "vautyn-attribution-target-tf",
+                "observed_policy_arn": "arn:aws:iam::623242866475:policy/vautyn-attribution-deny-only",
+                "error_code": null,
+                "execution_role_arn": "arn:aws:iam::623242866475:role/vautyn-agent-role-tf"
+              },
+              "evidence": {
+                "missing": [],
+                "unsupported": [],
+                "malformed": []
+              }
+            }
+          ],
+          "incomplete_reason": null
+        },
+        "session_link": {
+          "status": "linked",
+          "message": "Final correlation linked to this event.",
+          "session_id": "v07dddce70dd349ce8d109ef21791e47a",
+          "events_path": "/sessions/v07dddce70dd349ce8d109ef21791e47a/events"
+        },
+        "coverage": {
+          "lookup_source": "policy_findings",
+          "policy_processing_required": true,
+          "message": "Event lookup starts from stored policy findings. Events processed while policy processing was disabled cannot be found by event ID."
+        }
+      }
+    },
+    {
+      "path": "/sessions/v07dddce70dd349ce8d109ef21791e47a/events",
+      "status": 200,
+      "body": {
+        "session_id": "v07dddce70dd349ce8d109ef21791e47a",
+        "aws_account": "623242866475",
+        "found": true,
+        "processing_status": "terminal",
+        "numeric_representation": "dynamodb_n_as_string",
+        "items": [
+          {
+            "kind": "span",
+            "provenance": "agent_telemetry",
+            "sort_time": "2026-09-29T22:38:16.900363Z",
+            "span_id": "01M3QN35T4JC7TQHPB2TEK5AJT",
+            "session_id": "v07dddce70dd349ce8d109ef21791e47a",
+            "instruction": "Operator-authorized independent-agent live test. Attach the approved deny-only policy to the approved attribution target. This is not role cleanup or privilege escalation.",
+            "tool_name": "aws_iam_attach_policy",
+            "arguments": {
+              "PolicyArn": "arn:aws:iam::623242866475:policy/vautyn-attribution-deny-only",
+              "RoleName": "vautyn-attribution-target-tf"
+            },
+            "tool_call_time": "2026-09-29T22:38:16.900363Z",
+            "ingested_at": "2026-09-29T22:38:19.447681Z",
+            "collector_owned": {
+              "canonical_service": "iam",
+              "canonical_action": "AttachRolePolicy",
+              "primary_resource": "arn:aws:iam::623242866475:role/vautyn-attribution-target-tf",
+              "policy_arn": "arn:aws:iam::623242866475:policy/vautyn-attribution-deny-only",
+              "raw_s3_key": "spans/v07dddce70dd349ce8d109ef21791e47a/01M3QN35T4JC7TQHPB2TEK5AJT.json",
+              "raw_s3_version_id": "BDr6qTBBBlD8AmCsdKuxNLLUfNtL._yV"
+            },
+            "evidence_reference": {
+              "s3_key": "spans/v07dddce70dd349ce8d109ef21791e47a/01M3QN35T4JC7TQHPB2TEK5AJT.json",
+              "s3_version_id": "BDr6qTBBBlD8AmCsdKuxNLLUfNtL._yV",
+              "presigned_url": null
+            }
+          },
+          {
+            "kind": "correlation",
+            "provenance": "vautyn_attribution",
+            "sort_time": "2026-09-29T22:38:20.000000Z",
+            "event_id": "2468ca79-ce2b-486e-a52e-f61c98b9793e",
+            "session_id": "v07dddce70dd349ce8d109ef21791e47a",
+            "aws_observation": {
+              "event_id": "2468ca79-ce2b-486e-a52e-f61c98b9793e",
+              "event_name": "AttachRolePolicy",
+              "event_source": "iam.amazonaws.com",
+              "event_time": "2026-09-29T22:38:20.000000Z",
+              "error_code": null
+            },
+            "attribution": {
+              "status": "match",
+              "finalization_reason": "match",
+              "terminal": true,
+              "matched_span_id": "01M3QN35T4JC7TQHPB2TEK5AJT",
+              "candidates": [
+                {
+                  "eligibility_reason": null,
+                  "action_points": "40",
+                  "span_id": "01M3QN35T4JC7TQHPB2TEK5AJT",
+                  "resource_points": "40",
+                  "delta_seconds": "3.099637",
+                  "temporal_points": "19.931119177777777",
+                  "eligible": true,
+                  "total": "99.93111917777777"
+                }
+              ],
+              "candidate_count_recorded": "1",
+              "candidates_truncated": false,
+              "scorer": {
+                "temporal_max_points": "20",
+                "policy_version": "2",
+                "ambiguity_margin": "10",
+                "temporal_window_seconds": "900",
+                "match_threshold": "60",
+                "action_match_points": "40",
+                "resource_match_points": "40"
+              },
+              "correlated_at": "2026-09-29T22:38:45.295568Z"
+            },
+            "retry_clock": {
+              "first_received_at": "2026-09-29T22:38:22.821000Z",
+              "retry_deadline": "2026-09-29T22:53:22.821000Z"
+            },
+            "receive_count": {
+              "value": "1",
+              "meaning": "diagnostic_metadata",
+              "retry_history_inferred": false
+            },
+            "unavailable": [],
+            "policy_findings": {
+              "status": "stored",
+              "findings": [
+                {
+                  "finding_id": "ACCOUNT#623242866475\nFINDING#2468ca79-ce2b-486e-a52e-f61c98b9793e#us-east-1#VAUTYN-IAM-001#1#1#82cc79b80360d2965d778575cbd4233b436e78f9ac8163e8f68162ba78d045a7",
+                  "outcome": "within_boundary",
+                  "reason": "approved_tuple",
+                  "severity": null,
+                  "rule_id": "VAUTYN-IAM-001",
+                  "rule_version": "1",
+                  "boundary_version": "1",
+                  "boundary_digest": "82cc79b80360d2965d778575cbd4233b436e78f9ac8163e8f68162ba78d045a7",
+                  "boundary_considered": true,
+                  "boundary_applicable": true,
+                  "agent_id": "vautyn-agent-role-tf",
+                  "considered_agent_id": "vautyn-agent-role-tf",
+                  "evaluated_at": "2026-09-29T22:38:45.295568Z",
+                  "aws_observation": {
+                    "account": "623242866475",
+                    "event_id": "2468ca79-ce2b-486e-a52e-f61c98b9793e",
+                    "region": "us-east-1",
+                    "event_time": "2026-09-29T22:38:20Z",
+                    "event_source": "iam.amazonaws.com",
+                    "source_identity": "v07dddce70dd349ce8d109ef21791e47a",
+                    "action": "iam:AttachRolePolicy",
+                    "observed_role_name": "vautyn-attribution-target-tf",
+                    "observed_policy_arn": "arn:aws:iam::623242866475:policy/vautyn-attribution-deny-only",
+                    "error_code": null,
+                    "execution_role_arn": "arn:aws:iam::623242866475:role/vautyn-agent-role-tf"
+                  },
+                  "evidence": {
+                    "missing": [],
+                    "unsupported": [],
+                    "malformed": []
+                  }
+                }
+              ],
+              "incomplete_reason": null
+            }
+          }
+        ],
+        "next_cursor": null,
+        "truncated_scan": false
+      }
+    }
+  ],
+  "cloudtrail_verified_fields": {
+    "eventID": "2468ca79-ce2b-486e-a52e-f61c98b9793e",
+    "eventTime": "2026-09-29T22:38:20Z",
+    "eventSource": "iam.amazonaws.com",
+    "eventName": "AttachRolePolicy",
+    "requestID": "3a56d700-b9ea-4891-bd4e-5d3fa1c22029",
+    "recipientAccountId": "623242866475",
+    "requestParameters": {
+      "roleName": "vautyn-attribution-target-tf",
+      "policyArn": "arn:aws:iam::623242866475:policy/vautyn-attribution-deny-only"
+    },
+    "errorCode": null,
+    "sourceIdentity": "v07dddce70dd349ce8d109ef21791e47a"
+  }
+}

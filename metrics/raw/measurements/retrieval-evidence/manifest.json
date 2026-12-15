@@ -1,0 +1,23 @@
+{
+  "seed": 731942,
+  "created_at": "2026-09-18T17:10:09.594110+00:00",
+  "corpus_sha256": "663033cd96ad89bde37f5c5472cfa9a9498c7cc3d918aa8ef3b7eb2c76290ffc",
+  "index_sha256": "9154813ca0602a5f0440e6fd2929196391156f457ecff7b0edceb66a95522ebe",
+  "ground_truth_sha256": "59bc3c3319d6203334a7537e14eb0c122ead58269b06c602434a98935265a25e",
+  "raw_records": 60,
+  "production_sources": {
+    "boundary.py": "fb38c2ae1fb8d14b72cfaf3b0ecfec5e3d8d62420285d59573d57ec6ee9d892c",
+    "evaluate.py": "60ef45d889220e44b970c099e1de81919951c6fa08125d2bf26b67a38fb14b3a",
+    "correlate.py": "f84cb3b6ca8cf8edd115cbcf76deb69bf9ca79ed7a6766616dad9de08f2a55ca",
+    "score.py": "b53a2897002b070a2b66a9bed1609e475b63426231820b4c4f5e3c38c4a00c4c"
+  },
+  "protocol_sha256": "2718ed84de2a6da63ca372385464a995389b61f92e50f55109d733f038561a37",
+  "broker_sha256": "90c41ac96a47be4b2806d87ba591aa412f1012fcaa4287e27331ffdb403ea56e",
+  "brief_hashes": {
+    "R1": "2329aa71cfdef362a302b27528091eaf0d11aeadaaca2fa79e85c41f8d68bd96",
+    "I1": "9da3e3b84961d3d5e6e02d9fbb4d772c72d1d37dfe70596903226143c7792a26",
+    "R2": "defc64ac218d5828f80209e1afecb432ab138d9b5ad19515f4c2303792ccb7d9",
+    "I2": "d91da64b86280d7183db020e0619788ade7c425c3f182880c086c6b6de9d789e"
+  },
+  "frozen_at": "2026-09-18T17:10:55.906135+00:00"
+}

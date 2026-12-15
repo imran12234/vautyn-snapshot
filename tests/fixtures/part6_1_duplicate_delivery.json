@@ -1,0 +1,52 @@
+{
+  "kind": "preserved-live-event / duplicate-delivery",
+  "part": "6.1",
+  "status": "prepared_not_executed",
+  "not": [
+    "first processing",
+    "a new AWS action",
+    "a fresh EventBridge-delivery test",
+    "a rerun of Part 4.4 first-processing"
+  ],
+  "reuses_envelope_from": "tests/fixtures/part4_4_preserved_live_event.json",
+  "account": "623242866475",
+  "region": "us-east-1",
+  "event_id": "72aabfac-dee0-4411-8787-17dadd91b03e",
+  "request_id": "dd226cb2-a401-4a29-8ca2-341c54536fed",
+  "event_time": "2026-09-15T23:03:59Z",
+  "session_id": "v48450e2cfdb14a3386b267b8dc78deed",
+  "span_id": "01M2KN025T8006YPJJD1QT1FA9",
+  "envelope_path": "build/acceptance/part4-4-preserved-live-event-72aabfac-eventbridge-envelope.json",
+  "envelope_bytes": 1713,
+  "envelope_sha256": "77186f439db00805c0aa806e8853aaf63da7dcf6c846ea111cf10d2b7613702b",
+  "finding_key": {
+    "PK": "ACCOUNT#623242866475",
+    "SK": "FINDING#72aabfac-dee0-4411-8787-17dadd91b03e#us-east-1#VAUTYN-IAM-001#1#1#82cc79b80360d2965d778575cbd4233b436e78f9ac8163e8f68162ba78d045a7"
+  },
+  "correlation_key": {
+    "PK": "SESSION#v48450e2cfdb14a3386b267b8dc78deed",
+    "SK": "CORRELATION#72aabfac-dee0-4411-8787-17dadd91b03e"
+  },
+  "original_finding": {
+    "outcome": "within_boundary",
+    "reason": "approved_tuple",
+    "evaluated_at": "2026-09-16T06:38:55.576591Z"
+  },
+  "original_correlation": {
+    "terminal": true,
+    "status": "match",
+    "matched_span_id": "01M2KN025T8006YPJJD1QT1FA9",
+    "first_received_at": "2026-09-16T06:38:33.203000Z",
+    "retry_deadline": "2026-09-16T06:53:33.203000Z"
+  },
+  "expected_delivery_log": {
+    "policy_processing": "required",
+    "finding_status": "already_present",
+    "attribution_state": "already_final",
+    "message_completed": true
+  },
+  "future_authorization_env": "VAUTYN_PART61_DUPLICATE_DELIVERY_AUTHORIZED",
+  "must_not_reuse_env": "VAUTYN_PART44_INTEGRATED_WORKER_AUTHORIZED",
+  "observation_window_minutes": 5,
+  "future_command": "VAUTYN_PART61_DUPLICATE_DELIVERY_AUTHORIZED=1 python3 scripts/run_integrated_worker_acceptance.py --duplicate-delivery --execute"
+}

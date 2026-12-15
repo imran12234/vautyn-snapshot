@@ -1,0 +1,215 @@
+{
+  "event_rule": "vautyn-iam-attach-role-policy",
+  "mapping_last_modified": "2026-10-02T00:29:53.231000-05:00",
+  "mapping_state": "Disabled",
+  "mapping_uuid": "c2069cca-084f-4a69-869d-f42f9c1bde42",
+  "owner_approved_refresh_observations": [
+    {
+      "address": "aws_cloudwatch_metric_alarm.correlation_dlq_growth",
+      "observed_changes": {
+        "alarm_actions": {
+          "after": [],
+          "before": null
+        },
+        "dimensions": {
+          "after": {},
+          "before": null
+        },
+        "insufficient_data_actions": {
+          "after": [],
+          "before": null
+        },
+        "metric_query": {
+          "backlog": {
+            "period": {
+              "after": 0,
+              "before": null
+            }
+          },
+          "delayed": {
+            "period": {
+              "after": 0,
+              "before": null
+            }
+          },
+          "growth": {
+            "period": {
+              "after": 0,
+              "before": null
+            }
+          },
+          "inflight": {
+            "period": {
+              "after": 0,
+              "before": null
+            }
+          },
+          "visible": {
+            "period": {
+              "after": 0,
+              "before": null
+            }
+          }
+        },
+        "ok_actions": {
+          "after": [],
+          "before": null
+        },
+        "tags": {
+          "after": {},
+          "before": null
+        }
+      }
+    },
+    {
+      "address": "aws_cloudwatch_metric_alarm.correlation_worker_errors",
+      "observed_changes": {
+        "alarm_actions": {
+          "after": [],
+          "before": null
+        },
+        "insufficient_data_actions": {
+          "after": [],
+          "before": null
+        },
+        "ok_actions": {
+          "after": [],
+          "before": null
+        },
+        "tags": {
+          "after": {},
+          "before": null
+        }
+      }
+    },
+    {
+      "address": "aws_iam_role.agent",
+      "observed_changes": {
+        "inline_policy": {
+          "after": [
+            {
+              "name": "vautyn-attribution-attach",
+              "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Action\":\"iam:AttachRolePolicy\",\"Condition\":{\"ArnEquals\":{\"iam:PolicyARN\":[\"arn:aws:iam::623242866475:policy/vautyn-attribution-deny-only\",\"arn:aws:iam::623242866475:policy/vautyn-attribution-deny-only-b\"]}},\"Effect\":\"Allow\",\"Resource\":\"arn:aws:iam::623242866475:role/vautyn-attribution-target-tf\",\"Sid\":\"AttachExactDenyOnlyPolicy\"}]}"
+            },
+            {
+              "name": "vautyn-collector-invoke",
+              "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Action\":\"execute-api:Invoke\",\"Effect\":\"Allow\",\"Resource\":[\"arn:aws:execute-api:us-east-1:623242866475:fs487oddz1/$default/POST/spans\",\"arn:aws:execute-api:us-east-1:623242866475:fs487oddz1/$default/GET/health\"],\"Sid\":\"InvokeCollectorRoutes\"}]}"
+            },
+            {
+              "name": "vautyn-s3-acceptance",
+              "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Action\":\"s3:PutBucketPolicy\",\"Effect\":\"Allow\",\"Resource\":\"arn:aws:s3:::vautyn-s3-acceptance-cd9e0bcd\",\"Sid\":\"PutPolicyOnDisposableBucketOnly\"}]}"
+            }
+          ],
+          "before": [
+            {
+              "name": "vautyn-attribution-attach",
+              "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Action\":\"iam:AttachRolePolicy\",\"Condition\":{\"ArnEquals\":{\"iam:PolicyARN\":[\"arn:aws:iam::623242866475:policy/vautyn-attribution-deny-only\",\"arn:aws:iam::623242866475:policy/vautyn-attribution-deny-only-b\"]}},\"Effect\":\"Allow\",\"Resource\":\"arn:aws:iam::623242866475:role/vautyn-attribution-target-tf\",\"Sid\":\"AttachExactDenyOnlyPolicy\"}]}"
+            },
+            {
+              "name": "vautyn-collector-invoke",
+              "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Action\":\"execute-api:Invoke\",\"Effect\":\"Allow\",\"Resource\":[\"arn:aws:execute-api:us-east-1:623242866475:fs487oddz1/$default/POST/spans\",\"arn:aws:execute-api:us-east-1:623242866475:fs487oddz1/$default/GET/health\"],\"Sid\":\"InvokeCollectorRoutes\"}]}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "address": "aws_s3_bucket.s3_acceptance[0]",
+      "observed_changes": {
+        "policy": {
+          "after": "{\"Statement\":[{\"Action\":\"s3:*\",\"Condition\":{\"Bool\":{\"aws:SecureTransport\":\"false\"}},\"Effect\":\"Deny\",\"Principal\":\"*\",\"Resource\":[\"arn:aws:s3:::vautyn-s3-acceptance-cd9e0bcd\",\"arn:aws:s3:::vautyn-s3-acceptance-cd9e0bcd/*\"],\"Sid\":\"DenyInsecureTransport\"}],\"Version\":\"2012-10-17\"}",
+          "before": ""
+        }
+      }
+    },
+    {
+      "address": "aws_s3_object.investigator_ui[\"assets/investigator-DgpvMMTV.js\"]",
+      "observed_changes": {
+        "metadata": {
+          "after": {},
+          "before": null
+        },
+        "tags": {
+          "after": {},
+          "before": null
+        }
+      }
+    }
+  ],
+  "processing": "Disabled",
+  "read_only_status": {
+    "dlq": {
+      "approximate_current_backlog": 0,
+      "arn": "arn:aws:sqs:us-east-1:623242866475:vautyn-correlation-dlq",
+      "name": "vautyn-correlation-dlq"
+    },
+    "dlq_gross_new_arrivals": null,
+    "dlq_observed_net_growth": null,
+    "eventbridge_queue_target_present": false,
+    "mapping_states": [
+      "Disabled"
+    ],
+    "metric_note": "Approximate gauges; net growth is not gross arrivals. Automatic DLQ transfers are excluded from NumberOfMessagesSent. Null means unknown or missing data.",
+    "metric_window": {
+      "end": "2026-10-02T05:31:35.249045+00:00",
+      "period_seconds": 60,
+      "start": "2026-10-02T05:16:35.249045+00:00"
+    },
+    "policy_mode": "required",
+    "processing": "Disabled",
+    "queue": {
+      "approximate_current_backlog": 0,
+      "arn": "arn:aws:sqs:us-east-1:623242866475:vautyn-correlation",
+      "name": "vautyn-correlation"
+    },
+    "queue_age": {
+      "observed_at": "2026-10-02T00:30:00-05:00",
+      "seconds": 0.0
+    }
+  },
+  "refresh_applied": true,
+  "refresh_output_changes": 0,
+  "refresh_plan_sha256": "146c4efc656cbe5c858ffe1aa3befcd08f69d60dacb357447d09413bc631083e",
+  "refresh_resource_actions": 0,
+  "remaining_targets": [
+    {
+      "arn": "arn:aws:logs:us-east-1:623242866475:log-group:/vautyn/eventbridge-probe",
+      "id": "terraform-jabDDN9zg70POM4hr5kvLaMjGu"
+    }
+  ],
+  "shutdown_plan_sha256": "d51e361d0d2afce87de47d019e8c7806ac4625081d09154cac4cd09fc70d905c",
+  "state_lineage": "bdd5ab08-2316-8268-3dc1-5ad0ee381957",
+  "state_serial": 15,
+  "terraform_outputs": {
+    "correlation_eventbridge_target_enabled": false,
+    "correlation_mapping_enabled": false,
+    "correlation_pipeline_enabled": false,
+    "correlation_policy_processing": "required"
+  },
+  "throwaway_bucket": {
+    "bucket_policy_sha256": "bde85b68e6539f87e4bbbe511e4014b71246afa12a80f463cef29d02bb28990e",
+    "name": "vautyn-s3-acceptance-cd9e0bcd",
+    "policy": {
+      "Statement": [
+        {
+          "Action": "s3:*",
+          "Condition": {
+            "Bool": {
+              "aws:SecureTransport": "false"
+            }
+          },
+          "Effect": "Deny",
+          "Principal": "*",
+          "Resource": [
+            "arn:aws:s3:::vautyn-s3-acceptance-cd9e0bcd",
+            "arn:aws:s3:::vautyn-s3-acceptance-cd9e0bcd/*"
+          ],
+          "Sid": "DenyInsecureTransport"
+        }
+      ],
+      "Version": "2012-10-17"
+    },
+    "retained_success_run_policy_expected": true
+  },
+  "verified_at": "2026-10-02T05:35:00.322854+00:00"
+}

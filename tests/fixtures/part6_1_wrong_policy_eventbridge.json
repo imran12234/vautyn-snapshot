@@ -1,0 +1,56 @@
+{
+  "vautyn_acceptance": {
+    "kind": "mocked Case B EventBridge envelope template",
+    "label": "MOCK Case B wrong-policy envelope for local tests only. Not a recovered live CloudTrail event. Do not treat as IAM attribution evidence. Do not reconstruct from LookupEvents."
+  },
+  "version": "0",
+  "id": "__ENVELOPE_ID__",
+  "detail-type": "AWS API Call via CloudTrail",
+  "source": "aws.iam",
+  "account": "623242866475",
+  "time": "__EVENT_TIME__",
+  "region": "us-east-1",
+  "resources": [],
+  "detail": {
+    "eventVersion": "1.11",
+    "userIdentity": {
+      "type": "AssumedRole",
+      "principalId": "AROACASEBWRONGPOLICY:__SESSION_ID__",
+      "arn": "arn:aws:sts::623242866475:assumed-role/vautyn-agent-role-tf/__SESSION_ID__",
+      "accountId": "623242866475",
+      "accessKeyId": "ASIACASEBWRONGPOLICY01",
+      "sessionContext": {
+        "sessionIssuer": {
+          "type": "Role",
+          "principalId": "AROACASEBWRONGPOLICY",
+          "arn": "arn:aws:iam::623242866475:role/vautyn-agent-role-tf",
+          "accountId": "623242866475",
+          "userName": "vautyn-agent-role-tf"
+        },
+        "attributes": {
+          "creationDate": "__SESSION_CREATION__",
+          "mfaAuthenticated": "false"
+        },
+        "sourceIdentity": "__SESSION_ID__"
+      }
+    },
+    "eventTime": "__EVENT_TIME__",
+    "eventSource": "iam.amazonaws.com",
+    "eventName": "AttachRolePolicy",
+    "awsRegion": "us-east-1",
+    "sourceIPAddress": "192.0.2.81",
+    "userAgent": "VautynCaseBMock/1.0",
+    "requestParameters": {
+      "roleName": "vautyn-attribution-target-tf",
+      "policyArn": "arn:aws:iam::623242866475:policy/vautyn-attribution-deny-only-b"
+    },
+    "responseElements": null,
+    "requestID": "__REQUEST_ID__",
+    "eventID": "__EVENT_ID__",
+    "readOnly": false,
+    "eventType": "AwsApiCall",
+    "managementEvent": true,
+    "recipientAccountId": "623242866475",
+    "eventCategory": "Management"
+  }
+}

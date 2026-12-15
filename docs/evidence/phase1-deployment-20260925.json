@@ -1,0 +1,88 @@
+{
+  "captured_at": "2026-09-29T22:54:46.680366+00:00",
+  "evidence_kind": "selected CloudTrail management-event fields; credentials, caller IP, and identity details omitted",
+  "events": [
+    {
+      "event_id": "3ada4d2e-2fd1-4de9-af79-531cd3df1cf5",
+      "event_time": "2026-09-25T05:39:36Z",
+      "event_name": "PutRolePolicy",
+      "error_code": null,
+      "parameters": {
+        "roleName": "vautyn-investigator-role-tf",
+        "policyName": "vautyn-investigator-invoke"
+      }
+    },
+    {
+      "event_id": "14b288ec-b1c3-4b5c-a63d-8bc8c2296cda",
+      "event_time": "2026-09-25T05:39:44Z",
+      "event_name": "UpdateFunctionCode20150331v2",
+      "error_code": null,
+      "parameters": {
+        "functionName": "vautyn-correlation-worker"
+      }
+    },
+    {
+      "event_id": "441d9bf5-f1e3-4434-ae8e-0c5d8e679de1",
+      "event_time": "2026-09-25T05:40:00Z",
+      "event_name": "UpdateFunctionCode20150331v2",
+      "error_code": null,
+      "parameters": {
+        "functionName": "vautyn-investigator"
+      }
+    },
+    {
+      "event_id": "25af487f-5d3b-4810-8a09-129f82e43483",
+      "event_time": "2026-09-25T05:40:08Z",
+      "event_name": "AddPermission20150331v2",
+      "error_code": null,
+      "parameters": {
+        "functionName": "vautyn-investigator",
+        "statementId": "AllowInvestigatorHttpApiFindings"
+      }
+    },
+    {
+      "event_id": "4a7fd153-1918-4fc3-bb98-2d9b8798504d",
+      "event_time": "2026-09-25T05:40:08Z",
+      "event_name": "CreateRoute",
+      "error_code": null,
+      "parameters": {
+        "routeKey": "GET /events/{event_id}/findings",
+        "apiId": "4631vxc3yk"
+      }
+    },
+    {
+      "event_id": "0fefaf9c-d34f-406a-8a2b-dd1392ab6513",
+      "event_time": "2026-09-25T05:40:15Z",
+      "event_name": "UpdateFunctionCode20150331v2",
+      "error_code": null,
+      "parameters": {
+        "functionName": "vautyn-collector"
+      }
+    },
+    {
+      "event_id": "a997dfa9-571f-4ba0-8dc8-838891751f38",
+      "event_time": "2026-09-25T05:43:40Z",
+      "event_name": "UpdateEventSourceMapping20150331",
+      "error_code": null,
+      "parameters": {
+        "uUID": "c2069cca-084f-4a69-869d-f42f9c1bde42",
+        "enabled": true
+      }
+    },
+    {
+      "event_id": "e068ccc1-4714-4f00-ab04-cf4dbc856288",
+      "event_time": "2026-09-25T05:43:40Z",
+      "event_name": "PutTargets",
+      "error_code": null,
+      "parameters": {
+        "rule": "vautyn-iam-attach-role-policy",
+        "targets": [
+          {
+            "id": "vautyn-correlation-queue",
+            "arn": "arn:aws:sqs:us-east-1:623242866475:vautyn-correlation"
+          }
+        ]
+      }
+    }
+  ]
+}

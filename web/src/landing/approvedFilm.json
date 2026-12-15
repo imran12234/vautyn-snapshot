@@ -1,0 +1,86 @@
+{
+  "durationSeconds": 69.184,
+  "width": 1920,
+  "height": 1080,
+  "fps": 60,
+  "assets": {
+    "video": {
+      "source": "vautyn-film-1080p60.mp4",
+      "filename": "video.mp4",
+      "sha256": "30bf3f2f63b649279114d19311492d2561cdec279c2bb98b06e0a0be11470a85"
+    },
+    "poster": {
+      "source": "poster.png",
+      "filename": "poster.png",
+      "sha256": "93df98b07af99d95addf739d5b4460059b0814164fc4644966f03031b9a9269a"
+    },
+    "srt": {
+      "source": "vautyn-film.srt",
+      "filename": "captions.srt",
+      "sha256": "0bf3ea00a40f3a8bc090509098243b3de2c07f84e5f109a305e6ac351e2ff61e"
+    },
+    "transcript": {
+      "source": "transcript.txt",
+      "filename": "transcript.txt",
+      "sha256": "6641a54ccc0378a13889abdbda73f7974b540dc03b9e92680ca7ba5355db9608"
+    }
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "title": "Your agent changed IAM.",
+      "startSeconds": 0.0,
+      "narration": "Your agent just changed an IAM role. AWS recorded it. But which tool call did it, and did it do what it said?",
+      "provenance": "Illustrative opening · fixture-led film"
+    },
+    {
+      "id": "flow",
+      "title": "Two records. One comparison.",
+      "startSeconds": 8.433333333333334,
+      "narration": "Vautyn puts the agent's own account beside the record AWS kept independently. Trace actions. Spot mismatches. See where evidence is missing.",
+      "provenance": "Illustrative flow · product architecture"
+    },
+    {
+      "id": "match",
+      "title": "The records agree.",
+      "startSeconds": 19.516666666666666,
+      "narration": "Action, role, policy: they agree. One tool call, attributed. And separately, within the boundary.",
+      "provenance": "Product UI · fixture data · policy finding: local test data"
+    },
+    {
+      "id": "contradiction",
+      "title": "The difference matters.",
+      "startSeconds": 29.216666666666665,
+      "narration": "Here the agent named one policy. AWS recorded another. Vautyn won't paper over it.",
+      "provenance": "Product UI · fixture data · sanitized live projection: F8-IAM"
+    },
+    {
+      "id": "missing",
+      "title": "A missing fact stays missing.",
+      "startSeconds": 38.71666666666667,
+      "narration": "AWS didn't record the target. The agent's claim can't fill the gap.",
+      "provenance": "Product UI · fixture data · policy finding: local test data"
+    },
+    {
+      "id": "ambiguity",
+      "title": "Too close to call.",
+      "startSeconds": 46.166666666666664,
+      "narration": "Both calls agree. Too close to call. No winner.",
+      "provenance": "Product UI · fixture data · sanitized live projection: F3b-2"
+    },
+    {
+      "id": "why",
+      "title": "Why Vautyn",
+      "startSeconds": 52.016666666666666,
+      "narration": "Why Vautyn? AWS's record is the authority. Gaps stay visible. Evidence is write-once. And it runs in your account.",
+      "provenance": "Product properties · current architecture"
+    },
+    {
+      "id": "close",
+      "title": "Agent actions. Explained.",
+      "startSeconds": 61.36666666666667,
+      "narration": "Every claim, checked against the record. Vautyn.",
+      "provenance": "Vautyn · local fixture demonstration"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "label": "SYNTHETIC offline production-function projection; not stored worker state",
+  "event_id": "246b97b8-8656-5a1d-bf9a-15ca0dd5dcf0",
+  "event_ref": "doc-d0c2aa71",
+  "policy": {
+    "outcome": "within_boundary",
+    "reason": "approved_tuple",
+    "rule_id": "VAUTYN-IAM-001",
+    "rule_version": 1,
+    "severity": null,
+    "boundary_considered": true,
+    "boundary_applicable": true,
+    "boundary_version": 1,
+    "boundary_digest": "a41fc49563c0d3409539cc0e327ff869e39266e52ee258a28894905a447cb98f",
+    "agent_id": "benchmark-agent",
+    "event_id": "246b97b8-8656-5a1d-bf9a-15ca0dd5dcf0",
+    "aws_account": "123456789012",
+    "execution_role_arn": "arn:aws:iam::123456789012:role/benchmark-agent",
+    "action": "iam:AttachRolePolicy",
+    "observed_role_name": "benchmark-target",
+    "observed_policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-a",
+    "error_code": null,
+    "source_identity": "v5fd7d0e32a005cec88a69188",
+    "missing_evidence": [],
+    "unsupported_evidence": [],
+    "malformed_evidence": []
+  },
+  "attribution": {
+    "outcome": "match",
+    "matched_span_id": "01000000000000000000000020",
+    "candidates": [
+      {
+        "span_id": "01000000000000000000000021",
+        "raw_ref": "doc-786f6c7b",
+        "eligible": false,
+        "reason": "policy_identity",
+        "score": {
+          "total": 99.97777777777777,
+          "action_points": 40.0,
+          "resource_points": 40.0,
+          "temporal_points": 19.977777777777778,
+          "delta_seconds": 1.0
+        }
+      },
+      {
+        "span_id": "01000000000000000000000020",
+        "raw_ref": "doc-ff5c0ad4",
+        "eligible": true,
+        "reason": null,
+        "score": {
+          "total": 99.95555555555555,
+          "action_points": 40.0,
+          "resource_points": 40.0,
+          "temporal_points": 19.955555555555556,
+          "delta_seconds": 2.0
+        }
+      },
+      {
+        "span_id": "01000000000000000000000023",
+        "raw_ref": "doc-501e6103",
+        "eligible": false,
+        "reason": "resource_identity",
+        "score": {
+          "total": 59.977777777777774,
+          "action_points": 40.0,
+          "resource_points": 0.0,
+          "temporal_points": 19.977777777777778,
+          "delta_seconds": 1.0
+        }
+      }
+    ]
+  },
+  "scope": "Complete fixed corpus for this session; Stage 1 event-905s through event+5s applied. No worker finalization or live delivery."
+}

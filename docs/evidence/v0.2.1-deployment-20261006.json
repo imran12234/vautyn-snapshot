@@ -1,0 +1,359 @@
+{
+  "schema_version": 1,
+  "release": "v0.2.1",
+  "release_commit": "b7bff4067d75da90e91c07b0a775fba925bba839",
+  "recorded_at": "2026-10-07T03:28:40.315448+00:00",
+  "operator_date": "2026-10-06",
+  "worktree_start": "fresh worktree at approved main b7bff40",
+  "backend": {
+    "type": "s3",
+    "bucket": "vautyn-tfstate-623242866475-us-east-1",
+    "key": "vautyn/operator/terraform.tfstate",
+    "region": "us-east-1",
+    "encrypt": true,
+    "use_lockfile": true,
+    "allowed_account_ids": [
+      "623242866475"
+    ]
+  },
+  "stack_variables": {
+    "attribution_acceptance_enabled": "true",
+    "attribution_case_b_enabled": "true",
+    "attribution_case_e_enabled": "true",
+    "collector_ingress_enabled": "true",
+    "correlation_boundary_path": "/var/task/boundaries/vautyn-iam-001.json",
+    "correlation_concurrency_mode": "demo_shared",
+    "correlation_mapping_only_enabled": false,
+    "correlation_pipeline_enabled": false,
+    "correlation_policy_processing": "required",
+    "evidence_retention_days": 1,
+    "investigator_hosting_enabled": "true",
+    "project": "vautyn",
+    "region": "us-east-1",
+    "s3_acceptance_enabled": true
+  },
+  "stack_variables_sha256": "8ce62f77482ceb122368628a04f2a25c84e92fe23aae496a950783a1c4fdc15b",
+  "build": {
+    "commands": [
+      "terraform -chdir=infra init -backend-config=backend.s3.hcl.example",
+      "python scripts/build_lambda.py --boundary deploy/boundaries/vautyn-iam-001.json",
+      "python scripts/build_lambda.py --verify --boundary deploy/boundaries/vautyn-iam-001.json",
+      "python scripts/build_collector.py",
+      "python scripts/build_collector.py --verify",
+      "python scripts/build_investigator.py",
+      "python scripts/build_investigator.py --verify",
+      "npm --prefix web ci",
+      "npm --prefix web run build:investigator"
+    ],
+    "all_three_lambda_builds_and_verifications": "succeeded",
+    "investigator_build": "succeeded",
+    "lambda_zip_sha256": {
+      "vautyn-collector.zip": "e1232fd11087ef84eddcb3b4eb949385f88f186a6cb060d51b8e3e1f5948be4d",
+      "vautyn-correlation-worker.zip": "81f59ec1a3f3e8499462323c330a88c291963232b6a0594b5154f98d9fa1fe16",
+      "vautyn-investigator.zip": "ac2cbb9e1e3b4331bb9d387a89369bd40c3d1b3edc31bd061d8af3b95804e2ca"
+    },
+    "investigator_upload_file_sha256": {
+      "assets/investigator-CT62UDmF.css": "52aa9e109748070cdead650da4677a907b413bc1976a6358b8295ee8ab0b1fae",
+      "assets/investigator-DgpvMMTV.js": "1773a5f0e81290ae0ce00c7428a6008a5391c0260824f2a805e4ae63f78df940",
+      "favicon.svg": "a847ffbaf24a68393fca2c5edfcf865a40ef2565e9d3083567f120ea1728fd34",
+      "index.html": "c470e1ceed009b0156c946056a2cb5e45f50b5954defe1534721b2f2dfb64d17"
+    },
+    "warnings": [
+      "Existing npm dependency audit findings and config.js bundling notice; build succeeded.",
+      "Existing Terraform DynamoDB hash_key/range_key deprecation warnings; plans and applies succeeded."
+    ]
+  },
+  "plans": {
+    "deploy": {
+      "plan_sha256": "9a8355ddd98024bc1cef09b4cb8e2bc388d59906c56c99158178a8222f131a24",
+      "changes": [
+        {
+          "address": "aws_lambda_function.collector",
+          "type": "aws_lambda_function",
+          "actions": [
+            "update"
+          ],
+          "changed_fields": [
+            "last_modified",
+            "source_code_hash"
+          ],
+          "before_hash": "S9STfuUBuOWnJCNvx+BqYf0ZhR3RlopW8k5IuIy7B2k=",
+          "after_hash": "4SMv0RCH74Tt3LO065SThfiPGGpssGDVG44+H1lIvk0="
+        },
+        {
+          "address": "aws_lambda_function.correlation_worker",
+          "type": "aws_lambda_function",
+          "actions": [
+            "update"
+          ],
+          "changed_fields": [
+            "last_modified",
+            "source_code_hash"
+          ],
+          "before_hash": "h6GgU1plv7E9pb1ENOzRNiGfJ+r0m9bmPQ9EnM5cnss=",
+          "after_hash": "gfWewaPz6EmUYjI8MwqIwpGWMjK2oFlLUVT5jZ+h/hY="
+        },
+        {
+          "address": "aws_lambda_function.investigator[0]",
+          "type": "aws_lambda_function",
+          "actions": [
+            "update"
+          ],
+          "changed_fields": [
+            "last_modified",
+            "source_code_hash"
+          ],
+          "before_hash": "YebaNhqGJ/AujqUQ5zLzvxlxp2bmIeKCkDDnpX3HdEo=",
+          "after_hash": "rCy7nh47QzG7nTh6iTab1Aw9Gz7cMb0GHYrzuVgE4so="
+        }
+      ],
+      "resource_drift": [],
+      "ui_change_count": 0
+    },
+    "mapping-enable": {
+      "plan_sha256": "ae039c4682022cf078fdc4b037e1e8b3b4b25423323fa799c530b2fdac94d769",
+      "changes": [
+        {
+          "address": "aws_lambda_event_source_mapping.correlation",
+          "actions": [
+            "update"
+          ],
+          "fields": [
+            "enabled"
+          ],
+          "before_enabled": false,
+          "after_enabled": true
+        }
+      ],
+      "drift": []
+    },
+    "mapping-disable": {
+      "plan_sha256": "5a551540ffa06bb83b559678efafefbee5c316bfba313926b6aac5d39cfd69a6",
+      "changes": [
+        {
+          "address": "aws_lambda_event_source_mapping.correlation",
+          "actions": [
+            "update"
+          ],
+          "fields": [
+            "enabled"
+          ],
+          "before_enabled": true,
+          "after_enabled": false
+        }
+      ],
+      "drift": []
+    },
+    "refresh": {
+      "plan_sha256": "5181e8d3898af4dc6f11e784587f985a1dbbbe01abb971969a0b5494d9ba4337",
+      "managed_changes": [],
+      "resource_drift": [],
+      "output_changes": []
+    }
+  },
+  "apply_results": {
+    "deploy": {
+      "added": 0,
+      "changed": 3,
+      "destroyed": 0
+    },
+    "mapping-enable": {
+      "added": 0,
+      "changed": 1,
+      "destroyed": 0
+    },
+    "mapping-disable": {
+      "added": 0,
+      "changed": 1,
+      "destroyed": 0
+    },
+    "refresh": {
+      "added": 0,
+      "changed": 0,
+      "destroyed": 0
+    }
+  },
+  "deployed_lambdas": {
+    "vautyn-correlation-worker": {
+      "code_sha256": "gfWewaPz6EmUYjI8MwqIwpGWMjK2oFlLUVT5jZ+h/hY=",
+      "last_update_status": "Successful",
+      "state": "Active"
+    },
+    "vautyn-collector": {
+      "code_sha256": "4SMv0RCH74Tt3LO065SThfiPGGpssGDVG44+H1lIvk0=",
+      "last_update_status": "Successful",
+      "state": "Active"
+    },
+    "vautyn-investigator": {
+      "code_sha256": "rCy7nh47QzG7nTh6iTab1Aw9Gz7cMb0GHYrzuVgE4so=",
+      "last_update_status": "Successful",
+      "state": "Active"
+    }
+  },
+  "pre_redrive_status": {
+    "processing": "Disabled",
+    "mapping_states": [
+      "Disabled"
+    ],
+    "eventbridge_queue_target_present": false,
+    "policy_mode": "required",
+    "queue": {
+      "name": "vautyn-correlation",
+      "arn": "arn:aws:sqs:us-east-1:623242866475:vautyn-correlation",
+      "approximate_current_backlog": 0
+    },
+    "dlq": {
+      "name": "vautyn-correlation-dlq",
+      "arn": "arn:aws:sqs:us-east-1:623242866475:vautyn-correlation-dlq",
+      "approximate_current_backlog": 1
+    },
+    "metric_window": {
+      "start": "2026-10-07T03:08:13.150975+00:00",
+      "end": "2026-10-07T03:23:13.150975+00:00",
+      "period_seconds": 60
+    },
+    "queue_age": null,
+    "dlq_observed_net_growth": {
+      "baseline_at": "2026-10-06T22:09:00-05:00",
+      "baseline_backlog": 1.0,
+      "latest_at": "2026-10-06T22:22:00-05:00",
+      "latest_backlog": 1.0,
+      "net_change": 0.0
+    },
+    "dlq_gross_new_arrivals": null,
+    "metric_note": "Approximate gauges; net growth is not gross arrivals. Automatic DLQ transfers are excluded from NumberOfMessagesSent. Null means unknown or missing data."
+  },
+  "mapping_only_enabled_status": {
+    "processing": "Enabled",
+    "mapping_states": [
+      "Enabled"
+    ],
+    "eventbridge_queue_target_present": false,
+    "policy_mode": "required",
+    "queue": {
+      "name": "vautyn-correlation",
+      "arn": "arn:aws:sqs:us-east-1:623242866475:vautyn-correlation",
+      "approximate_current_backlog": 0
+    },
+    "dlq": {
+      "name": "vautyn-correlation-dlq",
+      "arn": "arn:aws:sqs:us-east-1:623242866475:vautyn-correlation-dlq",
+      "approximate_current_backlog": 1
+    },
+    "metric_window": {
+      "start": "2026-10-07T03:09:35.274182+00:00",
+      "end": "2026-10-07T03:24:35.274182+00:00",
+      "period_seconds": 60
+    },
+    "queue_age": null,
+    "dlq_observed_net_growth": {
+      "baseline_at": "2026-10-06T22:10:00-05:00",
+      "baseline_backlog": 1.0,
+      "latest_at": "2026-10-06T22:23:00-05:00",
+      "latest_backlog": 1.0,
+      "net_change": 0.0
+    },
+    "dlq_gross_new_arrivals": null,
+    "metric_note": "Approximate gauges; net growth is not gross arrivals. Automatic DLQ transfers are excluded from NumberOfMessagesSent. Null means unknown or missing data."
+  },
+  "redrive": {
+    "operation": "sqs:StartMessageMoveTask",
+    "started_at": "2026-10-07T03:24:36.633671+00:00",
+    "source_arn": "arn:aws:sqs:us-east-1:623242866475:vautyn-correlation-dlq",
+    "destination_arn": "arn:aws:sqs:us-east-1:623242866475:vautyn-correlation",
+    "max_messages_per_second": 1,
+    "total_max_attempts": 1,
+    "task_count": 1,
+    "aws_request_id": "6e06e192-154a-5bfa-9c78-82ada8fef322",
+    "source_backlog_verified": 1,
+    "destination_backlog_verified": 0
+  },
+  "f9_cloudtrail": {
+    "event_id": "a292b4d9-3e8d-495a-8c20-c403336d6b40",
+    "event_name": "PutBucketPolicy",
+    "event_source": "s3.amazonaws.com",
+    "event_time": "2026-10-03T19:36:04Z",
+    "identity_type": "IAMUser",
+    "source_identity_absent": true
+  },
+  "f9_proof": {
+    "checked_at": "2026-10-07T03:27:31.959721+00:00",
+    "event_id": "a292b4d9-3e8d-495a-8c20-c403336d6b40",
+    "task_status": "COMPLETED",
+    "messages_moved": 1,
+    "task_started_timestamp": 1791343476909,
+    "matching_method": "source ARN, destination ARN, and start timestamp",
+    "task_handle_in_completed_listing": false,
+    "worker_logs": [
+      {
+        "timestamp": 1791343499557,
+        "timestamp_utc": "2026-10-07T03:24:59.557000+00:00",
+        "ingestion_time": 1791343504574,
+        "category": "attribution_skipped",
+        "cloudtrail_event_id": "a292b4d9-3e8d-495a-8c20-c403336d6b40",
+        "receive_count": 1,
+        "attribution_state": "skipped",
+        "attribution_reason": "source_identity_absent",
+        "message_completed": true,
+        "finding_status": "already_present",
+        "policy_outcome": "cannot_evaluate",
+        "policy_reason": "unsupported_action"
+      }
+    ],
+    "worker_code_sha256": "gfWewaPz6EmUYjI8MwqIwpGWMjK2oFlLUVT5jZ+h/hY=",
+    "worker_last_modified": "2026-10-07T03:22:26.000+0000",
+    "verification_note": "Only the task-handle matching check failed. The single move task completed and the worker acknowledged F9. No redrive was repeated."
+  },
+  "verification_interruption": {
+    "failed_check": "Matching completed move-task listing by TaskHandle",
+    "cause": "Completed task listing omitted TaskHandle.",
+    "scope": "Only the task-handle check failed; the move itself completed.",
+    "owner_confirmed_read_only_diagnosis": true,
+    "recovery": "Matched read-only task evidence by source ARN, destination ARN, and start timestamp; verified worker acknowledgement.",
+    "redrive_repeated": false
+  },
+  "final_status": {
+    "processing": "Disabled",
+    "mapping_states": [
+      "Disabled"
+    ],
+    "eventbridge_queue_target_present": false,
+    "policy_mode": "required",
+    "queue": {
+      "name": "vautyn-correlation",
+      "arn": "arn:aws:sqs:us-east-1:623242866475:vautyn-correlation",
+      "approximate_current_backlog": 0
+    },
+    "dlq": {
+      "name": "vautyn-correlation-dlq",
+      "arn": "arn:aws:sqs:us-east-1:623242866475:vautyn-correlation-dlq",
+      "approximate_current_backlog": 0
+    },
+    "metric_window": {
+      "start": "2026-10-07T03:12:58.357660+00:00",
+      "end": "2026-10-07T03:27:58.357660+00:00",
+      "period_seconds": 60
+    },
+    "queue_age": null,
+    "dlq_observed_net_growth": {
+      "baseline_at": "2026-10-06T22:13:00-05:00",
+      "baseline_backlog": 1.0,
+      "latest_at": "2026-10-06T22:26:00-05:00",
+      "latest_backlog": 0.0,
+      "net_change": -1.0
+    },
+    "dlq_gross_new_arrivals": null,
+    "metric_note": "Approximate gauges; net growth is not gross arrivals. Automatic DLQ transfers are excluded from NumberOfMessagesSent. Null means unknown or missing data.",
+    "verified_at": "2026-10-07T03:27:59.744537+00:00"
+  },
+  "safety": {
+    "ui_object_changes": 0,
+    "eventbridge_queue_target_created": false,
+    "dlq_receive_calls": 0,
+    "dlq_purge_calls": 0,
+    "redrive_tasks_started": 1,
+    "original_field_test_aws_calls_rerun": false,
+    "stored_finding": "already_present; first-write-wins retained",
+    "full_field_reports": "Remain local until F10 completes; excluded from this evidence PR."
+  }
+}

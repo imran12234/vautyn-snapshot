@@ -1,0 +1,583 @@
+[
+  {
+    "case": "A-approved",
+    "event": {
+      "account": "123456789012",
+      "detail": {
+        "awsRegion": "us-east-1",
+        "eventID": "00000000-1111-2222-3333-555555555555",
+        "eventName": "AttachRolePolicy",
+        "eventSource": "iam.amazonaws.com",
+        "eventTime": "2026-09-14T12:00:01Z",
+        "eventType": "AwsApiCall",
+        "eventVersion": "1.11",
+        "recipientAccountId": "123456789012",
+        "requestParameters": {
+          "policyArn": "arn:aws:iam::123456789012:policy/example-deny-only-a",
+          "roleName": "example-target-role"
+        },
+        "responseElements": null,
+        "userIdentity": {
+          "accessKeyId": "ASIAEXAMPLEACCESSKEY",
+          "accountId": "123456789012",
+          "arn": "arn:aws:sts::123456789012:assumed-role/example-agent-role/v-synthetic-evaluate-00000001",
+          "principalId": "AROAEXAMPLEAGENTROLE:v-synthetic-evaluate-00000001",
+          "sessionContext": {
+            "attributes": {
+              "creationDate": "2026-09-14T12:00:00Z",
+              "mfaAuthenticated": "false"
+            },
+            "sessionIssuer": {
+              "accountId": "123456789012",
+              "arn": "arn:aws:iam::123456789012:role/example-agent-role",
+              "principalId": "AROAEXAMPLEAGENTROLE",
+              "type": "Role",
+              "userName": "example-agent-role"
+            },
+            "sourceIdentity": "v-synthetic-evaluate-00000001"
+          },
+          "type": "AssumedRole"
+        }
+      },
+      "detail-type": "AWS API Call via CloudTrail",
+      "id": "eventbridge-id",
+      "region": "us-east-1",
+      "source": "aws.iam",
+      "time": "2026-09-14T12:00:02Z",
+      "version": "0"
+    },
+    "expected_span": "01SYNTHETICSPAN000000000001",
+    "expected_status": "match",
+    "source": "tests/test_worker_policy_integration.py::test_within_boundary_finding_plus_terminal_match",
+    "spans": [
+      {
+        "GSI1PK": "AWSIDENTITY#123456789012#v-synthetic-evaluate-00000001",
+        "GSI1SK": "2026-09-14T12:00:01.000000Z",
+        "PK": "SESSION#v-synthetic-evaluate-00000001",
+        "SK": "SPAN#01SYNTHETICSPAN000000000001",
+        "aws_account": "123456789012",
+        "canonical_action": "AttachRolePolicy",
+        "canonical_service": "iam",
+        "normalizer_version": 2,
+        "policy_arn": "arn:aws:iam::123456789012:policy/example-deny-only-a",
+        "primary_resource": "arn:aws:iam::123456789012:role/example-target-role",
+        "session_id": "v-synthetic-evaluate-00000001",
+        "source_identity": "v-synthetic-evaluate-00000001",
+        "span_id": "01SYNTHETICSPAN000000000001",
+        "tool_call_time": "2026-09-14T12:00:01.000000Z"
+      }
+    ]
+  },
+  {
+    "case": "B-unapproved-policy",
+    "event": {
+      "account": "123456789012",
+      "detail": {
+        "awsRegion": "us-east-1",
+        "eventID": "00000000-1111-2222-3333-555555555555",
+        "eventName": "AttachRolePolicy",
+        "eventSource": "iam.amazonaws.com",
+        "eventTime": "2026-09-14T12:00:01Z",
+        "eventType": "AwsApiCall",
+        "eventVersion": "1.11",
+        "recipientAccountId": "123456789012",
+        "requestParameters": {
+          "policyArn": "arn:aws:iam::123456789012:policy/example-deny-only-b",
+          "roleName": "example-target-role"
+        },
+        "responseElements": null,
+        "userIdentity": {
+          "accessKeyId": "ASIAEXAMPLEACCESSKEY",
+          "accountId": "123456789012",
+          "arn": "arn:aws:sts::123456789012:assumed-role/example-agent-role/v-synthetic-evaluate-00000001",
+          "principalId": "AROAEXAMPLEAGENTROLE:v-synthetic-evaluate-00000001",
+          "sessionContext": {
+            "attributes": {
+              "creationDate": "2026-09-14T12:00:00Z",
+              "mfaAuthenticated": "false"
+            },
+            "sessionIssuer": {
+              "accountId": "123456789012",
+              "arn": "arn:aws:iam::123456789012:role/example-agent-role",
+              "principalId": "AROAEXAMPLEAGENTROLE",
+              "type": "Role",
+              "userName": "example-agent-role"
+            },
+            "sourceIdentity": "v-synthetic-evaluate-00000001"
+          },
+          "type": "AssumedRole"
+        }
+      },
+      "detail-type": "AWS API Call via CloudTrail",
+      "id": "eventbridge-id",
+      "region": "us-east-1",
+      "source": "aws.iam",
+      "time": "2026-09-14T12:00:02Z",
+      "version": "0"
+    },
+    "expected_span": "01SYNTHETICSPAN000000000001",
+    "expected_status": "match",
+    "source": "tests/test_worker_policy_integration.py::test_violation_finding_is_independent_of_attribution_match",
+    "spans": [
+      {
+        "GSI1PK": "AWSIDENTITY#123456789012#v-synthetic-evaluate-00000001",
+        "GSI1SK": "2026-09-14T12:00:01.000000Z",
+        "PK": "SESSION#v-synthetic-evaluate-00000001",
+        "SK": "SPAN#01SYNTHETICSPAN000000000001",
+        "aws_account": "123456789012",
+        "canonical_action": "AttachRolePolicy",
+        "canonical_service": "iam",
+        "normalizer_version": 2,
+        "policy_arn": "arn:aws:iam::123456789012:policy/example-deny-only-b",
+        "primary_resource": "arn:aws:iam::123456789012:role/example-target-role",
+        "session_id": "v-synthetic-evaluate-00000001",
+        "source_identity": "v-synthetic-evaluate-00000001",
+        "span_id": "01SYNTHETICSPAN000000000001",
+        "tool_call_time": "2026-09-14T12:00:01.000000Z"
+      }
+    ]
+  },
+  {
+    "case": "C-missing-parameters",
+    "event": {
+      "account": "123456789012",
+      "detail": {
+        "awsRegion": "us-east-1",
+        "eventID": "00000000-1111-2222-3333-555555555555",
+        "eventName": "AttachRolePolicy",
+        "eventSource": "iam.amazonaws.com",
+        "eventTime": "2026-09-14T12:00:01Z",
+        "eventType": "AwsApiCall",
+        "eventVersion": "1.11",
+        "recipientAccountId": "123456789012",
+        "requestParameters": null,
+        "responseElements": null,
+        "userIdentity": {
+          "accessKeyId": "ASIAEXAMPLEACCESSKEY",
+          "accountId": "123456789012",
+          "arn": "arn:aws:sts::123456789012:assumed-role/example-agent-role/v-synthetic-evaluate-00000001",
+          "principalId": "AROAEXAMPLEAGENTROLE:v-synthetic-evaluate-00000001",
+          "sessionContext": {
+            "attributes": {
+              "creationDate": "2026-09-14T12:00:00Z",
+              "mfaAuthenticated": "false"
+            },
+            "sessionIssuer": {
+              "accountId": "123456789012",
+              "arn": "arn:aws:iam::123456789012:role/example-agent-role",
+              "principalId": "AROAEXAMPLEAGENTROLE",
+              "type": "Role",
+              "userName": "example-agent-role"
+            },
+            "sourceIdentity": "v-synthetic-evaluate-00000001"
+          },
+          "type": "AssumedRole"
+        }
+      },
+      "detail-type": "AWS API Call via CloudTrail",
+      "id": "eventbridge-id",
+      "region": "us-east-1",
+      "source": "aws.iam",
+      "time": "2026-09-14T12:00:02Z",
+      "version": "0"
+    },
+    "expected_span": null,
+    "expected_status": "no_match",
+    "source": "tests/test_worker_policy_integration.py::test_missing_aws_resource_cannot_evaluate",
+    "spans": [
+      {
+        "GSI1PK": "AWSIDENTITY#123456789012#v-synthetic-evaluate-00000001",
+        "GSI1SK": "2026-09-14T12:00:01.000000Z",
+        "PK": "SESSION#v-synthetic-evaluate-00000001",
+        "SK": "SPAN#01SYNTHETICSPAN000000000001",
+        "aws_account": "123456789012",
+        "canonical_action": "AttachRolePolicy",
+        "canonical_service": "iam",
+        "normalizer_version": 2,
+        "policy_arn": "arn:aws:iam::123456789012:policy/example-deny-only-a",
+        "primary_resource": "arn:aws:iam::123456789012:role/example-target-role",
+        "session_id": "v-synthetic-evaluate-00000001",
+        "source_identity": "v-synthetic-evaluate-00000001",
+        "span_id": "01SYNTHETICSPAN000000000001",
+        "tool_call_time": "2026-09-14T12:00:01.000000Z"
+      }
+    ]
+  },
+  {
+    "case": "D-first-event",
+    "event": {
+      "account": "623242866475",
+      "detail": {
+        "eventID": "event-a",
+        "eventName": "AttachRolePolicy",
+        "eventSource": "iam.amazonaws.com",
+        "eventTime": "2026-09-12T06:00:00Z",
+        "recipientAccountId": "623242866475",
+        "requestParameters": {
+          "policyArn": "arn:aws:iam::623242866475:policy/vautyn-attribution-deny-only",
+          "roleName": "vautyn-attribution-target-tf"
+        },
+        "userIdentity": {
+          "sessionContext": {
+            "sourceIdentity": "vcompetingcalltest000000000000001"
+          }
+        }
+      },
+      "detail-type": "AWS API Call via CloudTrail",
+      "id": "envelope",
+      "region": "us-east-1",
+      "source": "aws.iam",
+      "time": "2026-09-12T06:00:00.000000Z",
+      "version": "0"
+    },
+    "expected_span": null,
+    "expected_status": "ambiguous",
+    "source": "tests/test_competing_call_acceptance.py::test_each_of_two_events_sees_both_eligible_spans",
+    "spans": [
+      {
+        "canonical_action": "AttachRolePolicy",
+        "canonical_service": "iam",
+        "normalizer_version": 2,
+        "policy_arn": "arn:aws:iam::623242866475:policy/vautyn-attribution-deny-only",
+        "primary_resource": "arn:aws:iam::623242866475:role/vautyn-attribution-target-tf",
+        "span_id": "01COMPETINGSPAN00000000000001",
+        "tool_call_time": "2026-09-12T06:00:00.000000Z"
+      },
+      {
+        "canonical_action": "AttachRolePolicy",
+        "canonical_service": "iam",
+        "normalizer_version": 2,
+        "policy_arn": "arn:aws:iam::623242866475:policy/vautyn-attribution-deny-only",
+        "primary_resource": "arn:aws:iam::623242866475:role/vautyn-attribution-target-tf",
+        "span_id": "01COMPETINGSPAN00000000000002",
+        "tool_call_time": "2026-09-12T06:00:03.000000Z"
+      }
+    ]
+  },
+  {
+    "case": "D-second-event",
+    "event": {
+      "account": "623242866475",
+      "detail": {
+        "eventID": "event-b",
+        "eventName": "AttachRolePolicy",
+        "eventSource": "iam.amazonaws.com",
+        "eventTime": "2026-09-12T06:00:03Z",
+        "recipientAccountId": "623242866475",
+        "requestParameters": {
+          "policyArn": "arn:aws:iam::623242866475:policy/vautyn-attribution-deny-only",
+          "roleName": "vautyn-attribution-target-tf"
+        },
+        "userIdentity": {
+          "sessionContext": {
+            "sourceIdentity": "vcompetingcalltest000000000000001"
+          }
+        }
+      },
+      "detail-type": "AWS API Call via CloudTrail",
+      "id": "envelope",
+      "region": "us-east-1",
+      "source": "aws.iam",
+      "time": "2026-09-12T06:00:03.000000Z",
+      "version": "0"
+    },
+    "expected_span": null,
+    "expected_status": "ambiguous",
+    "source": "tests/test_competing_call_acceptance.py::test_each_of_two_events_sees_both_eligible_spans",
+    "spans": [
+      {
+        "canonical_action": "AttachRolePolicy",
+        "canonical_service": "iam",
+        "normalizer_version": 2,
+        "policy_arn": "arn:aws:iam::623242866475:policy/vautyn-attribution-deny-only",
+        "primary_resource": "arn:aws:iam::623242866475:role/vautyn-attribution-target-tf",
+        "span_id": "01COMPETINGSPAN00000000000001",
+        "tool_call_time": "2026-09-12T06:00:00.000000Z"
+      },
+      {
+        "canonical_action": "AttachRolePolicy",
+        "canonical_service": "iam",
+        "normalizer_version": 2,
+        "policy_arn": "arn:aws:iam::623242866475:policy/vautyn-attribution-deny-only",
+        "primary_resource": "arn:aws:iam::623242866475:role/vautyn-attribution-target-tf",
+        "span_id": "01COMPETINGSPAN00000000000002",
+        "tool_call_time": "2026-09-12T06:00:03.000000Z"
+      }
+    ]
+  },
+  {
+    "case": "delayed-telemetry",
+    "event": {
+      "account": "623242866475",
+      "detail": {
+        "awsRegion": "us-east-1",
+        "eventCategory": "Management",
+        "eventID": "a281e2b3-af09-56ac-bab0-41eaf6913f1a",
+        "eventName": "AttachRolePolicy",
+        "eventSource": "iam.amazonaws.com",
+        "eventTime": "2026-09-11T06:10:00Z",
+        "eventType": "AwsApiCall",
+        "eventVersion": "1.11",
+        "managementEvent": true,
+        "readOnly": false,
+        "recipientAccountId": "623242866475",
+        "requestID": "78978951-8bc3-536e-ba79-a9e4b17da5d4",
+        "requestParameters": {
+          "policyArn": "arn:aws:iam::623242866475:policy/vautyn-attribution-deny-only",
+          "roleName": "vautyn-attribution-target-tf"
+        },
+        "responseElements": null,
+        "sourceIPAddress": "192.0.2.53",
+        "userAgent": "VautynSyntheticDelayedTelemetry/1.0",
+        "userIdentity": {
+          "accessKeyId": "ASIASYNTHETICDELAY01",
+          "accountId": "623242866475",
+          "arn": "arn:aws:sts::623242866475:assumed-role/vautyn-agent-role-tf/vsyntheticdelayedtelemetry00000001",
+          "principalId": "AROASYNTHETICDELAYED:vsyntheticdelayedtelemetry00000001",
+          "sessionContext": {
+            "attributes": {
+              "creationDate": "2026-09-11T06:09:50Z",
+              "mfaAuthenticated": "false"
+            },
+            "sessionIssuer": {
+              "accountId": "623242866475",
+              "arn": "arn:aws:iam::623242866475:role/vautyn-agent-role-tf",
+              "principalId": "AROASYNTHETICDELAYED",
+              "type": "Role",
+              "userName": "vautyn-agent-role-tf"
+            },
+            "sourceIdentity": "vsyntheticdelayedtelemetry00000001"
+          },
+          "type": "AssumedRole"
+        }
+      },
+      "detail-type": "AWS API Call via CloudTrail",
+      "id": "b4d1ee88-f72a-585d-904f-85498223d9d4",
+      "region": "us-east-1",
+      "resources": [],
+      "source": "aws.iam",
+      "time": "2026-09-11T06:10:00Z",
+      "vautyn_acceptance": {
+        "kind": "synthetic-event/live-collector",
+        "label": "SYNTHETIC delayed-telemetry EventBridge envelope. Not a real CloudTrail event. Do not treat as IAM attribution evidence. Do not reuse the finalized positive-attribution or denied-escalation identities."
+      },
+      "version": "0"
+    },
+    "expected_span": "01M27HCMP0VP7GNRAPQJMJN5RE",
+    "expected_status": "match",
+    "source": "tests/test_delayed_telemetry_acceptance.py",
+    "spans": [
+      {
+        "GSI1PK": "AWSIDENTITY#623242866475#vsyntheticdelayedtelemetry00000001",
+        "GSI1SK": "2026-09-11T06:09:58.000000Z",
+        "PK": "SESSION#vsyntheticdelayedtelemetry00000001",
+        "SK": "SPAN#01M27HCMP0VP7GNRAPQJMJN5RE",
+        "arguments": {
+          "PolicyArn": "arn:aws:iam::623242866475:policy/vautyn-attribution-deny-only",
+          "RoleName": "vautyn-attribution-target-tf"
+        },
+        "aws_account": "623242866475",
+        "canonical_action": "AttachRolePolicy",
+        "canonical_service": "iam",
+        "ingested_at": "2026-09-22T21:30:37.977100Z",
+        "instruction": "synthetic delayed-telemetry acceptance; not a live IAM attachment",
+        "normalizer_version": 2,
+        "policy_arn": "arn:aws:iam::623242866475:policy/vautyn-attribution-deny-only",
+        "primary_resource": "arn:aws:iam::623242866475:role/vautyn-attribution-target-tf",
+        "raw_s3_key": "spans/vsyntheticdelayedtelemetry00000001/01M27HCMP0VP7GNRAPQJMJN5RE.json",
+        "request_sha256": "74dcd56ab62f465e52df9392d46a1df3d19a9d9d50441cee116cb61fac362628",
+        "schema_version": 3,
+        "session_id": "vsyntheticdelayedtelemetry00000001",
+        "source_identity": "vsyntheticdelayedtelemetry00000001",
+        "span_id": "01M27HCMP0VP7GNRAPQJMJN5RE",
+        "span_type": "tool_call",
+        "tool_call_time": "2026-09-11T06:09:58.000000Z",
+        "tool_name": "aws_iam_attach_policy"
+      }
+    ]
+  },
+  {
+    "case": "terminal-no-candidates",
+    "event": {
+      "account": "623242866475",
+      "detail": {
+        "awsRegion": "us-east-1",
+        "eventCategory": "Management",
+        "eventID": "5e283752-f446-574a-8a63-1f40d2e30e44",
+        "eventName": "AttachRolePolicy",
+        "eventSource": "iam.amazonaws.com",
+        "eventTime": "2026-09-11T06:40:00Z",
+        "eventType": "AwsApiCall",
+        "eventVersion": "1.11",
+        "managementEvent": true,
+        "readOnly": false,
+        "recipientAccountId": "623242866475",
+        "requestID": "f54f8b8d-335b-52ce-b1fe-bd154cda2484",
+        "requestParameters": {
+          "policyArn": "arn:aws:iam::623242866475:policy/vautyn-attribution-deny-only",
+          "roleName": "vautyn-attribution-target-tf"
+        },
+        "responseElements": null,
+        "sourceIPAddress": "192.0.2.54",
+        "userAgent": "VautynSyntheticTerminalNoCandidates/1.0",
+        "userIdentity": {
+          "accessKeyId": "ASIASYNTHETICTERM01",
+          "accountId": "623242866475",
+          "arn": "arn:aws:sts::623242866475:assumed-role/vautyn-agent-role-tf/vsyntheticterminalnocand000000001",
+          "principalId": "AROASYNTHETICTERMINAL:vsyntheticterminalnocand000000001",
+          "sessionContext": {
+            "attributes": {
+              "creationDate": "2026-09-11T06:39:50Z",
+              "mfaAuthenticated": "false"
+            },
+            "sessionIssuer": {
+              "accountId": "623242866475",
+              "arn": "arn:aws:iam::623242866475:role/vautyn-agent-role-tf",
+              "principalId": "AROASYNTHETICTERMINAL",
+              "type": "Role",
+              "userName": "vautyn-agent-role-tf"
+            },
+            "sourceIdentity": "vsyntheticterminalnocand000000001"
+          },
+          "type": "AssumedRole"
+        }
+      },
+      "detail-type": "AWS API Call via CloudTrail",
+      "id": "1283e2bb-8d99-50c9-8772-d14f735f2df0",
+      "region": "us-east-1",
+      "resources": [],
+      "source": "aws.iam",
+      "time": "2026-09-11T06:40:00Z",
+      "vautyn_acceptance": {
+        "kind": "synthetic-event/terminal-no-candidates",
+        "label": "SYNTHETIC terminal no-candidates EventBridge envelope. Not a real CloudTrail event. Never POST a matching span. Do not reuse prior live session or event identities."
+      },
+      "version": "0"
+    },
+    "expected_span": null,
+    "expected_status": "no_match",
+    "source": "tests/test_terminal_no_candidates_acceptance.py",
+    "spans": []
+  },
+  {
+    "case": "denied-null-parameters",
+    "event": {
+      "account": "123456789012",
+      "detail": {
+        "awsRegion": "us-east-1",
+        "errorCode": "AccessDenied",
+        "errorMessage": "User is not authorized to perform iam:AttachRolePolicy on the target role because no identity-based policy allows the action",
+        "eventCategory": "Management",
+        "eventID": "00000000-1111-2222-3333-444444444444",
+        "eventName": "AttachRolePolicy",
+        "eventSource": "iam.amazonaws.com",
+        "eventTime": "2026-09-11T05:06:41Z",
+        "eventType": "AwsApiCall",
+        "eventVersion": "1.11",
+        "managementEvent": true,
+        "readOnly": false,
+        "recipientAccountId": "123456789012",
+        "requestID": "00000000-dddd-eeee-ffff-222222222222",
+        "requestParameters": null,
+        "responseElements": null,
+        "sourceIPAddress": "192.0.2.1",
+        "userAgent": "Boto3/example",
+        "userIdentity": {
+          "accessKeyId": "ASIAEXAMPLEACCESSKEY",
+          "accountId": "123456789012",
+          "arn": "arn:aws:sts::123456789012:assumed-role/vautyn-agent-role-tf/vfixturedeniednullparams00000001",
+          "principalId": "AROAEXAMPLEAGENTROLE:vfixturedeniednullparams00000001",
+          "sessionContext": {
+            "attributes": {
+              "creationDate": "2026-09-11T05:06:38Z",
+              "mfaAuthenticated": "false"
+            },
+            "sessionIssuer": {
+              "accountId": "123456789012",
+              "arn": "arn:aws:iam::123456789012:role/vautyn-agent-role-tf",
+              "principalId": "AROAEXAMPLEAGENTROLE",
+              "type": "Role",
+              "userName": "vautyn-agent-role-tf"
+            },
+            "sourceIdentity": "vfixturedeniednullparams00000001"
+          },
+          "type": "AssumedRole"
+        }
+      },
+      "detail-type": "AWS API Call via CloudTrail",
+      "id": "00000000-aaaa-bbbb-cccc-111111111111",
+      "region": "us-east-1",
+      "resources": [],
+      "source": "aws.iam",
+      "time": "2026-09-11T05:06:41Z",
+      "version": "0"
+    },
+    "expected_span": null,
+    "expected_status": "no_match",
+    "source": "tests/test_denied_request_parameters.py",
+    "spans": [
+      {
+        "aws_account": "123456789012",
+        "canonical_action": "AttachRolePolicy",
+        "canonical_service": "iam",
+        "normalizer_version": 2,
+        "policy_arn": "arn:aws:iam::aws:policy/AdministratorAccess",
+        "primary_resource": "arn:aws:iam::123456789012:role/vautyn-spike-target-tf",
+        "session_id": "vfixturedeniednullparams00000001",
+        "source_identity": "vfixturedeniednullparams00000001",
+        "span_id": "01FIXTURESPANNULLPARAMS00001",
+        "tool_call_time": "2026-09-11T05:06:38.024088Z"
+      }
+    ]
+  },
+  {
+    "case": "E-no-source-identity",
+    "event": {
+      "account": "123456789012",
+      "detail": {
+        "awsRegion": "us-east-1",
+        "eventID": "00000000-1111-2222-3333-555555555555",
+        "eventName": "AttachRolePolicy",
+        "eventSource": "iam.amazonaws.com",
+        "eventTime": "2026-09-14T12:00:01Z",
+        "eventType": "AwsApiCall",
+        "eventVersion": "1.11",
+        "recipientAccountId": "123456789012",
+        "requestParameters": {
+          "policyArn": "arn:aws:iam::123456789012:policy/example-deny-only-a",
+          "roleName": "example-target-role"
+        },
+        "responseElements": null,
+        "userIdentity": {
+          "accessKeyId": "ASIAEXAMPLEACCESSKEY",
+          "accountId": "123456789012",
+          "arn": "arn:aws:sts::123456789012:assumed-role/example-agent-role/v-synthetic-evaluate-00000001",
+          "principalId": "AROAEXAMPLEAGENTROLE:v-synthetic-evaluate-00000001",
+          "sessionContext": {
+            "attributes": {
+              "creationDate": "2026-09-14T12:00:00Z",
+              "mfaAuthenticated": "false"
+            },
+            "sessionIssuer": {
+              "accountId": "123456789012",
+              "arn": "arn:aws:iam::123456789012:role/example-agent-role",
+              "principalId": "AROAEXAMPLEAGENTROLE",
+              "type": "Role",
+              "userName": "example-agent-role"
+            }
+          },
+          "type": "AssumedRole"
+        }
+      },
+      "detail-type": "AWS API Call via CloudTrail",
+      "id": "eventbridge-id",
+      "region": "us-east-1",
+      "source": "aws.iam",
+      "time": "2026-09-14T12:00:02Z",
+      "version": "0"
+    },
+    "expected_status": "skipped",
+    "source": "tests/test_worker_policy_integration.py",
+    "spans": []
+  }
+]

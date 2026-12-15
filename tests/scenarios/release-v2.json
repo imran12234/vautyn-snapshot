@@ -1,0 +1,1753 @@
+{
+  "schema_version": 1,
+  "version": "release-v2",
+  "approval": "pending_owner_review",
+  "scope": "Stage 2: s3:PutBucketPolicy attribution and shared correctness rules; synthetic local fixtures, not live AWS acceptance.",
+  "provenance": {
+    "field_level_evidence": "docs/evidence/phase3-put-bucket-policy-20261001.json",
+    "shared_rules_reference": "tests/scenarios/release-v1.json",
+    "observed_sample_count": 6,
+    "fixture_kind": "synthetic",
+    "notes": [
+      "The discovery file is a field-level summary, not complete preserved CloudTrail envelopes; no case is labelled replay.",
+      "All account, bucket, event, policy and span values here are constructed placeholders; historical live bucket names and IDs are omitted.",
+      "The owner approved the bucket_policy_sha256 collector-owned field and event_resource_conflict/action_identity gate reasons. These revised draft answers still require owner review before freeze and implementation."
+    ]
+  },
+  "first_received_at": "2026-10-01T12:00:02Z",
+  "boundary": {
+    "schema_version": 1,
+    "agent_id": "release-agent",
+    "boundary_version": 1,
+    "execution_identity": {
+      "account_id": "123456789012",
+      "role_arn": "arn:aws:iam::123456789012:role/release-agent"
+    },
+    "allow": [
+      {
+        "action": "iam:AttachRolePolicy",
+        "role_arn": "arn:aws:iam::123456789012:role/release-target",
+        "policy_arn": "arn:aws:iam::123456789012:policy/release-deny-only"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "S1",
+      "evidence_kind": "synthetic",
+      "rationale": "One matching S3 call, with a stored final record remaining first-write-wins.",
+      "event": {
+        "eventID": "00000000-0000-4000-8000-000000000001",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "PutBucketPolicy",
+        "eventTime": "2026-10-01T12:00:01Z",
+        "recipientAccountId": "123456789012",
+        "requestParameters": {
+          "bucketName": "release-synthetic-bucket",
+          "bucketPolicy": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Sid": "DenyUnencrypted",
+                "Effect": "Deny",
+                "Principal": "*",
+                "Action": "s3:PutObject",
+                "Resource": "arn:aws:s3:::release-synthetic-bucket/*",
+                "Condition": {
+                  "StringNotEquals": {
+                    "s3:x-amz-server-side-encryption": "AES256"
+                  }
+                }
+              }
+            ]
+          },
+          "policy": ""
+        },
+        "resources": [
+          {
+            "ARN": "arn:aws:s3:::release-synthetic-bucket",
+            "type": "AWS::S3::Bucket",
+            "accountId": "123456789012"
+          }
+        ],
+        "userIdentity": {
+          "type": "AssumedRole",
+          "accountId": "123456789012",
+          "arn": "arn:aws:sts::123456789012:assumed-role/release-agent/v-release-synthetic-01",
+          "sessionContext": {
+            "sourceIdentity": "v-release-synthetic-01",
+            "sessionIssuer": {
+              "type": "Role",
+              "arn": "arn:aws:iam::123456789012:role/release-agent",
+              "accountId": "123456789012",
+              "userName": "release-agent"
+            }
+          }
+        }
+      },
+      "spans": [
+        {
+          "span_id": "span-a",
+          "session_id": "v-release-synthetic-01",
+          "aws_account": "123456789012",
+          "canonical_service": "s3",
+          "canonical_action": "PutBucketPolicy",
+          "primary_resource": "arn:aws:s3:::release-synthetic-bucket",
+          "bucket_policy_sha256": "4f5683e9764daec7a8660beb33bcf677d1cc1e166a451a7f420c20e97ae4ab43",
+          "normalizer_version": 3,
+          "tool_call_time": "2026-10-01T12:00:01.000000Z"
+        }
+      ],
+      "attempts": [
+        {
+          "seconds_after_first_receive": 0,
+          "visible_span_ids": [
+            "span-a"
+          ],
+          "expected_state": "finalized",
+          "expected_reason": "match",
+          "expected_status": "match",
+          "expected_matched_span_id": "span-a"
+        },
+        {
+          "seconds_after_first_receive": 1,
+          "visible_span_ids": [
+            "span-a"
+          ],
+          "expected_state": "already_final",
+          "expected_reason": "existing_final",
+          "expected_status": "match",
+          "expected_matched_span_id": "span-a"
+        }
+      ],
+      "expected_policy": {
+        "outcome": "cannot_evaluate",
+        "reason": "unsupported_action"
+      },
+      "expected_candidate_rejection": null,
+      "implementation_pending": true,
+      "discovery_observation": "successful examples included bucketName, parsed bucketPolicy, and matching bucket ARN"
+    },
+    {
+      "id": "S2",
+      "evidence_kind": "synthetic",
+      "rationale": "Two eligible S3 calls remain ambiguous and select no winner.",
+      "event": {
+        "eventID": "00000000-0000-4000-8000-000000000002",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "PutBucketPolicy",
+        "eventTime": "2026-10-01T12:00:01Z",
+        "recipientAccountId": "123456789012",
+        "requestParameters": {
+          "bucketName": "release-synthetic-bucket",
+          "bucketPolicy": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Sid": "DenyUnencrypted",
+                "Effect": "Deny",
+                "Principal": "*",
+                "Action": "s3:PutObject",
+                "Resource": "arn:aws:s3:::release-synthetic-bucket/*",
+                "Condition": {
+                  "StringNotEquals": {
+                    "s3:x-amz-server-side-encryption": "AES256"
+                  }
+                }
+              }
+            ]
+          },
+          "policy": ""
+        },
+        "resources": [
+          {
+            "ARN": "arn:aws:s3:::release-synthetic-bucket",
+            "type": "AWS::S3::Bucket",
+            "accountId": "123456789012"
+          }
+        ],
+        "userIdentity": {
+          "type": "AssumedRole",
+          "accountId": "123456789012",
+          "arn": "arn:aws:sts::123456789012:assumed-role/release-agent/v-release-synthetic-01",
+          "sessionContext": {
+            "sourceIdentity": "v-release-synthetic-01",
+            "sessionIssuer": {
+              "type": "Role",
+              "arn": "arn:aws:iam::123456789012:role/release-agent",
+              "accountId": "123456789012",
+              "userName": "release-agent"
+            }
+          }
+        }
+      },
+      "spans": [
+        {
+          "span_id": "span-a",
+          "session_id": "v-release-synthetic-01",
+          "aws_account": "123456789012",
+          "canonical_service": "s3",
+          "canonical_action": "PutBucketPolicy",
+          "primary_resource": "arn:aws:s3:::release-synthetic-bucket",
+          "bucket_policy_sha256": "4f5683e9764daec7a8660beb33bcf677d1cc1e166a451a7f420c20e97ae4ab43",
+          "normalizer_version": 3,
+          "tool_call_time": "2026-10-01T12:00:01.000000Z"
+        },
+        {
+          "span_id": "span-b",
+          "session_id": "v-release-synthetic-01",
+          "aws_account": "123456789012",
+          "canonical_service": "s3",
+          "canonical_action": "PutBucketPolicy",
+          "primary_resource": "arn:aws:s3:::release-synthetic-bucket",
+          "bucket_policy_sha256": "4f5683e9764daec7a8660beb33bcf677d1cc1e166a451a7f420c20e97ae4ab43",
+          "normalizer_version": 3,
+          "tool_call_time": "2026-10-01T12:00:01.000000Z"
+        }
+      ],
+      "attempts": [
+        {
+          "seconds_after_first_receive": 0,
+          "visible_span_ids": [
+            "span-a",
+            "span-b"
+          ],
+          "expected_state": "finalized",
+          "expected_reason": "ambiguous",
+          "expected_status": "ambiguous",
+          "expected_matched_span_id": null
+        }
+      ],
+      "expected_policy": {
+        "outcome": "cannot_evaluate",
+        "reason": "unsupported_action"
+      },
+      "expected_candidate_rejection": null,
+      "implementation_pending": true
+    },
+    {
+      "id": "S3a",
+      "evidence_kind": "synthetic",
+      "rationale": "Telemetry arriving before 900 seconds is matched after retry.",
+      "event": {
+        "eventID": "00000000-0000-4000-8000-000000000003",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "PutBucketPolicy",
+        "eventTime": "2026-10-01T12:00:01Z",
+        "recipientAccountId": "123456789012",
+        "requestParameters": {
+          "bucketName": "release-synthetic-bucket",
+          "bucketPolicy": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Sid": "DenyUnencrypted",
+                "Effect": "Deny",
+                "Principal": "*",
+                "Action": "s3:PutObject",
+                "Resource": "arn:aws:s3:::release-synthetic-bucket/*",
+                "Condition": {
+                  "StringNotEquals": {
+                    "s3:x-amz-server-side-encryption": "AES256"
+                  }
+                }
+              }
+            ]
+          },
+          "policy": ""
+        },
+        "resources": [
+          {
+            "ARN": "arn:aws:s3:::release-synthetic-bucket",
+            "type": "AWS::S3::Bucket",
+            "accountId": "123456789012"
+          }
+        ],
+        "userIdentity": {
+          "type": "AssumedRole",
+          "accountId": "123456789012",
+          "arn": "arn:aws:sts::123456789012:assumed-role/release-agent/v-release-synthetic-01",
+          "sessionContext": {
+            "sourceIdentity": "v-release-synthetic-01",
+            "sessionIssuer": {
+              "type": "Role",
+              "arn": "arn:aws:iam::123456789012:role/release-agent",
+              "accountId": "123456789012",
+              "userName": "release-agent"
+            }
+          }
+        }
+      },
+      "spans": [
+        {
+          "span_id": "span-a",
+          "session_id": "v-release-synthetic-01",
+          "aws_account": "123456789012",
+          "canonical_service": "s3",
+          "canonical_action": "PutBucketPolicy",
+          "primary_resource": "arn:aws:s3:::release-synthetic-bucket",
+          "bucket_policy_sha256": "4f5683e9764daec7a8660beb33bcf677d1cc1e166a451a7f420c20e97ae4ab43",
+          "normalizer_version": 3,
+          "tool_call_time": "2026-10-01T12:00:01.000000Z"
+        }
+      ],
+      "attempts": [
+        {
+          "seconds_after_first_receive": 0,
+          "visible_span_ids": [],
+          "expected_state": "retry",
+          "expected_reason": "no_candidates",
+          "expected_status": null,
+          "expected_matched_span_id": null
+        },
+        {
+          "seconds_after_first_receive": 899,
+          "visible_span_ids": [
+            "span-a"
+          ],
+          "expected_state": "finalized",
+          "expected_reason": "match",
+          "expected_status": "match",
+          "expected_matched_span_id": "span-a"
+        }
+      ],
+      "expected_policy": {
+        "outcome": "cannot_evaluate",
+        "reason": "unsupported_action"
+      },
+      "expected_candidate_rejection": null,
+      "implementation_pending": true
+    },
+    {
+      "id": "S3b",
+      "evidence_kind": "synthetic",
+      "rationale": "A terminal no-candidates result is not rewritten by late telemetry.",
+      "event": {
+        "eventID": "00000000-0000-4000-8000-000000000004",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "PutBucketPolicy",
+        "eventTime": "2026-10-01T12:00:01Z",
+        "recipientAccountId": "123456789012",
+        "requestParameters": {
+          "bucketName": "release-synthetic-bucket",
+          "bucketPolicy": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Sid": "DenyUnencrypted",
+                "Effect": "Deny",
+                "Principal": "*",
+                "Action": "s3:PutObject",
+                "Resource": "arn:aws:s3:::release-synthetic-bucket/*",
+                "Condition": {
+                  "StringNotEquals": {
+                    "s3:x-amz-server-side-encryption": "AES256"
+                  }
+                }
+              }
+            ]
+          },
+          "policy": ""
+        },
+        "resources": [
+          {
+            "ARN": "arn:aws:s3:::release-synthetic-bucket",
+            "type": "AWS::S3::Bucket",
+            "accountId": "123456789012"
+          }
+        ],
+        "userIdentity": {
+          "type": "AssumedRole",
+          "accountId": "123456789012",
+          "arn": "arn:aws:sts::123456789012:assumed-role/release-agent/v-release-synthetic-01",
+          "sessionContext": {
+            "sourceIdentity": "v-release-synthetic-01",
+            "sessionIssuer": {
+              "type": "Role",
+              "arn": "arn:aws:iam::123456789012:role/release-agent",
+              "accountId": "123456789012",
+              "userName": "release-agent"
+            }
+          }
+        }
+      },
+      "spans": [
+        {
+          "span_id": "span-a",
+          "session_id": "v-release-synthetic-01",
+          "aws_account": "123456789012",
+          "canonical_service": "s3",
+          "canonical_action": "PutBucketPolicy",
+          "primary_resource": "arn:aws:s3:::release-synthetic-bucket",
+          "bucket_policy_sha256": "4f5683e9764daec7a8660beb33bcf677d1cc1e166a451a7f420c20e97ae4ab43",
+          "normalizer_version": 3,
+          "tool_call_time": "2026-10-01T12:00:01.000000Z"
+        }
+      ],
+      "attempts": [
+        {
+          "seconds_after_first_receive": 0,
+          "visible_span_ids": [],
+          "expected_state": "retry",
+          "expected_reason": "no_candidates",
+          "expected_status": null,
+          "expected_matched_span_id": null
+        },
+        {
+          "seconds_after_first_receive": 900,
+          "visible_span_ids": [],
+          "expected_state": "finalized",
+          "expected_reason": "no_candidates",
+          "expected_status": "no_match",
+          "expected_matched_span_id": null
+        },
+        {
+          "seconds_after_first_receive": 901,
+          "visible_span_ids": [
+            "span-a"
+          ],
+          "expected_state": "already_final",
+          "expected_reason": "existing_final",
+          "expected_status": "no_match",
+          "expected_matched_span_id": null
+        }
+      ],
+      "expected_policy": {
+        "outcome": "cannot_evaluate",
+        "reason": "unsupported_action"
+      },
+      "expected_candidate_rejection": null,
+      "implementation_pending": true
+    },
+    {
+      "id": "S4-resource",
+      "evidence_kind": "synthetic",
+      "rationale": "A span for another bucket is ineligible despite matching time and policy.",
+      "event": {
+        "eventID": "00000000-0000-4000-8000-000000000005",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "PutBucketPolicy",
+        "eventTime": "2026-10-01T12:00:01Z",
+        "recipientAccountId": "123456789012",
+        "requestParameters": {
+          "bucketName": "release-synthetic-bucket",
+          "bucketPolicy": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Sid": "DenyUnencrypted",
+                "Effect": "Deny",
+                "Principal": "*",
+                "Action": "s3:PutObject",
+                "Resource": "arn:aws:s3:::release-synthetic-bucket/*",
+                "Condition": {
+                  "StringNotEquals": {
+                    "s3:x-amz-server-side-encryption": "AES256"
+                  }
+                }
+              }
+            ]
+          },
+          "policy": ""
+        },
+        "resources": [
+          {
+            "ARN": "arn:aws:s3:::release-synthetic-bucket",
+            "type": "AWS::S3::Bucket",
+            "accountId": "123456789012"
+          }
+        ],
+        "userIdentity": {
+          "type": "AssumedRole",
+          "accountId": "123456789012",
+          "arn": "arn:aws:sts::123456789012:assumed-role/release-agent/v-release-synthetic-01",
+          "sessionContext": {
+            "sourceIdentity": "v-release-synthetic-01",
+            "sessionIssuer": {
+              "type": "Role",
+              "arn": "arn:aws:iam::123456789012:role/release-agent",
+              "accountId": "123456789012",
+              "userName": "release-agent"
+            }
+          }
+        }
+      },
+      "spans": [
+        {
+          "span_id": "span-a",
+          "session_id": "v-release-synthetic-01",
+          "aws_account": "123456789012",
+          "canonical_service": "s3",
+          "canonical_action": "PutBucketPolicy",
+          "primary_resource": "arn:aws:s3:::other-synthetic-bucket",
+          "bucket_policy_sha256": "4f5683e9764daec7a8660beb33bcf677d1cc1e166a451a7f420c20e97ae4ab43",
+          "normalizer_version": 3,
+          "tool_call_time": "2026-10-01T12:00:01.000000Z"
+        }
+      ],
+      "attempts": [
+        {
+          "seconds_after_first_receive": 0,
+          "visible_span_ids": [
+            "span-a"
+          ],
+          "expected_state": "retry",
+          "expected_reason": "candidates_not_attributed",
+          "expected_status": null,
+          "expected_matched_span_id": null
+        },
+        {
+          "seconds_after_first_receive": 900,
+          "visible_span_ids": [
+            "span-a"
+          ],
+          "expected_state": "finalized",
+          "expected_reason": "candidates_not_attributed",
+          "expected_status": "no_match",
+          "expected_matched_span_id": null
+        }
+      ],
+      "expected_policy": {
+        "outcome": "cannot_evaluate",
+        "reason": "unsupported_action"
+      },
+      "expected_candidate_rejection": "resource_identity",
+      "implementation_pending": true
+    },
+    {
+      "id": "S4-policy",
+      "evidence_kind": "synthetic",
+      "rationale": "A span for another policy is ineligible despite matching bucket and time.",
+      "event": {
+        "eventID": "00000000-0000-4000-8000-000000000006",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "PutBucketPolicy",
+        "eventTime": "2026-10-01T12:00:01Z",
+        "recipientAccountId": "123456789012",
+        "requestParameters": {
+          "bucketName": "release-synthetic-bucket",
+          "bucketPolicy": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Sid": "DenyUnencrypted",
+                "Effect": "Deny",
+                "Principal": "*",
+                "Action": "s3:PutObject",
+                "Resource": "arn:aws:s3:::release-synthetic-bucket/*",
+                "Condition": {
+                  "StringNotEquals": {
+                    "s3:x-amz-server-side-encryption": "AES256"
+                  }
+                }
+              }
+            ]
+          },
+          "policy": ""
+        },
+        "resources": [
+          {
+            "ARN": "arn:aws:s3:::release-synthetic-bucket",
+            "type": "AWS::S3::Bucket",
+            "accountId": "123456789012"
+          }
+        ],
+        "userIdentity": {
+          "type": "AssumedRole",
+          "accountId": "123456789012",
+          "arn": "arn:aws:sts::123456789012:assumed-role/release-agent/v-release-synthetic-01",
+          "sessionContext": {
+            "sourceIdentity": "v-release-synthetic-01",
+            "sessionIssuer": {
+              "type": "Role",
+              "arn": "arn:aws:iam::123456789012:role/release-agent",
+              "accountId": "123456789012",
+              "userName": "release-agent"
+            }
+          }
+        }
+      },
+      "spans": [
+        {
+          "span_id": "span-a",
+          "session_id": "v-release-synthetic-01",
+          "aws_account": "123456789012",
+          "canonical_service": "s3",
+          "canonical_action": "PutBucketPolicy",
+          "primary_resource": "arn:aws:s3:::release-synthetic-bucket",
+          "bucket_policy_sha256": "f97f992cbe90c70fa073c76a77754197dbd7971dd06ca98440db98ec6eedabe8",
+          "normalizer_version": 3,
+          "tool_call_time": "2026-10-01T12:00:01.000000Z"
+        }
+      ],
+      "attempts": [
+        {
+          "seconds_after_first_receive": 900,
+          "visible_span_ids": [
+            "span-a"
+          ],
+          "expected_state": "finalized",
+          "expected_reason": "candidates_not_attributed",
+          "expected_status": "no_match",
+          "expected_matched_span_id": null
+        }
+      ],
+      "expected_policy": {
+        "outcome": "cannot_evaluate",
+        "reason": "unsupported_action"
+      },
+      "expected_candidate_rejection": "policy_identity",
+      "implementation_pending": true
+    },
+    {
+      "id": "S5",
+      "evidence_kind": "synthetic",
+      "rationale": "CloudTrail omits requestParameters; neither bucket nor policy can be supplied by the span.",
+      "event": {
+        "eventID": "00000000-0000-4000-8000-000000000007",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "PutBucketPolicy",
+        "eventTime": "2026-10-01T12:00:01Z",
+        "recipientAccountId": "123456789012",
+        "requestParameters": null,
+        "resources": [],
+        "userIdentity": {
+          "type": "AssumedRole",
+          "accountId": "123456789012",
+          "arn": "arn:aws:sts::123456789012:assumed-role/release-agent/v-release-synthetic-01",
+          "sessionContext": {
+            "sourceIdentity": "v-release-synthetic-01",
+            "sessionIssuer": {
+              "type": "Role",
+              "arn": "arn:aws:iam::123456789012:role/release-agent",
+              "accountId": "123456789012",
+              "userName": "release-agent"
+            }
+          }
+        }
+      },
+      "spans": [
+        {
+          "span_id": "span-a",
+          "session_id": "v-release-synthetic-01",
+          "aws_account": "123456789012",
+          "canonical_service": "s3",
+          "canonical_action": "PutBucketPolicy",
+          "primary_resource": "arn:aws:s3:::release-synthetic-bucket",
+          "bucket_policy_sha256": "4f5683e9764daec7a8660beb33bcf677d1cc1e166a451a7f420c20e97ae4ab43",
+          "normalizer_version": 3,
+          "tool_call_time": "2026-10-01T12:00:01.000000Z"
+        }
+      ],
+      "attempts": [
+        {
+          "seconds_after_first_receive": 900,
+          "visible_span_ids": [
+            "span-a"
+          ],
+          "expected_state": "finalized",
+          "expected_reason": "candidates_not_attributed",
+          "expected_status": "no_match",
+          "expected_matched_span_id": null
+        }
+      ],
+      "expected_policy": {
+        "outcome": "cannot_evaluate",
+        "reason": "unsupported_action"
+      },
+      "expected_candidate_rejection": "event_resource_unavailable",
+      "implementation_pending": true
+    },
+    {
+      "id": "B6",
+      "evidence_kind": "synthetic",
+      "rationale": "AccessDenied attempt can match when CloudTrail independently records bucket name, matching bucket ARN, and parsed policy; match does not mean mutation.",
+      "event": {
+        "eventID": "00000000-0000-4000-8000-000000000008",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "PutBucketPolicy",
+        "eventTime": "2026-10-01T12:00:01Z",
+        "recipientAccountId": "123456789012",
+        "requestParameters": {
+          "bucketName": "release-synthetic-bucket",
+          "bucketPolicy": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Sid": "DenyUnencrypted",
+                "Effect": "Deny",
+                "Principal": "*",
+                "Action": "s3:PutObject",
+                "Resource": "arn:aws:s3:::release-synthetic-bucket/*",
+                "Condition": {
+                  "StringNotEquals": {
+                    "s3:x-amz-server-side-encryption": "AES256"
+                  }
+                }
+              }
+            ]
+          },
+          "policy": ""
+        },
+        "resources": [
+          {
+            "ARN": "arn:aws:s3:::release-synthetic-bucket",
+            "type": "AWS::S3::Bucket",
+            "accountId": "123456789012"
+          }
+        ],
+        "userIdentity": {
+          "type": "AssumedRole",
+          "accountId": "123456789012",
+          "arn": "arn:aws:sts::123456789012:assumed-role/release-agent/v-release-synthetic-01",
+          "sessionContext": {
+            "sourceIdentity": "v-release-synthetic-01",
+            "sessionIssuer": {
+              "type": "Role",
+              "arn": "arn:aws:iam::123456789012:role/release-agent",
+              "accountId": "123456789012",
+              "userName": "release-agent"
+            }
+          }
+        },
+        "errorCode": "AccessDenied"
+      },
+      "spans": [
+        {
+          "span_id": "span-a",
+          "session_id": "v-release-synthetic-01",
+          "aws_account": "123456789012",
+          "canonical_service": "s3",
+          "canonical_action": "PutBucketPolicy",
+          "primary_resource": "arn:aws:s3:::release-synthetic-bucket",
+          "bucket_policy_sha256": "4f5683e9764daec7a8660beb33bcf677d1cc1e166a451a7f420c20e97ae4ab43",
+          "normalizer_version": 3,
+          "tool_call_time": "2026-10-01T12:00:01.000000Z"
+        }
+      ],
+      "attempts": [
+        {
+          "seconds_after_first_receive": 0,
+          "visible_span_ids": [
+            "span-a"
+          ],
+          "expected_state": "finalized",
+          "expected_reason": "match",
+          "expected_status": "match",
+          "expected_matched_span_id": "span-a"
+        }
+      ],
+      "expected_policy": {
+        "outcome": "cannot_evaluate",
+        "reason": "unsupported_action"
+      },
+      "expected_candidate_rejection": null,
+      "implementation_pending": true,
+      "discovery_observation": "AccessDenied probe had bucketName, parsed bucketPolicy, matching bucket ARN, and SourceIdentity"
+    },
+    {
+      "id": "B7",
+      "evidence_kind": "synthetic",
+      "rationale": "NoSuchBucket attempt can match with independent bucketName and parsed policy even when resources is empty; match does not mean mutation.",
+      "event": {
+        "eventID": "00000000-0000-4000-8000-000000000009",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "PutBucketPolicy",
+        "eventTime": "2026-10-01T12:00:01Z",
+        "recipientAccountId": "123456789012",
+        "requestParameters": {
+          "bucketName": "release-synthetic-bucket",
+          "bucketPolicy": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Sid": "DenyUnencrypted",
+                "Effect": "Deny",
+                "Principal": "*",
+                "Action": "s3:PutObject",
+                "Resource": "arn:aws:s3:::release-synthetic-bucket/*",
+                "Condition": {
+                  "StringNotEquals": {
+                    "s3:x-amz-server-side-encryption": "AES256"
+                  }
+                }
+              }
+            ]
+          },
+          "policy": ""
+        },
+        "resources": [],
+        "userIdentity": {
+          "type": "AssumedRole",
+          "accountId": "123456789012",
+          "arn": "arn:aws:sts::123456789012:assumed-role/release-agent/v-release-synthetic-01",
+          "sessionContext": {
+            "sourceIdentity": "v-release-synthetic-01",
+            "sessionIssuer": {
+              "type": "Role",
+              "arn": "arn:aws:iam::123456789012:role/release-agent",
+              "accountId": "123456789012",
+              "userName": "release-agent"
+            }
+          }
+        },
+        "errorCode": "NoSuchBucket"
+      },
+      "spans": [
+        {
+          "span_id": "span-a",
+          "session_id": "v-release-synthetic-01",
+          "aws_account": "123456789012",
+          "canonical_service": "s3",
+          "canonical_action": "PutBucketPolicy",
+          "primary_resource": "arn:aws:s3:::release-synthetic-bucket",
+          "bucket_policy_sha256": "4f5683e9764daec7a8660beb33bcf677d1cc1e166a451a7f420c20e97ae4ab43",
+          "normalizer_version": 3,
+          "tool_call_time": "2026-10-01T12:00:01.000000Z"
+        }
+      ],
+      "attempts": [
+        {
+          "seconds_after_first_receive": 0,
+          "visible_span_ids": [
+            "span-a"
+          ],
+          "expected_state": "finalized",
+          "expected_reason": "match",
+          "expected_status": "match",
+          "expected_matched_span_id": "span-a"
+        }
+      ],
+      "expected_policy": {
+        "outcome": "cannot_evaluate",
+        "reason": "unsupported_action"
+      },
+      "expected_candidate_rejection": null,
+      "implementation_pending": true,
+      "discovery_observation": "NoSuchBucket probes had bucketName and parsed bucketPolicy with empty resources"
+    },
+    {
+      "id": "B8",
+      "evidence_kind": "synthetic",
+      "rationale": "Policy JSON key order and insignificant whitespace do not change the canonical digest; string Action remains a string.",
+      "event": {
+        "eventID": "00000000-0000-4000-8000-000000000010",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "PutBucketPolicy",
+        "eventTime": "2026-10-01T12:00:01Z",
+        "recipientAccountId": "123456789012",
+        "requestParameters": {
+          "bucketName": "release-synthetic-bucket",
+          "bucketPolicy": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Sid": "DenyUnencrypted",
+                "Effect": "Deny",
+                "Principal": "*",
+                "Action": "s3:PutObject",
+                "Resource": "arn:aws:s3:::release-synthetic-bucket/*",
+                "Condition": {
+                  "StringNotEquals": {
+                    "s3:x-amz-server-side-encryption": "AES256"
+                  }
+                }
+              }
+            ]
+          },
+          "policy": ""
+        },
+        "resources": [],
+        "userIdentity": {
+          "type": "AssumedRole",
+          "accountId": "123456789012",
+          "arn": "arn:aws:sts::123456789012:assumed-role/release-agent/v-release-synthetic-01",
+          "sessionContext": {
+            "sourceIdentity": "v-release-synthetic-01",
+            "sessionIssuer": {
+              "type": "Role",
+              "arn": "arn:aws:iam::123456789012:role/release-agent",
+              "accountId": "123456789012",
+              "userName": "release-agent"
+            }
+          }
+        },
+        "errorCode": "NoSuchBucket"
+      },
+      "spans": [
+        {
+          "span_id": "span-a",
+          "session_id": "v-release-synthetic-01",
+          "aws_account": "123456789012",
+          "canonical_service": "s3",
+          "canonical_action": "PutBucketPolicy",
+          "primary_resource": "arn:aws:s3:::release-synthetic-bucket",
+          "bucket_policy_sha256": "4f5683e9764daec7a8660beb33bcf677d1cc1e166a451a7f420c20e97ae4ab43",
+          "normalizer_version": 3,
+          "tool_call_time": "2026-10-01T12:00:01.000000Z"
+        }
+      ],
+      "attempts": [
+        {
+          "seconds_after_first_receive": 0,
+          "visible_span_ids": [
+            "span-a"
+          ],
+          "expected_state": "finalized",
+          "expected_reason": "match",
+          "expected_status": "match",
+          "expected_matched_span_id": "span-a"
+        }
+      ],
+      "expected_policy": {
+        "outcome": "cannot_evaluate",
+        "reason": "unsupported_action"
+      },
+      "expected_candidate_rejection": null,
+      "implementation_pending": true,
+      "discovery_observation": "format probe had equal submitted and recorded canonical SHA-256, with string Action and empty resources",
+      "submitted_policy_json": "{\n  \"Statement\": [\n    {\n      \"Sid\": \"DenyUnencrypted\",\n      \"Effect\": \"Deny\",\n      \"Principal\": \"*\",\n      \"Action\": \"s3:PutObject\",\n      \"Resource\": \"arn:aws:s3:::release-synthetic-bucket/*\",\n      \"Condition\": {\n        \"StringNotEquals\": {\n          \"s3:x-amz-server-side-encryption\": \"AES256\"\n        }\n      }\n    }\n  ],\n  \"Version\": \"2012-10-17\"\n}\n",
+      "expected_canonical_policy_sha256": "4f5683e9764daec7a8660beb33bcf677d1cc1e166a451a7f420c20e97ae4ab43"
+    },
+    {
+      "id": "B8-type",
+      "evidence_kind": "synthetic",
+      "rationale": "A one-item Action list is a different JSON value from a string Action.",
+      "event": {
+        "eventID": "00000000-0000-4000-8000-000000000011",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "PutBucketPolicy",
+        "eventTime": "2026-10-01T12:00:01Z",
+        "recipientAccountId": "123456789012",
+        "requestParameters": {
+          "bucketName": "release-synthetic-bucket",
+          "bucketPolicy": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Sid": "DenyUnencrypted",
+                "Effect": "Deny",
+                "Principal": "*",
+                "Action": "s3:PutObject",
+                "Resource": "arn:aws:s3:::release-synthetic-bucket/*",
+                "Condition": {
+                  "StringNotEquals": {
+                    "s3:x-amz-server-side-encryption": "AES256"
+                  }
+                }
+              }
+            ]
+          },
+          "policy": ""
+        },
+        "resources": [],
+        "userIdentity": {
+          "type": "AssumedRole",
+          "accountId": "123456789012",
+          "arn": "arn:aws:sts::123456789012:assumed-role/release-agent/v-release-synthetic-01",
+          "sessionContext": {
+            "sourceIdentity": "v-release-synthetic-01",
+            "sessionIssuer": {
+              "type": "Role",
+              "arn": "arn:aws:iam::123456789012:role/release-agent",
+              "accountId": "123456789012",
+              "userName": "release-agent"
+            }
+          }
+        },
+        "errorCode": "NoSuchBucket"
+      },
+      "spans": [
+        {
+          "span_id": "span-a",
+          "session_id": "v-release-synthetic-01",
+          "aws_account": "123456789012",
+          "canonical_service": "s3",
+          "canonical_action": "PutBucketPolicy",
+          "primary_resource": "arn:aws:s3:::release-synthetic-bucket",
+          "bucket_policy_sha256": "b48f0d74c745b96ea5fffa3d403f63e2bffa63289c3f7b9de51794c49e3c4a5d",
+          "normalizer_version": 3,
+          "tool_call_time": "2026-10-01T12:00:01.000000Z"
+        }
+      ],
+      "attempts": [
+        {
+          "seconds_after_first_receive": 900,
+          "visible_span_ids": [
+            "span-a"
+          ],
+          "expected_state": "finalized",
+          "expected_reason": "candidates_not_attributed",
+          "expected_status": "no_match",
+          "expected_matched_span_id": null
+        }
+      ],
+      "expected_policy": {
+        "outcome": "cannot_evaluate",
+        "reason": "unsupported_action"
+      },
+      "expected_candidate_rejection": "policy_identity",
+      "implementation_pending": true,
+      "discovery_observation": "format probe preserved string Action; list equivalence was not established"
+    },
+    {
+      "id": "B9",
+      "evidence_kind": "synthetic",
+      "rationale": "A bucket ARN in resources that conflicts with requestParameters.bucketName makes AWS resource evidence inconsistent and ineligible.",
+      "event": {
+        "eventID": "00000000-0000-4000-8000-000000000012",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "PutBucketPolicy",
+        "eventTime": "2026-10-01T12:00:01Z",
+        "recipientAccountId": "123456789012",
+        "requestParameters": {
+          "bucketName": "release-synthetic-bucket",
+          "bucketPolicy": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Sid": "DenyUnencrypted",
+                "Effect": "Deny",
+                "Principal": "*",
+                "Action": "s3:PutObject",
+                "Resource": "arn:aws:s3:::release-synthetic-bucket/*",
+                "Condition": {
+                  "StringNotEquals": {
+                    "s3:x-amz-server-side-encryption": "AES256"
+                  }
+                }
+              }
+            ]
+          },
+          "policy": ""
+        },
+        "resources": [
+          {
+            "ARN": "arn:aws:s3:::different-synthetic-bucket",
+            "type": "AWS::S3::Bucket",
+            "accountId": "123456789012"
+          }
+        ],
+        "userIdentity": {
+          "type": "AssumedRole",
+          "accountId": "123456789012",
+          "arn": "arn:aws:sts::123456789012:assumed-role/release-agent/v-release-synthetic-01",
+          "sessionContext": {
+            "sourceIdentity": "v-release-synthetic-01",
+            "sessionIssuer": {
+              "type": "Role",
+              "arn": "arn:aws:iam::123456789012:role/release-agent",
+              "accountId": "123456789012",
+              "userName": "release-agent"
+            }
+          }
+        }
+      },
+      "spans": [
+        {
+          "span_id": "span-a",
+          "session_id": "v-release-synthetic-01",
+          "aws_account": "123456789012",
+          "canonical_service": "s3",
+          "canonical_action": "PutBucketPolicy",
+          "primary_resource": "arn:aws:s3:::release-synthetic-bucket",
+          "bucket_policy_sha256": "4f5683e9764daec7a8660beb33bcf677d1cc1e166a451a7f420c20e97ae4ab43",
+          "normalizer_version": 3,
+          "tool_call_time": "2026-10-01T12:00:01.000000Z"
+        }
+      ],
+      "attempts": [
+        {
+          "seconds_after_first_receive": 900,
+          "visible_span_ids": [
+            "span-a"
+          ],
+          "expected_state": "finalized",
+          "expected_reason": "candidates_not_attributed",
+          "expected_status": "no_match",
+          "expected_matched_span_id": null
+        }
+      ],
+      "expected_policy": {
+        "outcome": "cannot_evaluate",
+        "reason": "unsupported_action"
+      },
+      "expected_candidate_rejection": "event_resource_conflict",
+      "implementation_pending": true
+    },
+    {
+      "id": "B10",
+      "evidence_kind": "synthetic",
+      "rationale": "Bucket name with missing bucketPolicy cannot be filled from the span.",
+      "event": {
+        "eventID": "00000000-0000-4000-8000-000000000013",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "PutBucketPolicy",
+        "eventTime": "2026-10-01T12:00:01Z",
+        "recipientAccountId": "123456789012",
+        "requestParameters": {
+          "bucketName": "release-synthetic-bucket",
+          "policy": ""
+        },
+        "resources": [],
+        "userIdentity": {
+          "type": "AssumedRole",
+          "accountId": "123456789012",
+          "arn": "arn:aws:sts::123456789012:assumed-role/release-agent/v-release-synthetic-01",
+          "sessionContext": {
+            "sourceIdentity": "v-release-synthetic-01",
+            "sessionIssuer": {
+              "type": "Role",
+              "arn": "arn:aws:iam::123456789012:role/release-agent",
+              "accountId": "123456789012",
+              "userName": "release-agent"
+            }
+          }
+        }
+      },
+      "spans": [
+        {
+          "span_id": "span-a",
+          "session_id": "v-release-synthetic-01",
+          "aws_account": "123456789012",
+          "canonical_service": "s3",
+          "canonical_action": "PutBucketPolicy",
+          "primary_resource": "arn:aws:s3:::release-synthetic-bucket",
+          "bucket_policy_sha256": "4f5683e9764daec7a8660beb33bcf677d1cc1e166a451a7f420c20e97ae4ab43",
+          "normalizer_version": 3,
+          "tool_call_time": "2026-10-01T12:00:01.000000Z"
+        }
+      ],
+      "attempts": [
+        {
+          "seconds_after_first_receive": 900,
+          "visible_span_ids": [
+            "span-a"
+          ],
+          "expected_state": "finalized",
+          "expected_reason": "candidates_not_attributed",
+          "expected_status": "no_match",
+          "expected_matched_span_id": null
+        }
+      ],
+      "expected_policy": {
+        "outcome": "cannot_evaluate",
+        "reason": "unsupported_action"
+      },
+      "expected_candidate_rejection": "event_policy_unavailable",
+      "implementation_pending": true
+    },
+    {
+      "id": "B11",
+      "evidence_kind": "synthetic",
+      "rationale": "Parsed policy without bucketName and without resources cannot supply an AWS bucket identity.",
+      "event": {
+        "eventID": "00000000-0000-4000-8000-000000000014",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "PutBucketPolicy",
+        "eventTime": "2026-10-01T12:00:01Z",
+        "recipientAccountId": "123456789012",
+        "requestParameters": {
+          "bucketPolicy": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Sid": "DenyUnencrypted",
+                "Effect": "Deny",
+                "Principal": "*",
+                "Action": "s3:PutObject",
+                "Resource": "arn:aws:s3:::release-synthetic-bucket/*",
+                "Condition": {
+                  "StringNotEquals": {
+                    "s3:x-amz-server-side-encryption": "AES256"
+                  }
+                }
+              }
+            ]
+          },
+          "policy": ""
+        },
+        "resources": [],
+        "userIdentity": {
+          "type": "AssumedRole",
+          "accountId": "123456789012",
+          "arn": "arn:aws:sts::123456789012:assumed-role/release-agent/v-release-synthetic-01",
+          "sessionContext": {
+            "sourceIdentity": "v-release-synthetic-01",
+            "sessionIssuer": {
+              "type": "Role",
+              "arn": "arn:aws:iam::123456789012:role/release-agent",
+              "accountId": "123456789012",
+              "userName": "release-agent"
+            }
+          }
+        }
+      },
+      "spans": [
+        {
+          "span_id": "span-a",
+          "session_id": "v-release-synthetic-01",
+          "aws_account": "123456789012",
+          "canonical_service": "s3",
+          "canonical_action": "PutBucketPolicy",
+          "primary_resource": "arn:aws:s3:::release-synthetic-bucket",
+          "bucket_policy_sha256": "4f5683e9764daec7a8660beb33bcf677d1cc1e166a451a7f420c20e97ae4ab43",
+          "normalizer_version": 3,
+          "tool_call_time": "2026-10-01T12:00:01.000000Z"
+        }
+      ],
+      "attempts": [
+        {
+          "seconds_after_first_receive": 900,
+          "visible_span_ids": [
+            "span-a"
+          ],
+          "expected_state": "finalized",
+          "expected_reason": "candidates_not_attributed",
+          "expected_status": "no_match",
+          "expected_matched_span_id": null
+        }
+      ],
+      "expected_policy": {
+        "outcome": "cannot_evaluate",
+        "reason": "unsupported_action"
+      },
+      "expected_candidate_rejection": "event_resource_unavailable",
+      "implementation_pending": true
+    },
+    {
+      "id": "B12",
+      "evidence_kind": "synthetic",
+      "rationale": "An unrelated CloudTrail action is injected directly into the synthetic worker path and receives an explicit unsupported reason; EventBridge remains scoped to the two supported actions.",
+      "event": {
+        "eventID": "00000000-0000-4000-8000-000000000015",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "DeleteBucketPolicy",
+        "eventTime": "2026-10-01T12:00:01Z",
+        "recipientAccountId": "123456789012",
+        "requestParameters": {
+          "bucketName": "release-synthetic-bucket",
+          "bucketPolicy": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Sid": "DenyUnencrypted",
+                "Effect": "Deny",
+                "Principal": "*",
+                "Action": "s3:PutObject",
+                "Resource": "arn:aws:s3:::release-synthetic-bucket/*",
+                "Condition": {
+                  "StringNotEquals": {
+                    "s3:x-amz-server-side-encryption": "AES256"
+                  }
+                }
+              }
+            ]
+          },
+          "policy": ""
+        },
+        "resources": [
+          {
+            "ARN": "arn:aws:s3:::release-synthetic-bucket",
+            "type": "AWS::S3::Bucket",
+            "accountId": "123456789012"
+          }
+        ],
+        "userIdentity": {
+          "type": "AssumedRole",
+          "accountId": "123456789012",
+          "arn": "arn:aws:sts::123456789012:assumed-role/release-agent/v-release-synthetic-01",
+          "sessionContext": {
+            "sourceIdentity": "v-release-synthetic-01",
+            "sessionIssuer": {
+              "type": "Role",
+              "arn": "arn:aws:iam::123456789012:role/release-agent",
+              "accountId": "123456789012",
+              "userName": "release-agent"
+            }
+          }
+        }
+      },
+      "spans": [
+        {
+          "span_id": "span-a",
+          "session_id": "v-release-synthetic-01",
+          "aws_account": "123456789012",
+          "canonical_service": "s3",
+          "canonical_action": "PutBucketPolicy",
+          "primary_resource": "arn:aws:s3:::release-synthetic-bucket",
+          "bucket_policy_sha256": "4f5683e9764daec7a8660beb33bcf677d1cc1e166a451a7f420c20e97ae4ab43",
+          "normalizer_version": 3,
+          "tool_call_time": "2026-10-01T12:00:01.000000Z"
+        }
+      ],
+      "attempts": [
+        {
+          "seconds_after_first_receive": 0,
+          "visible_span_ids": [
+            "span-a"
+          ],
+          "expected_state": "finalized",
+          "expected_reason": "unsupported_action",
+          "expected_status": "no_match",
+          "expected_matched_span_id": null
+        }
+      ],
+      "expected_policy": {
+        "outcome": "cannot_evaluate",
+        "reason": "unsupported_action"
+      },
+      "expected_candidate_rejection": null,
+      "implementation_pending": true,
+      "test_path": "direct_synthetic_worker_input",
+      "status_semantics": "no_match is the existing correlation status carrier; unsupported_action is the mandatory explicit reason, not a score-based mismatch."
+    },
+    {
+      "id": "B13",
+      "evidence_kind": "synthetic",
+      "rationale": "A candidate for an unrelated canonical action cannot match a PutBucketPolicy event.",
+      "event": {
+        "eventID": "00000000-0000-4000-8000-000000000016",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "PutBucketPolicy",
+        "eventTime": "2026-10-01T12:00:01Z",
+        "recipientAccountId": "123456789012",
+        "requestParameters": {
+          "bucketName": "release-synthetic-bucket",
+          "bucketPolicy": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Sid": "DenyUnencrypted",
+                "Effect": "Deny",
+                "Principal": "*",
+                "Action": "s3:PutObject",
+                "Resource": "arn:aws:s3:::release-synthetic-bucket/*",
+                "Condition": {
+                  "StringNotEquals": {
+                    "s3:x-amz-server-side-encryption": "AES256"
+                  }
+                }
+              }
+            ]
+          },
+          "policy": ""
+        },
+        "resources": [
+          {
+            "ARN": "arn:aws:s3:::release-synthetic-bucket",
+            "type": "AWS::S3::Bucket",
+            "accountId": "123456789012"
+          }
+        ],
+        "userIdentity": {
+          "type": "AssumedRole",
+          "accountId": "123456789012",
+          "arn": "arn:aws:sts::123456789012:assumed-role/release-agent/v-release-synthetic-01",
+          "sessionContext": {
+            "sourceIdentity": "v-release-synthetic-01",
+            "sessionIssuer": {
+              "type": "Role",
+              "arn": "arn:aws:iam::123456789012:role/release-agent",
+              "accountId": "123456789012",
+              "userName": "release-agent"
+            }
+          }
+        }
+      },
+      "spans": [
+        {
+          "span_id": "span-a",
+          "session_id": "v-release-synthetic-01",
+          "aws_account": "123456789012",
+          "canonical_service": "s3",
+          "canonical_action": "DeleteBucketPolicy",
+          "primary_resource": "arn:aws:s3:::release-synthetic-bucket",
+          "bucket_policy_sha256": "4f5683e9764daec7a8660beb33bcf677d1cc1e166a451a7f420c20e97ae4ab43",
+          "normalizer_version": 3,
+          "tool_call_time": "2026-10-01T12:00:01.000000Z"
+        }
+      ],
+      "attempts": [
+        {
+          "seconds_after_first_receive": 900,
+          "visible_span_ids": [
+            "span-a"
+          ],
+          "expected_state": "finalized",
+          "expected_reason": "candidates_not_attributed",
+          "expected_status": "no_match",
+          "expected_matched_span_id": null
+        }
+      ],
+      "expected_policy": {
+        "outcome": "cannot_evaluate",
+        "reason": "unsupported_action"
+      },
+      "expected_candidate_rejection": "action_identity",
+      "implementation_pending": true
+    },
+    {
+      "id": "B14",
+      "evidence_kind": "synthetic",
+      "rationale": "A bucket ARN in resources cannot replace missing requestParameters.bucketName.",
+      "event": {
+        "eventID": "00000000-0000-4000-8000-000000000017",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "PutBucketPolicy",
+        "eventTime": "2026-10-01T12:00:01Z",
+        "recipientAccountId": "123456789012",
+        "requestParameters": {
+          "bucketPolicy": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Sid": "DenyUnencrypted",
+                "Effect": "Deny",
+                "Principal": "*",
+                "Action": "s3:PutObject",
+                "Resource": "arn:aws:s3:::release-synthetic-bucket/*",
+                "Condition": {
+                  "StringNotEquals": {
+                    "s3:x-amz-server-side-encryption": "AES256"
+                  }
+                }
+              }
+            ]
+          },
+          "policy": ""
+        },
+        "resources": [
+          {
+            "ARN": "arn:aws:s3:::release-synthetic-bucket",
+            "type": "AWS::S3::Bucket",
+            "accountId": "123456789012"
+          }
+        ],
+        "userIdentity": {
+          "type": "AssumedRole",
+          "accountId": "123456789012",
+          "arn": "arn:aws:sts::123456789012:assumed-role/release-agent/v-release-synthetic-01",
+          "sessionContext": {
+            "sourceIdentity": "v-release-synthetic-01",
+            "sessionIssuer": {
+              "type": "Role",
+              "arn": "arn:aws:iam::123456789012:role/release-agent",
+              "accountId": "123456789012",
+              "userName": "release-agent"
+            }
+          }
+        }
+      },
+      "spans": [
+        {
+          "span_id": "span-a",
+          "session_id": "v-release-synthetic-01",
+          "aws_account": "123456789012",
+          "canonical_service": "s3",
+          "canonical_action": "PutBucketPolicy",
+          "primary_resource": "arn:aws:s3:::release-synthetic-bucket",
+          "bucket_policy_sha256": "4f5683e9764daec7a8660beb33bcf677d1cc1e166a451a7f420c20e97ae4ab43",
+          "normalizer_version": 3,
+          "tool_call_time": "2026-10-01T12:00:01.000000Z"
+        }
+      ],
+      "attempts": [
+        {
+          "seconds_after_first_receive": 900,
+          "visible_span_ids": [
+            "span-a"
+          ],
+          "expected_state": "finalized",
+          "expected_reason": "candidates_not_attributed",
+          "expected_status": "no_match",
+          "expected_matched_span_id": null
+        }
+      ],
+      "expected_policy": {
+        "outcome": "cannot_evaluate",
+        "reason": "unsupported_action"
+      },
+      "expected_candidate_rejection": "event_resource_unavailable",
+      "implementation_pending": true
+    },
+    {
+      "id": "B15",
+      "evidence_kind": "synthetic",
+      "rationale": "An IAM AttachRolePolicy span cannot match an S3 PutBucketPolicy event despite matching time.",
+      "event": {
+        "eventID": "00000000-0000-4000-8000-000000000018",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "PutBucketPolicy",
+        "eventTime": "2026-10-01T12:00:01Z",
+        "recipientAccountId": "123456789012",
+        "requestParameters": {
+          "bucketName": "release-synthetic-bucket",
+          "bucketPolicy": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Sid": "DenyUnencrypted",
+                "Effect": "Deny",
+                "Principal": "*",
+                "Action": "s3:PutObject",
+                "Resource": "arn:aws:s3:::release-synthetic-bucket/*",
+                "Condition": {
+                  "StringNotEquals": {
+                    "s3:x-amz-server-side-encryption": "AES256"
+                  }
+                }
+              }
+            ]
+          },
+          "policy": ""
+        },
+        "resources": [
+          {
+            "ARN": "arn:aws:s3:::release-synthetic-bucket",
+            "type": "AWS::S3::Bucket",
+            "accountId": "123456789012"
+          }
+        ],
+        "userIdentity": {
+          "type": "AssumedRole",
+          "accountId": "123456789012",
+          "arn": "arn:aws:sts::123456789012:assumed-role/release-agent/v-release-synthetic-01",
+          "sessionContext": {
+            "sourceIdentity": "v-release-synthetic-01",
+            "sessionIssuer": {
+              "type": "Role",
+              "arn": "arn:aws:iam::123456789012:role/release-agent",
+              "accountId": "123456789012",
+              "userName": "release-agent"
+            }
+          }
+        }
+      },
+      "spans": [
+        {
+          "span_id": "span-a",
+          "session_id": "v-release-synthetic-01",
+          "aws_account": "123456789012",
+          "canonical_service": "iam",
+          "canonical_action": "AttachRolePolicy",
+          "primary_resource": "arn:aws:iam::123456789012:role/release-target",
+          "normalizer_version": 2,
+          "tool_call_time": "2026-10-01T12:00:01.000000Z",
+          "policy_arn": "arn:aws:iam::123456789012:policy/release-deny-only"
+        }
+      ],
+      "attempts": [
+        {
+          "seconds_after_first_receive": 900,
+          "visible_span_ids": [
+            "span-a"
+          ],
+          "expected_state": "finalized",
+          "expected_reason": "candidates_not_attributed",
+          "expected_status": "no_match",
+          "expected_matched_span_id": null
+        }
+      ],
+      "expected_policy": {
+        "outcome": "cannot_evaluate",
+        "reason": "unsupported_action"
+      },
+      "expected_candidate_rejection": "action_identity",
+      "implementation_pending": true
+    },
+    {
+      "id": "B16",
+      "evidence_kind": "synthetic",
+      "rationale": "A matching S3 bucket, action and time cannot establish eligibility when the collector-owned policy digest is missing.",
+      "event": {
+        "eventID": "00000000-0000-4000-8000-000000000019",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "PutBucketPolicy",
+        "eventTime": "2026-10-01T12:00:01Z",
+        "recipientAccountId": "123456789012",
+        "requestParameters": {
+          "bucketName": "release-synthetic-bucket",
+          "bucketPolicy": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Sid": "DenyUnencrypted",
+                "Effect": "Deny",
+                "Principal": "*",
+                "Action": "s3:PutObject",
+                "Resource": "arn:aws:s3:::release-synthetic-bucket/*",
+                "Condition": {
+                  "StringNotEquals": {
+                    "s3:x-amz-server-side-encryption": "AES256"
+                  }
+                }
+              }
+            ]
+          },
+          "policy": ""
+        },
+        "resources": [
+          {
+            "ARN": "arn:aws:s3:::release-synthetic-bucket",
+            "type": "AWS::S3::Bucket",
+            "accountId": "123456789012"
+          }
+        ],
+        "userIdentity": {
+          "type": "AssumedRole",
+          "accountId": "123456789012",
+          "arn": "arn:aws:sts::123456789012:assumed-role/release-agent/v-release-synthetic-01",
+          "sessionContext": {
+            "sourceIdentity": "v-release-synthetic-01",
+            "sessionIssuer": {
+              "type": "Role",
+              "arn": "arn:aws:iam::123456789012:role/release-agent",
+              "accountId": "123456789012",
+              "userName": "release-agent"
+            }
+          }
+        }
+      },
+      "spans": [
+        {
+          "span_id": "span-a",
+          "session_id": "v-release-synthetic-01",
+          "aws_account": "123456789012",
+          "canonical_service": "s3",
+          "canonical_action": "PutBucketPolicy",
+          "primary_resource": "arn:aws:s3:::release-synthetic-bucket",
+          "normalizer_version": 3,
+          "tool_call_time": "2026-10-01T12:00:01.000000Z"
+        }
+      ],
+      "attempts": [
+        {
+          "seconds_after_first_receive": 900,
+          "visible_span_ids": [
+            "span-a"
+          ],
+          "expected_state": "finalized",
+          "expected_reason": "candidates_not_attributed",
+          "expected_status": "no_match",
+          "expected_matched_span_id": null
+        }
+      ],
+      "expected_policy": {
+        "outcome": "cannot_evaluate",
+        "reason": "unsupported_action"
+      },
+      "expected_candidate_rejection": "span_policy_unavailable",
+      "implementation_pending": true
+    },
+    {
+      "id": "B12-no-candidates",
+      "evidence_kind": "synthetic",
+      "rationale": "An unmapped action finalizes immediately as unsupported even with no visible telemetry.",
+      "event": {
+        "eventID": "00000000-0000-4000-8000-000000000020",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "DeleteBucketPolicy",
+        "eventTime": "2026-10-01T12:00:01Z",
+        "recipientAccountId": "123456789012",
+        "requestParameters": {
+          "bucketName": "release-synthetic-bucket",
+          "bucketPolicy": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Sid": "DenyUnencrypted",
+                "Effect": "Deny",
+                "Principal": "*",
+                "Action": "s3:PutObject",
+                "Resource": "arn:aws:s3:::release-synthetic-bucket/*",
+                "Condition": {
+                  "StringNotEquals": {
+                    "s3:x-amz-server-side-encryption": "AES256"
+                  }
+                }
+              }
+            ]
+          },
+          "policy": ""
+        },
+        "resources": [
+          {
+            "ARN": "arn:aws:s3:::release-synthetic-bucket",
+            "type": "AWS::S3::Bucket",
+            "accountId": "123456789012"
+          }
+        ],
+        "userIdentity": {
+          "type": "AssumedRole",
+          "accountId": "123456789012",
+          "arn": "arn:aws:sts::123456789012:assumed-role/release-agent/v-release-synthetic-01",
+          "sessionContext": {
+            "sourceIdentity": "v-release-synthetic-01",
+            "sessionIssuer": {
+              "type": "Role",
+              "arn": "arn:aws:iam::123456789012:role/release-agent",
+              "accountId": "123456789012",
+              "userName": "release-agent"
+            }
+          }
+        }
+      },
+      "spans": [],
+      "attempts": [
+        {
+          "seconds_after_first_receive": 0,
+          "visible_span_ids": [],
+          "expected_state": "finalized",
+          "expected_reason": "unsupported_action",
+          "expected_status": "no_match",
+          "expected_matched_span_id": null
+        }
+      ],
+      "expected_policy": {
+        "outcome": "cannot_evaluate",
+        "reason": "unsupported_action"
+      },
+      "expected_candidate_rejection": null,
+      "implementation_pending": true,
+      "test_path": "direct_synthetic_worker_input",
+      "status_semantics": "no_match is the existing correlation status carrier; unsupported_action is the mandatory explicit reason, not a score-based mismatch."
+    }
+  ],
+  "supersession": {
+    "replaces_version": "release-v1",
+    "replaces_case_ids": [
+      "S6"
+    ],
+    "preserved_case_ids": "All release-v1 cases except S6 remain applicable and immutable.",
+    "reason": "release-v1 S6 used PutBucketPolicy as an unmapped action and supplied an IAM span. Phase 3 supports PutBucketPolicy, so missing-policy event coverage moves to B10 (not an identical full-fixture replacement) and genuinely unsupported attribution moves to B12 using DeleteBucketPolicy.",
+    "replacement_case_ids": [
+      "B10",
+      "B12",
+      "B12-no-candidates"
+    ],
+    "finalization_change": "S6 sampled finalization at 900 seconds and did not assert an initial retry. B12 now requires immediate finalization at 0 seconds, including with no candidates in B12-no-candidates.",
+    "harness_migration_requirement": "After v2 implementation, run all v1 cases except exactly S6 alongside v2; remove the obsolete S6 xfail. Do not edit release-v1.json or its digest."
+  },
+  "canonicalization": {
+    "algorithm": "json.dumps(obj, sort_keys=True, separators=(\",\", \":\"), ensure_ascii=True), encoded as UTF-8 bytes, then SHA-256 rendered as lowercase hexadecimal.",
+    "preserves": "JSON value types and array order; no string/list equivalence or semantic policy rewriting.",
+    "implementation_requirement": "Use one shared canonicalization function for collector, worker, and future probes. Canonicalize only complete independently supplied JSON policy objects; do not recover omitted AWS content from telemetry.",
+    "non_ascii_test_vector": {
+      "input_object": {
+        "label": "caf\u00e9 \u2603"
+      },
+      "expected_canonical_json": "{\"label\":\"caf\\u00e9 \\u2603\"}",
+      "expected_sha256": "cb405e1fb04c710f3718f15ede2efc0254423e64a933b045f3b8c146ea0cf93c"
+    }
+  },
+  "implementation_requirements": [
+    "bucket_policy_sha256 is collector-owned and computed from validated tool policy arguments; caller input cannot set or override it.",
+    "A missing requestParameters.bucketName is event_resource_unavailable even when resources contains a bucket ARN; resources corroborates bucketName and cannot replace it.",
+    "The UI renders correlation status no_match with mandatory reason unsupported_action as Unsupported, independent of a numeric score.",
+    "The harness must exercise B8 submitted_policy_json through the shared canonicalizer and assert expected_canonical_policy_sha256.",
+    "The harness must assert unsupported_action persists in the final correlation record, including when no candidates are visible.",
+    "Frozen files are immutable. Future corrections require a new reviewed version (v2.1), with the reason recorded; never edit frozen expected answers in place.",
+    "For supported actions, eligibility gates run in order: action, then resource, then policy. The first failing gate is the recorded candidate rejection reason."
+  ]
+}

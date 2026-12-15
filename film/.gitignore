@@ -1,0 +1,6 @@
+node_modules/
+.venv-tts/
+# Optional user-supplied soundtrack. Never commit media.
+audio/*
+!audio/.gitkeep
+*.tsbuildinfo

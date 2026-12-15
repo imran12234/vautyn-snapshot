@@ -1,0 +1,119 @@
+{
+  "terminal": {
+    "BOOL": true
+  },
+  "event_time": {
+    "S": "2026-09-11T05:46:21.000000Z"
+  },
+  "status": {
+    "S": "match"
+  },
+  "matched_span_id": {
+    "S": "01M27G17HS8TB9GWX03BT7ETA8"
+  },
+  "scorer": {
+    "M": {
+      "ambiguity_margin": {
+        "N": "10"
+      },
+      "temporal_window_seconds": {
+        "N": "900"
+      },
+      "policy_version": {
+        "N": "2"
+      },
+      "resource_match_points": {
+        "N": "40"
+      },
+      "temporal_max_points": {
+        "N": "20"
+      },
+      "action_match_points": {
+        "N": "40"
+      },
+      "match_threshold": {
+        "N": "60"
+      }
+    }
+  },
+  "correlated_at": {
+    "S": "2026-09-11T05:46:44.481947Z"
+  },
+  "event_source": {
+    "S": "iam.amazonaws.com"
+  },
+  "candidates_truncated": {
+    "BOOL": false
+  },
+  "candidates": {
+    "L": [
+      {
+        "M": {
+          "temporal_points": {
+            "N": "19.92911431111111"
+          },
+          "delta_seconds": {
+            "N": "3.189856"
+          },
+          "action_points": {
+            "N": "40"
+          },
+          "resource_points": {
+            "N": "40"
+          },
+          "eligibility_reason": {
+            "NULL": true
+          },
+          "eligible": {
+            "BOOL": true
+          },
+          "total": {
+            "N": "99.9291143111111"
+          },
+          "span_id": {
+            "S": "01M27G17HS8TB9GWX03BT7ETA8"
+          }
+        }
+      }
+    ]
+  },
+  "aws_account": {
+    "S": "623242866475"
+  },
+  "retry_deadline": {
+    "S": "2026-09-11T06:01:23.318000Z"
+  },
+  "session_id": {
+    "S": "v6275e6533ee24722955c7e185bd11a06"
+  },
+  "event_id": {
+    "S": "ba924586-edb6-41d5-9c80-ae534cd3fe3f"
+  },
+  "candidate_count_recorded": {
+    "N": "1"
+  },
+  "first_received_at": {
+    "S": "2026-09-11T05:46:23.318000Z"
+  },
+  "PK": {
+    "S": "SESSION#v6275e6533ee24722955c7e185bd11a06"
+  },
+  "finalization_reason": {
+    "S": "match"
+  },
+  "schema_version": {
+    "N": "2"
+  },
+  "receive_count": {
+    "N": "1"
+  },
+  "event_name": {
+    "S": "AttachRolePolicy"
+  },
+  "record_type": {
+    "S": "correlation"
+  },
+  "SK": {
+    "S": "CORRELATION#ba924586-edb6-41d5-9c80-ae534cd3fe3f"
+  }
+}

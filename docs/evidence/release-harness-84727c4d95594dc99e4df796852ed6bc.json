@@ -1,0 +1,55 @@
+{
+  "attribution": {
+    "matched_span_id": "01M3WT2CCG0VBRE4W8ZM7RK8CK",
+    "status": "match"
+  },
+  "aws_error_code": null,
+  "bucket": "vautyn-s3-acceptance-cd9e0bcd",
+  "bucket_policy_sha256": "bde85b68e6539f87e4bbbe511e4014b71246afa12a80f463cef29d02bb28990e",
+  "case": "success",
+  "collector": {
+    "outcome": "accepted",
+    "reason": "accepted",
+    "status_code": 201
+  },
+  "command_log": "release-harness-84727c4d95594dc99e4df796852ed6bc.log",
+  "finished_at": "2026-10-01T22:41:57.600276+00:00",
+  "git_commit": "963617c6d39738dcf77d9513dd4d71e8fb6c7789",
+  "ids": {
+    "aws_account": "623242866475",
+    "event_id": "56259840-5a3e-48e4-bf9d-1146e83696f2",
+    "s3_request_id": "M0XW9VSVZPEB514R",
+    "session_id": "v49977f9a35ec421cb01bb4dd9f274228",
+    "span_id": "01M3WT2CCG0VBRE4W8ZM7RK8CK"
+  },
+  "label": "live",
+  "live_action": "executed",
+  "mode": "live-s3",
+  "policy": {
+    "outcomes": [
+      "cannot_evaluate"
+    ],
+    "reasons": [
+      "unsupported_action"
+    ]
+  },
+  "quickstart_sha256": "c124863faa3204200e85a968e9ce7f23710d98c36682fdfb5d10e2009ca75eb1",
+  "run_id": "84727c4d95594dc99e4df796852ed6bc",
+  "s3_error_code": null,
+  "stage": "event_lookup",
+  "started_at": "2026-10-01T22:41:19.470660+00:00",
+  "status": "passed",
+  "steps": [
+    "investigator_ready",
+    "s3_action_completed",
+    "correlation_found",
+    "event_lookup_validated"
+  ],
+  "timings": {
+    "correlation_found_at": "2026-10-01T22:41:57.421358+00:00",
+    "event_lookup_done_at": "2026-10-01T22:41:57.599405+00:00",
+    "investigator_ready_at": "2026-10-01T22:41:25.653004+00:00",
+    "s3_completed_at": "2026-10-01T22:41:26.775227+00:00"
+  },
+  "wheel_sha256": null
+}

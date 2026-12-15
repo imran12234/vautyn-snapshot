@@ -1,0 +1,51 @@
+{
+  "version": "0",
+  "id": "00000000-aaaa-bbbb-cccc-111111111111",
+  "detail-type": "AWS API Call via CloudTrail",
+  "source": "aws.iam",
+  "account": "123456789012",
+  "time": "2026-09-11T05:06:41Z",
+  "region": "us-east-1",
+  "resources": [],
+  "detail": {
+    "eventVersion": "1.11",
+    "userIdentity": {
+      "type": "AssumedRole",
+      "principalId": "AROAEXAMPLEAGENTROLE:vfixturedeniednullparams00000001",
+      "arn": "arn:aws:sts::123456789012:assumed-role/vautyn-agent-role-tf/vfixturedeniednullparams00000001",
+      "accountId": "123456789012",
+      "accessKeyId": "ASIAEXAMPLEACCESSKEY",
+      "sessionContext": {
+        "sessionIssuer": {
+          "type": "Role",
+          "principalId": "AROAEXAMPLEAGENTROLE",
+          "arn": "arn:aws:iam::123456789012:role/vautyn-agent-role-tf",
+          "accountId": "123456789012",
+          "userName": "vautyn-agent-role-tf"
+        },
+        "attributes": {
+          "creationDate": "2026-09-11T05:06:38Z",
+          "mfaAuthenticated": "false"
+        },
+        "sourceIdentity": "vfixturedeniednullparams00000001"
+      }
+    },
+    "eventTime": "2026-09-11T05:06:41Z",
+    "eventSource": "iam.amazonaws.com",
+    "eventName": "AttachRolePolicy",
+    "awsRegion": "us-east-1",
+    "sourceIPAddress": "192.0.2.1",
+    "userAgent": "Boto3/example",
+    "errorCode": "AccessDenied",
+    "errorMessage": "User is not authorized to perform iam:AttachRolePolicy on the target role because no identity-based policy allows the action",
+    "requestParameters": null,
+    "responseElements": null,
+    "requestID": "00000000-dddd-eeee-ffff-222222222222",
+    "eventID": "00000000-1111-2222-3333-444444444444",
+    "readOnly": false,
+    "eventType": "AwsApiCall",
+    "managementEvent": true,
+    "recipientAccountId": "123456789012",
+    "eventCategory": "Management"
+  }
+}

@@ -1,0 +1,526 @@
+{
+  "cases": [
+    {
+      "case": "A-approved",
+      "correct": true,
+      "expected_status": "match",
+      "result": {
+        "deadline": "2026-09-14 12:15:01+00:00",
+        "reason": "match",
+        "record": {
+          "PK": "SESSION#v-synthetic-evaluate-00000001",
+          "SK": "CORRELATION#00000000-1111-2222-3333-555555555555",
+          "aws_account": "123456789012",
+          "candidate_count_recorded": 1,
+          "candidates": [
+            {
+              "action_points": "40.0",
+              "delta_seconds": "0.0",
+              "eligibility_reason": null,
+              "eligible": true,
+              "resource_points": "40.0",
+              "span_id": "01SYNTHETICSPAN000000000001",
+              "temporal_points": "20.0",
+              "total": "100.0"
+            }
+          ],
+          "candidates_truncated": false,
+          "correlated_at": "2026-09-14T12:15:01.000000Z",
+          "event_id": "00000000-1111-2222-3333-555555555555",
+          "event_name": "AttachRolePolicy",
+          "event_source": "iam.amazonaws.com",
+          "event_time": "2026-09-14T12:00:01.000000Z",
+          "finalization_reason": "match",
+          "first_received_at": "2026-09-14T12:00:01.000000Z",
+          "matched_span_id": "01SYNTHETICSPAN000000000001",
+          "receive_count": 1,
+          "record_type": "correlation",
+          "retry_deadline": "2026-09-14T12:15:01.000000Z",
+          "schema_version": 2,
+          "scorer": {
+            "action_match_points": "40.0",
+            "ambiguity_margin": "10.0",
+            "match_threshold": "60.0",
+            "policy_version": 2,
+            "resource_match_points": "40.0",
+            "temporal_max_points": "20.0",
+            "temporal_window_seconds": "900.0"
+          },
+          "session_id": "v-synthetic-evaluate-00000001",
+          "status": "match",
+          "terminal": true
+        },
+        "state": "finalized"
+      }
+    },
+    {
+      "case": "B-unapproved-policy",
+      "correct": true,
+      "expected_status": "match",
+      "result": {
+        "deadline": "2026-09-14 12:15:01+00:00",
+        "reason": "match",
+        "record": {
+          "PK": "SESSION#v-synthetic-evaluate-00000001",
+          "SK": "CORRELATION#00000000-1111-2222-3333-555555555555",
+          "aws_account": "123456789012",
+          "candidate_count_recorded": 1,
+          "candidates": [
+            {
+              "action_points": "40.0",
+              "delta_seconds": "0.0",
+              "eligibility_reason": null,
+              "eligible": true,
+              "resource_points": "40.0",
+              "span_id": "01SYNTHETICSPAN000000000001",
+              "temporal_points": "20.0",
+              "total": "100.0"
+            }
+          ],
+          "candidates_truncated": false,
+          "correlated_at": "2026-09-14T12:15:01.000000Z",
+          "event_id": "00000000-1111-2222-3333-555555555555",
+          "event_name": "AttachRolePolicy",
+          "event_source": "iam.amazonaws.com",
+          "event_time": "2026-09-14T12:00:01.000000Z",
+          "finalization_reason": "match",
+          "first_received_at": "2026-09-14T12:00:01.000000Z",
+          "matched_span_id": "01SYNTHETICSPAN000000000001",
+          "receive_count": 1,
+          "record_type": "correlation",
+          "retry_deadline": "2026-09-14T12:15:01.000000Z",
+          "schema_version": 2,
+          "scorer": {
+            "action_match_points": "40.0",
+            "ambiguity_margin": "10.0",
+            "match_threshold": "60.0",
+            "policy_version": 2,
+            "resource_match_points": "40.0",
+            "temporal_max_points": "20.0",
+            "temporal_window_seconds": "900.0"
+          },
+          "session_id": "v-synthetic-evaluate-00000001",
+          "status": "match",
+          "terminal": true
+        },
+        "state": "finalized"
+      }
+    },
+    {
+      "case": "C-missing-parameters",
+      "correct": true,
+      "expected_status": "no_match",
+      "result": {
+        "deadline": "2026-09-14 12:15:01+00:00",
+        "reason": "candidates_not_attributed",
+        "record": {
+          "PK": "SESSION#v-synthetic-evaluate-00000001",
+          "SK": "CORRELATION#00000000-1111-2222-3333-555555555555",
+          "aws_account": "123456789012",
+          "candidate_count_recorded": 1,
+          "candidates": [
+            {
+              "action_points": "40.0",
+              "delta_seconds": "0.0",
+              "eligibility_reason": "event_resource_unavailable",
+              "eligible": false,
+              "resource_points": "0.0",
+              "span_id": "01SYNTHETICSPAN000000000001",
+              "temporal_points": "20.0",
+              "total": "60.0"
+            }
+          ],
+          "candidates_truncated": false,
+          "correlated_at": "2026-09-14T12:15:01.000000Z",
+          "event_id": "00000000-1111-2222-3333-555555555555",
+          "event_name": "AttachRolePolicy",
+          "event_source": "iam.amazonaws.com",
+          "event_time": "2026-09-14T12:00:01.000000Z",
+          "finalization_reason": "candidates_not_attributed",
+          "first_received_at": "2026-09-14T12:00:01.000000Z",
+          "receive_count": 1,
+          "record_type": "correlation",
+          "retry_deadline": "2026-09-14T12:15:01.000000Z",
+          "schema_version": 2,
+          "scorer": {
+            "action_match_points": "40.0",
+            "ambiguity_margin": "10.0",
+            "match_threshold": "60.0",
+            "policy_version": 2,
+            "resource_match_points": "40.0",
+            "temporal_max_points": "20.0",
+            "temporal_window_seconds": "900.0"
+          },
+          "session_id": "v-synthetic-evaluate-00000001",
+          "status": "no_match",
+          "terminal": true
+        },
+        "state": "finalized"
+      }
+    },
+    {
+      "case": "D-first-event",
+      "correct": true,
+      "expected_status": "ambiguous",
+      "result": {
+        "deadline": "2026-09-12 06:15:00+00:00",
+        "reason": "ambiguous",
+        "record": {
+          "PK": "SESSION#vcompetingcalltest000000000000001",
+          "SK": "CORRELATION#event-a",
+          "aws_account": "623242866475",
+          "candidate_count_recorded": 2,
+          "candidates": [
+            {
+              "action_points": "40.0",
+              "delta_seconds": "0.0",
+              "eligibility_reason": null,
+              "eligible": true,
+              "resource_points": "40.0",
+              "span_id": "01COMPETINGSPAN00000000000001",
+              "temporal_points": "20.0",
+              "total": "100.0"
+            },
+            {
+              "action_points": "40.0",
+              "delta_seconds": "3.0",
+              "eligibility_reason": null,
+              "eligible": true,
+              "resource_points": "40.0",
+              "span_id": "01COMPETINGSPAN00000000000002",
+              "temporal_points": "19.933333333333334",
+              "total": "99.93333333333334"
+            }
+          ],
+          "candidates_truncated": false,
+          "correlated_at": "2026-09-12T06:15:00.000000Z",
+          "event_id": "event-a",
+          "event_name": "AttachRolePolicy",
+          "event_source": "iam.amazonaws.com",
+          "event_time": "2026-09-12T06:00:00.000000Z",
+          "finalization_reason": "ambiguous",
+          "first_received_at": "2026-09-12T06:00:00.000000Z",
+          "receive_count": 1,
+          "record_type": "correlation",
+          "retry_deadline": "2026-09-12T06:15:00.000000Z",
+          "schema_version": 2,
+          "scorer": {
+            "action_match_points": "40.0",
+            "ambiguity_margin": "10.0",
+            "match_threshold": "60.0",
+            "policy_version": 2,
+            "resource_match_points": "40.0",
+            "temporal_max_points": "20.0",
+            "temporal_window_seconds": "900.0"
+          },
+          "session_id": "vcompetingcalltest000000000000001",
+          "status": "ambiguous",
+          "terminal": true
+        },
+        "state": "finalized"
+      }
+    },
+    {
+      "case": "D-second-event",
+      "correct": true,
+      "expected_status": "ambiguous",
+      "result": {
+        "deadline": "2026-09-12 06:15:03+00:00",
+        "reason": "ambiguous",
+        "record": {
+          "PK": "SESSION#vcompetingcalltest000000000000001",
+          "SK": "CORRELATION#event-b",
+          "aws_account": "623242866475",
+          "candidate_count_recorded": 2,
+          "candidates": [
+            {
+              "action_points": "40.0",
+              "delta_seconds": "0.0",
+              "eligibility_reason": null,
+              "eligible": true,
+              "resource_points": "40.0",
+              "span_id": "01COMPETINGSPAN00000000000002",
+              "temporal_points": "20.0",
+              "total": "100.0"
+            },
+            {
+              "action_points": "40.0",
+              "delta_seconds": "3.0",
+              "eligibility_reason": null,
+              "eligible": true,
+              "resource_points": "40.0",
+              "span_id": "01COMPETINGSPAN00000000000001",
+              "temporal_points": "19.933333333333334",
+              "total": "99.93333333333334"
+            }
+          ],
+          "candidates_truncated": false,
+          "correlated_at": "2026-09-12T06:15:03.000000Z",
+          "event_id": "event-b",
+          "event_name": "AttachRolePolicy",
+          "event_source": "iam.amazonaws.com",
+          "event_time": "2026-09-12T06:00:03.000000Z",
+          "finalization_reason": "ambiguous",
+          "first_received_at": "2026-09-12T06:00:03.000000Z",
+          "receive_count": 1,
+          "record_type": "correlation",
+          "retry_deadline": "2026-09-12T06:15:03.000000Z",
+          "schema_version": 2,
+          "scorer": {
+            "action_match_points": "40.0",
+            "ambiguity_margin": "10.0",
+            "match_threshold": "60.0",
+            "policy_version": 2,
+            "resource_match_points": "40.0",
+            "temporal_max_points": "20.0",
+            "temporal_window_seconds": "900.0"
+          },
+          "session_id": "vcompetingcalltest000000000000001",
+          "status": "ambiguous",
+          "terminal": true
+        },
+        "state": "finalized"
+      }
+    },
+    {
+      "case": "delayed-telemetry",
+      "correct": true,
+      "expected_status": "match",
+      "result": {
+        "deadline": "2026-09-11 06:27:00+00:00",
+        "reason": "match",
+        "record": {
+          "PK": "SESSION#vsyntheticdelayedtelemetry00000001",
+          "SK": "CORRELATION#a281e2b3-af09-56ac-bab0-41eaf6913f1a",
+          "aws_account": "623242866475",
+          "candidate_count_recorded": 1,
+          "candidates": [
+            {
+              "action_points": "40.0",
+              "delta_seconds": "2.0",
+              "eligibility_reason": null,
+              "eligible": true,
+              "resource_points": "40.0",
+              "span_id": "01M27HCMP0VP7GNRAPQJMJN5RE",
+              "temporal_points": "19.955555555555556",
+              "total": "99.95555555555555"
+            }
+          ],
+          "candidates_truncated": false,
+          "correlated_at": "2026-09-11T06:15:30.000000Z",
+          "event_id": "a281e2b3-af09-56ac-bab0-41eaf6913f1a",
+          "event_name": "AttachRolePolicy",
+          "event_source": "iam.amazonaws.com",
+          "event_time": "2026-09-11T06:10:00.000000Z",
+          "finalization_reason": "match",
+          "first_received_at": "2026-09-11T06:12:00.000000Z",
+          "matched_span_id": "01M27HCMP0VP7GNRAPQJMJN5RE",
+          "receive_count": 2,
+          "record_type": "correlation",
+          "retry_deadline": "2026-09-11T06:27:00.000000Z",
+          "schema_version": 2,
+          "scorer": {
+            "action_match_points": "40.0",
+            "ambiguity_margin": "10.0",
+            "match_threshold": "60.0",
+            "policy_version": 2,
+            "resource_match_points": "40.0",
+            "temporal_max_points": "20.0",
+            "temporal_window_seconds": "900.0"
+          },
+          "session_id": "vsyntheticdelayedtelemetry00000001",
+          "status": "match",
+          "terminal": true
+        },
+        "state": "finalized"
+      }
+    },
+    {
+      "case": "terminal-no-candidates",
+      "correct": true,
+      "expected_status": "no_match",
+      "result": {
+        "deadline": "2026-09-11 06:55:00+00:00",
+        "reason": "no_candidates",
+        "record": {
+          "PK": "SESSION#vsyntheticterminalnocand000000001",
+          "SK": "CORRELATION#5e283752-f446-574a-8a63-1f40d2e30e44",
+          "aws_account": "623242866475",
+          "candidate_count_recorded": 0,
+          "candidates": [],
+          "candidates_truncated": false,
+          "correlated_at": "2026-09-11T06:55:00.000000Z",
+          "event_id": "5e283752-f446-574a-8a63-1f40d2e30e44",
+          "event_name": "AttachRolePolicy",
+          "event_source": "iam.amazonaws.com",
+          "event_time": "2026-09-11T06:40:00.000000Z",
+          "finalization_reason": "no_candidates",
+          "first_received_at": "2026-09-11T06:40:00.000000Z",
+          "receive_count": 1,
+          "record_type": "correlation",
+          "retry_deadline": "2026-09-11T06:55:00.000000Z",
+          "schema_version": 2,
+          "scorer": {
+            "action_match_points": "40.0",
+            "ambiguity_margin": "10.0",
+            "match_threshold": "60.0",
+            "policy_version": 2,
+            "resource_match_points": "40.0",
+            "temporal_max_points": "20.0",
+            "temporal_window_seconds": "900.0"
+          },
+          "session_id": "vsyntheticterminalnocand000000001",
+          "status": "no_match",
+          "terminal": true
+        },
+        "state": "finalized"
+      }
+    },
+    {
+      "case": "denied-null-parameters",
+      "correct": true,
+      "expected_status": "no_match",
+      "result": {
+        "deadline": "2026-09-11 05:21:41+00:00",
+        "reason": "candidates_not_attributed",
+        "record": {
+          "PK": "SESSION#vfixturedeniednullparams00000001",
+          "SK": "CORRELATION#00000000-1111-2222-3333-444444444444",
+          "aws_account": "123456789012",
+          "candidate_count_recorded": 1,
+          "candidates": [
+            {
+              "action_points": "40.0",
+              "delta_seconds": "2.975912",
+              "eligibility_reason": "event_resource_unavailable",
+              "eligible": false,
+              "resource_points": "0.0",
+              "span_id": "01FIXTURESPANNULLPARAMS00001",
+              "temporal_points": "19.93386862222222",
+              "total": "59.93386862222222"
+            }
+          ],
+          "candidates_truncated": false,
+          "correlated_at": "2026-09-11T05:21:41.000000Z",
+          "error_code": "AccessDenied",
+          "event_id": "00000000-1111-2222-3333-444444444444",
+          "event_name": "AttachRolePolicy",
+          "event_source": "iam.amazonaws.com",
+          "event_time": "2026-09-11T05:06:41.000000Z",
+          "finalization_reason": "candidates_not_attributed",
+          "first_received_at": "2026-09-11T05:06:41.000000Z",
+          "receive_count": 1,
+          "record_type": "correlation",
+          "retry_deadline": "2026-09-11T05:21:41.000000Z",
+          "schema_version": 2,
+          "scorer": {
+            "action_match_points": "40.0",
+            "ambiguity_margin": "10.0",
+            "match_threshold": "60.0",
+            "policy_version": 2,
+            "resource_match_points": "40.0",
+            "temporal_max_points": "20.0",
+            "temporal_window_seconds": "900.0"
+          },
+          "session_id": "vfixturedeniednullparams00000001",
+          "status": "no_match",
+          "terminal": true
+        },
+        "state": "finalized"
+      }
+    },
+    {
+      "case": "E-no-source-identity",
+      "correct": true,
+      "expected_status": "skipped",
+      "response": {
+        "batchItemFailures": []
+      },
+      "stored_records": [
+        {
+          "PK": "ACCOUNT#123456789012",
+          "SK": "FINDING#00000000-1111-2222-3333-555555555555#us-east-1#VAUTYN-IAM-001#1#1#10b33aa2a7368c7169c53f0d74ea30b67c648b9566b94d1ce8005500f66a095b",
+          "action": "iam:AttachRolePolicy",
+          "agent_id": "iam-maintenance-agent",
+          "aws_account": "123456789012",
+          "aws_region": "us-east-1",
+          "boundary_applicable": true,
+          "boundary_considered": true,
+          "considered_agent_id": "iam-maintenance-agent",
+          "considered_boundary_digest": "10b33aa2a7368c7169c53f0d74ea30b67c648b9566b94d1ce8005500f66a095b",
+          "considered_boundary_version": 1,
+          "evaluated_at": "2026-09-14T12:05:00.000000Z",
+          "event_id": "00000000-1111-2222-3333-555555555555",
+          "event_source": "iam.amazonaws.com",
+          "event_time": "2026-09-14T12:00:01Z",
+          "execution_role_arn": "arn:aws:iam::123456789012:role/example-agent-role",
+          "finding_id": "ACCOUNT#123456789012\nFINDING#00000000-1111-2222-3333-555555555555#us-east-1#VAUTYN-IAM-001#1#1#10b33aa2a7368c7169c53f0d74ea30b67c648b9566b94d1ce8005500f66a095b",
+          "malformed_evidence": [],
+          "missing_evidence": [],
+          "observed_policy_arn": "arn:aws:iam::123456789012:policy/example-deny-only-a",
+          "observed_role_name": "example-target-role",
+          "outcome": "within_boundary",
+          "reason": "approved_tuple",
+          "record_type": "policy_finding",
+          "rule_id": "VAUTYN-IAM-001",
+          "rule_version": 1,
+          "schema_version": 1,
+          "semantic_digest": "9951b2bdb4560af250726a294f70b19954b2aabc6dc1e97b4233a3e9e060c0e7",
+          "unsupported_evidence": []
+        }
+      ]
+    }
+  ],
+  "duplicate_delivery": {
+    "correct": true,
+    "result": {
+      "deadline": "2026-09-14 12:15:01+00:00",
+      "reason": "existing_final",
+      "record": {
+        "PK": "SESSION#v-synthetic-evaluate-00000001",
+        "SK": "CORRELATION#00000000-1111-2222-3333-555555555555",
+        "aws_account": "123456789012",
+        "candidate_count_recorded": 1,
+        "candidates": [
+          {
+            "action_points": "40.0",
+            "delta_seconds": "0.0",
+            "eligibility_reason": null,
+            "eligible": true,
+            "resource_points": "40.0",
+            "span_id": "01SYNTHETICSPAN000000000001",
+            "temporal_points": "20.0",
+            "total": "100.0"
+          }
+        ],
+        "candidates_truncated": false,
+        "correlated_at": "2026-09-14T12:15:01.000000Z",
+        "event_id": "00000000-1111-2222-3333-555555555555",
+        "event_name": "AttachRolePolicy",
+        "event_source": "iam.amazonaws.com",
+        "event_time": "2026-09-14T12:00:01.000000Z",
+        "finalization_reason": "match",
+        "first_received_at": "2026-09-14T12:00:01.000000Z",
+        "matched_span_id": "01SYNTHETICSPAN000000000001",
+        "receive_count": 1,
+        "record_type": "correlation",
+        "retry_deadline": "2026-09-14T12:15:01.000000Z",
+        "schema_version": 2,
+        "scorer": {
+          "action_match_points": "40.0",
+          "ambiguity_margin": "10.0",
+          "match_threshold": "60.0",
+          "policy_version": 2,
+          "resource_match_points": "40.0",
+          "temporal_max_points": "20.0",
+          "temporal_window_seconds": "900.0"
+        },
+        "session_id": "v-synthetic-evaluate-00000001",
+        "status": "match",
+        "terminal": true
+      },
+      "state": "already_final"
+    }
+  },
+  "scope": "Nine local fixture scenarios plus one duplicate check; fixture identities may be reused across scenarios. Not all historical live incidents."
+}

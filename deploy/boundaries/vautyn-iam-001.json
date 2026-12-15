@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "agent_id": "vautyn-agent-role-tf",
+  "boundary_version": 1,
+  "execution_identity": {
+    "account_id": "623242866475",
+    "role_arn": "arn:aws:iam::623242866475:role/vautyn-agent-role-tf"
+  },
+  "allow": [
+    {
+      "action": "iam:AttachRolePolicy",
+      "role_arn": "arn:aws:iam::623242866475:role/vautyn-attribution-target-tf",
+      "policy_arn": "arn:aws:iam::623242866475:policy/vautyn-attribution-deny-only"
+    }
+  ]
+}

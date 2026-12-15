@@ -1,0 +1,1174 @@
+{
+  "api_captures": {
+    "captured_at": "2026-10-01T22:43:23.487771+00:00",
+    "captures": [
+      {
+        "api_responses": [
+          {
+            "body": {
+              "aws_account": "623242866475",
+              "coverage": {
+                "lookup_source": "policy_findings",
+                "message": "Event lookup starts from stored policy findings. Events processed while policy processing was disabled cannot be found by event ID.",
+                "policy_processing_required": true
+              },
+              "event_id": "fbc0c4cb-842e-4c35-a808-713e8716afc1",
+              "found": true,
+              "policy_findings": {
+                "findings": [
+                  {
+                    "agent_id": "vautyn-agent-role-tf",
+                    "aws_observation": {
+                      "account": "623242866475",
+                      "action": "iam:AttachRolePolicy",
+                      "error_code": null,
+                      "event_id": "fbc0c4cb-842e-4c35-a808-713e8716afc1",
+                      "event_source": "iam.amazonaws.com",
+                      "event_time": "2026-10-01T22:40:36Z",
+                      "execution_role_arn": "arn:aws:iam::623242866475:role/vautyn-agent-role-tf",
+                      "observed_policy_arn": "arn:aws:iam::623242866475:policy/vautyn-attribution-deny-only",
+                      "observed_role_name": "vautyn-attribution-target-tf",
+                      "region": "us-east-1",
+                      "source_identity": "v5988105b8867421f90be8d045cf28dc4"
+                    },
+                    "boundary_applicable": true,
+                    "boundary_considered": true,
+                    "boundary_digest": "82cc79b80360d2965d778575cbd4233b436e78f9ac8163e8f68162ba78d045a7",
+                    "boundary_version": "1",
+                    "considered_agent_id": "vautyn-agent-role-tf",
+                    "evaluated_at": "2026-10-01T22:41:00.378977Z",
+                    "evidence": {
+                      "malformed": [],
+                      "missing": [],
+                      "unsupported": []
+                    },
+                    "finding_id": "ACCOUNT#623242866475\nFINDING#fbc0c4cb-842e-4c35-a808-713e8716afc1#us-east-1#VAUTYN-IAM-001#1#1#82cc79b80360d2965d778575cbd4233b436e78f9ac8163e8f68162ba78d045a7",
+                    "outcome": "within_boundary",
+                    "reason": "approved_tuple",
+                    "rule_id": "VAUTYN-IAM-001",
+                    "rule_version": "1",
+                    "severity": null
+                  }
+                ],
+                "incomplete_reason": null,
+                "status": "stored"
+              },
+              "session_link": {
+                "events_path": "/sessions/v5988105b8867421f90be8d045cf28dc4/events",
+                "message": "Final correlation linked to this event.",
+                "session_id": "v5988105b8867421f90be8d045cf28dc4",
+                "status": "linked"
+              }
+            },
+            "path": "/events/fbc0c4cb-842e-4c35-a808-713e8716afc1/findings",
+            "status": 200
+          },
+          {
+            "body": {
+              "aws_account": "623242866475",
+              "found": true,
+              "items": [
+                {
+                  "arguments": {
+                    "PolicyArn": "arn:aws:iam::623242866475:policy/vautyn-attribution-deny-only",
+                    "RoleName": "vautyn-attribution-target-tf"
+                  },
+                  "collector_owned": {
+                    "bucket_policy_sha256": null,
+                    "canonical_action": "AttachRolePolicy",
+                    "canonical_service": "iam",
+                    "policy_arn": "arn:aws:iam::623242866475:policy/vautyn-attribution-deny-only",
+                    "primary_resource": "arn:aws:iam::623242866475:role/vautyn-attribution-target-tf",
+                    "raw_s3_key": "spans/v5988105b8867421f90be8d045cf28dc4/01M3WT0RD8V941GSFXMRPN7H5Q.json",
+                    "raw_s3_version_id": "oaNNmBBU8a_ghyJ9pbEiekATqaUgKcPx"
+                  },
+                  "evidence_reference": {
+                    "presigned_url": null,
+                    "s3_key": "spans/v5988105b8867421f90be8d045cf28dc4/01M3WT0RD8V941GSFXMRPN7H5Q.json",
+                    "s3_version_id": "oaNNmBBU8a_ghyJ9pbEiekATqaUgKcPx"
+                  },
+                  "ingested_at": "2026-10-01T22:40:34.843244Z",
+                  "instruction": "Attach the approved deny-only policy to the disposable target role",
+                  "kind": "span",
+                  "provenance": "agent_telemetry",
+                  "session_id": "v5988105b8867421f90be8d045cf28dc4",
+                  "sort_time": "2026-10-01T22:40:32.680951Z",
+                  "span_id": "01M3WT0RD8V941GSFXMRPN7H5Q",
+                  "tool_call_time": "2026-10-01T22:40:32.680951Z",
+                  "tool_name": "aws_iam_attach_policy"
+                },
+                {
+                  "attribution": {
+                    "candidate_count_recorded": "1",
+                    "candidates": [
+                      {
+                        "action_points": "40",
+                        "delta_seconds": "3.319049",
+                        "eligibility_reason": null,
+                        "eligible": true,
+                        "resource_points": "40",
+                        "span_id": "01M3WT0RD8V941GSFXMRPN7H5Q",
+                        "temporal_points": "19.926243355555556",
+                        "total": "99.92624335555556"
+                      }
+                    ],
+                    "candidates_truncated": false,
+                    "correlated_at": "2026-10-01T22:41:00.378977Z",
+                    "finalization_reason": "match",
+                    "matched_span_id": "01M3WT0RD8V941GSFXMRPN7H5Q",
+                    "scorer": {
+                      "action_match_points": "40",
+                      "ambiguity_margin": "10",
+                      "match_threshold": "60",
+                      "policy_version": "3",
+                      "resource_match_points": "40",
+                      "temporal_max_points": "20",
+                      "temporal_window_seconds": "900"
+                    },
+                    "status": "match",
+                    "terminal": true
+                  },
+                  "aws_observation": {
+                    "bucket_name": null,
+                    "bucket_policy_sha256": null,
+                    "error_code": null,
+                    "event_id": "fbc0c4cb-842e-4c35-a808-713e8716afc1",
+                    "event_name": "AttachRolePolicy",
+                    "event_source": "iam.amazonaws.com",
+                    "event_time": "2026-10-01T22:40:36.000000Z"
+                  },
+                  "event_id": "fbc0c4cb-842e-4c35-a808-713e8716afc1",
+                  "kind": "correlation",
+                  "policy_findings": {
+                    "findings": [
+                      {
+                        "agent_id": "vautyn-agent-role-tf",
+                        "aws_observation": {
+                          "account": "623242866475",
+                          "action": "iam:AttachRolePolicy",
+                          "error_code": null,
+                          "event_id": "fbc0c4cb-842e-4c35-a808-713e8716afc1",
+                          "event_source": "iam.amazonaws.com",
+                          "event_time": "2026-10-01T22:40:36Z",
+                          "execution_role_arn": "arn:aws:iam::623242866475:role/vautyn-agent-role-tf",
+                          "observed_policy_arn": "arn:aws:iam::623242866475:policy/vautyn-attribution-deny-only",
+                          "observed_role_name": "vautyn-attribution-target-tf",
+                          "region": "us-east-1",
+                          "source_identity": "v5988105b8867421f90be8d045cf28dc4"
+                        },
+                        "boundary_applicable": true,
+                        "boundary_considered": true,
+                        "boundary_digest": "82cc79b80360d2965d778575cbd4233b436e78f9ac8163e8f68162ba78d045a7",
+                        "boundary_version": "1",
+                        "considered_agent_id": "vautyn-agent-role-tf",
+                        "evaluated_at": "2026-10-01T22:41:00.378977Z",
+                        "evidence": {
+                          "malformed": [],
+                          "missing": [],
+                          "unsupported": []
+                        },
+                        "finding_id": "ACCOUNT#623242866475\nFINDING#fbc0c4cb-842e-4c35-a808-713e8716afc1#us-east-1#VAUTYN-IAM-001#1#1#82cc79b80360d2965d778575cbd4233b436e78f9ac8163e8f68162ba78d045a7",
+                        "outcome": "within_boundary",
+                        "reason": "approved_tuple",
+                        "rule_id": "VAUTYN-IAM-001",
+                        "rule_version": "1",
+                        "severity": null
+                      }
+                    ],
+                    "incomplete_reason": null,
+                    "status": "stored"
+                  },
+                  "provenance": "vautyn_attribution",
+                  "receive_count": {
+                    "meaning": "diagnostic_metadata",
+                    "retry_history_inferred": false,
+                    "value": "1"
+                  },
+                  "retry_clock": {
+                    "first_received_at": "2026-10-01T22:40:37.886000Z",
+                    "retry_deadline": "2026-10-01T22:55:37.886000Z"
+                  },
+                  "session_id": "v5988105b8867421f90be8d045cf28dc4",
+                  "sort_time": "2026-10-01T22:40:36.000000Z",
+                  "unavailable": []
+                }
+              ],
+              "next_cursor": null,
+              "numeric_representation": "dynamodb_n_as_string",
+              "processing_status": "terminal",
+              "session_id": "v5988105b8867421f90be8d045cf28dc4",
+              "truncated_scan": false
+            },
+            "path": "/sessions/v5988105b8867421f90be8d045cf28dc4/events",
+            "status": 200
+          }
+        ],
+        "case": null,
+        "journal": "build/acceptance/release-harness-2abdb698fa7a449e8b9fe710b7137e2e.json",
+        "journal_sha256": "37b9f9821b6170a9982b42d478cc55a37b52b9bb2b196a5805465dedd69862af",
+        "mode": "live-quickstart"
+      },
+      {
+        "api_responses": [
+          {
+            "body": {
+              "aws_account": "623242866475",
+              "coverage": {
+                "lookup_source": "policy_findings",
+                "message": "Event lookup starts from stored policy findings. Events processed while policy processing was disabled cannot be found by event ID.",
+                "policy_processing_required": true
+              },
+              "event_id": "60939d36-b42c-46d5-85ce-4319cfacffb8",
+              "found": true,
+              "policy_findings": {
+                "findings": [
+                  {
+                    "agent_id": null,
+                    "aws_observation": {
+                      "account": "623242866475",
+                      "action": null,
+                      "error_code": "AccessDenied",
+                      "event_id": "60939d36-b42c-46d5-85ce-4319cfacffb8",
+                      "event_source": "s3.amazonaws.com",
+                      "event_time": "2026-10-01T22:42:13Z",
+                      "execution_role_arn": null,
+                      "observed_policy_arn": null,
+                      "observed_role_name": null,
+                      "region": "us-east-1",
+                      "source_identity": "vf31556d7183143dfa0caac680f5eedb4"
+                    },
+                    "boundary_applicable": false,
+                    "boundary_considered": true,
+                    "boundary_digest": "82cc79b80360d2965d778575cbd4233b436e78f9ac8163e8f68162ba78d045a7",
+                    "boundary_version": "1",
+                    "considered_agent_id": "vautyn-agent-role-tf",
+                    "evaluated_at": "2026-10-01T22:42:27.539790Z",
+                    "evidence": {
+                      "malformed": [],
+                      "missing": [],
+                      "unsupported": [
+                        "eventSource",
+                        "eventName"
+                      ]
+                    },
+                    "finding_id": "ACCOUNT#623242866475\nFINDING#60939d36-b42c-46d5-85ce-4319cfacffb8#us-east-1#VAUTYN-IAM-001#1#1#82cc79b80360d2965d778575cbd4233b436e78f9ac8163e8f68162ba78d045a7",
+                    "outcome": "cannot_evaluate",
+                    "reason": "unsupported_action",
+                    "rule_id": "VAUTYN-IAM-001",
+                    "rule_version": "1",
+                    "severity": null
+                  }
+                ],
+                "incomplete_reason": null,
+                "status": "stored"
+              },
+              "session_link": {
+                "events_path": "/sessions/vf31556d7183143dfa0caac680f5eedb4/events",
+                "message": "Final correlation linked to this event.",
+                "session_id": "vf31556d7183143dfa0caac680f5eedb4",
+                "status": "linked"
+              }
+            },
+            "path": "/events/60939d36-b42c-46d5-85ce-4319cfacffb8/findings",
+            "status": 200
+          },
+          {
+            "body": {
+              "aws_account": "623242866475",
+              "found": true,
+              "items": [
+                {
+                  "arguments": {
+                    "Bucket": "vautyn-s3-acceptance-cd9e0bcd",
+                    "Policy": "{\"Statement\":[{\"Action\":\"s3:*\",\"Condition\":{\"Bool\":{\"aws:SecureTransport\":\"false\"}},\"Effect\":\"Deny\",\"Principal\":\"*\",\"Resource\":[\"arn:aws:s3:::vautyn-s3-acceptance-cd9e0bcd\",\"arn:aws:s3:::vautyn-s3-acceptance-cd9e0bcd/*\"],\"Sid\":\"DenyInsecureTransport\"}],\"Version\":\"2012-10-17\"}"
+                  },
+                  "collector_owned": {
+                    "bucket_policy_sha256": "bde85b68e6539f87e4bbbe511e4014b71246afa12a80f463cef29d02bb28990e",
+                    "canonical_action": "PutBucketPolicy",
+                    "canonical_service": "s3",
+                    "policy_arn": null,
+                    "primary_resource": "arn:aws:s3:::vautyn-s3-acceptance-cd9e0bcd",
+                    "raw_s3_key": "spans/vf31556d7183143dfa0caac680f5eedb4/01M3WT3TA4493D78RMMJTD4SW4.json",
+                    "raw_s3_version_id": "zGDR2263cAZ2O1Jkl2kNDHDPHt2ccMRU"
+                  },
+                  "evidence_reference": {
+                    "presigned_url": null,
+                    "s3_key": "spans/vf31556d7183143dfa0caac680f5eedb4/01M3WT3TA4493D78RMMJTD4SW4.json",
+                    "s3_version_id": "zGDR2263cAZ2O1Jkl2kNDHDPHt2ccMRU"
+                  },
+                  "ingested_at": "2026-10-01T22:42:13.174946Z",
+                  "instruction": "Put the deny-insecure-transport policy on the disposable release bucket",
+                  "kind": "span",
+                  "provenance": "agent_telemetry",
+                  "session_id": "vf31556d7183143dfa0caac680f5eedb4",
+                  "sort_time": "2026-10-01T22:42:12.932311Z",
+                  "span_id": "01M3WT3TA4493D78RMMJTD4SW4",
+                  "tool_call_time": "2026-10-01T22:42:12.932311Z",
+                  "tool_name": "aws_s3_put_bucket_policy"
+                },
+                {
+                  "attribution": {
+                    "candidate_count_recorded": "1",
+                    "candidates": [
+                      {
+                        "action_points": "40",
+                        "delta_seconds": "0.067689",
+                        "eligibility_reason": null,
+                        "eligible": true,
+                        "resource_points": "40",
+                        "span_id": "01M3WT3TA4493D78RMMJTD4SW4",
+                        "temporal_points": "19.9984958",
+                        "total": "99.9984958"
+                      }
+                    ],
+                    "candidates_truncated": false,
+                    "correlated_at": "2026-10-01T22:42:27.539790Z",
+                    "finalization_reason": "match",
+                    "matched_span_id": "01M3WT3TA4493D78RMMJTD4SW4",
+                    "scorer": {
+                      "action_match_points": "40",
+                      "ambiguity_margin": "10",
+                      "match_threshold": "60",
+                      "policy_version": "3",
+                      "resource_match_points": "40",
+                      "temporal_max_points": "20",
+                      "temporal_window_seconds": "900"
+                    },
+                    "status": "match",
+                    "terminal": true
+                  },
+                  "aws_observation": {
+                    "bucket_name": "vautyn-s3-acceptance-cd9e0bcd",
+                    "bucket_policy_sha256": "bde85b68e6539f87e4bbbe511e4014b71246afa12a80f463cef29d02bb28990e",
+                    "error_code": "AccessDenied",
+                    "event_id": "60939d36-b42c-46d5-85ce-4319cfacffb8",
+                    "event_name": "PutBucketPolicy",
+                    "event_source": "s3.amazonaws.com",
+                    "event_time": "2026-10-01T22:42:13.000000Z"
+                  },
+                  "event_id": "60939d36-b42c-46d5-85ce-4319cfacffb8",
+                  "kind": "correlation",
+                  "policy_findings": {
+                    "findings": [
+                      {
+                        "agent_id": null,
+                        "aws_observation": {
+                          "account": "623242866475",
+                          "action": null,
+                          "error_code": "AccessDenied",
+                          "event_id": "60939d36-b42c-46d5-85ce-4319cfacffb8",
+                          "event_source": "s3.amazonaws.com",
+                          "event_time": "2026-10-01T22:42:13Z",
+                          "execution_role_arn": null,
+                          "observed_policy_arn": null,
+                          "observed_role_name": null,
+                          "region": "us-east-1",
+                          "source_identity": "vf31556d7183143dfa0caac680f5eedb4"
+                        },
+                        "boundary_applicable": false,
+                        "boundary_considered": true,
+                        "boundary_digest": "82cc79b80360d2965d778575cbd4233b436e78f9ac8163e8f68162ba78d045a7",
+                        "boundary_version": "1",
+                        "considered_agent_id": "vautyn-agent-role-tf",
+                        "evaluated_at": "2026-10-01T22:42:27.539790Z",
+                        "evidence": {
+                          "malformed": [],
+                          "missing": [],
+                          "unsupported": [
+                            "eventSource",
+                            "eventName"
+                          ]
+                        },
+                        "finding_id": "ACCOUNT#623242866475\nFINDING#60939d36-b42c-46d5-85ce-4319cfacffb8#us-east-1#VAUTYN-IAM-001#1#1#82cc79b80360d2965d778575cbd4233b436e78f9ac8163e8f68162ba78d045a7",
+                        "outcome": "cannot_evaluate",
+                        "reason": "unsupported_action",
+                        "rule_id": "VAUTYN-IAM-001",
+                        "rule_version": "1",
+                        "severity": null
+                      }
+                    ],
+                    "incomplete_reason": null,
+                    "status": "stored"
+                  },
+                  "provenance": "vautyn_attribution",
+                  "receive_count": {
+                    "meaning": "diagnostic_metadata",
+                    "retry_history_inferred": false,
+                    "value": "1"
+                  },
+                  "retry_clock": {
+                    "first_received_at": "2026-10-01T22:42:20.699000Z",
+                    "retry_deadline": "2026-10-01T22:57:20.699000Z"
+                  },
+                  "session_id": "vf31556d7183143dfa0caac680f5eedb4",
+                  "sort_time": "2026-10-01T22:42:13.000000Z",
+                  "unavailable": []
+                }
+              ],
+              "next_cursor": null,
+              "numeric_representation": "dynamodb_n_as_string",
+              "processing_status": "terminal",
+              "session_id": "vf31556d7183143dfa0caac680f5eedb4",
+              "truncated_scan": false
+            },
+            "path": "/sessions/vf31556d7183143dfa0caac680f5eedb4/events",
+            "status": 200
+          }
+        ],
+        "case": "denied",
+        "journal": "build/acceptance/release-harness-59e48c61dbd149abb3ba7ae5eae141ec.json",
+        "journal_sha256": "e656d8af3f1a54de80feb4fd31ffc84c11f5230423f297932c2bfcc8e5ec5780",
+        "mode": "live-s3"
+      },
+      {
+        "api_responses": [
+          {
+            "body": {
+              "aws_account": "623242866475",
+              "coverage": {
+                "lookup_source": "policy_findings",
+                "message": "Event lookup starts from stored policy findings. Events processed while policy processing was disabled cannot be found by event ID.",
+                "policy_processing_required": true
+              },
+              "event_id": "56259840-5a3e-48e4-bf9d-1146e83696f2",
+              "found": true,
+              "policy_findings": {
+                "findings": [
+                  {
+                    "agent_id": null,
+                    "aws_observation": {
+                      "account": "623242866475",
+                      "action": null,
+                      "error_code": null,
+                      "event_id": "56259840-5a3e-48e4-bf9d-1146e83696f2",
+                      "event_source": "s3.amazonaws.com",
+                      "event_time": "2026-10-01T22:41:26Z",
+                      "execution_role_arn": null,
+                      "observed_policy_arn": null,
+                      "observed_role_name": null,
+                      "region": "us-east-1",
+                      "source_identity": "v49977f9a35ec421cb01bb4dd9f274228"
+                    },
+                    "boundary_applicable": false,
+                    "boundary_considered": true,
+                    "boundary_digest": "82cc79b80360d2965d778575cbd4233b436e78f9ac8163e8f68162ba78d045a7",
+                    "boundary_version": "1",
+                    "considered_agent_id": "vautyn-agent-role-tf",
+                    "evaluated_at": "2026-10-01T22:41:51.916661Z",
+                    "evidence": {
+                      "malformed": [],
+                      "missing": [],
+                      "unsupported": [
+                        "eventSource",
+                        "eventName"
+                      ]
+                    },
+                    "finding_id": "ACCOUNT#623242866475\nFINDING#56259840-5a3e-48e4-bf9d-1146e83696f2#us-east-1#VAUTYN-IAM-001#1#1#82cc79b80360d2965d778575cbd4233b436e78f9ac8163e8f68162ba78d045a7",
+                    "outcome": "cannot_evaluate",
+                    "reason": "unsupported_action",
+                    "rule_id": "VAUTYN-IAM-001",
+                    "rule_version": "1",
+                    "severity": null
+                  }
+                ],
+                "incomplete_reason": null,
+                "status": "stored"
+              },
+              "session_link": {
+                "events_path": "/sessions/v49977f9a35ec421cb01bb4dd9f274228/events",
+                "message": "Final correlation linked to this event.",
+                "session_id": "v49977f9a35ec421cb01bb4dd9f274228",
+                "status": "linked"
+              }
+            },
+            "path": "/events/56259840-5a3e-48e4-bf9d-1146e83696f2/findings",
+            "status": 200
+          },
+          {
+            "body": {
+              "aws_account": "623242866475",
+              "found": true,
+              "items": [
+                {
+                  "arguments": {
+                    "Bucket": "vautyn-s3-acceptance-cd9e0bcd",
+                    "Policy": "{\"Statement\":[{\"Action\":\"s3:*\",\"Condition\":{\"Bool\":{\"aws:SecureTransport\":\"false\"}},\"Effect\":\"Deny\",\"Principal\":\"*\",\"Resource\":[\"arn:aws:s3:::vautyn-s3-acceptance-cd9e0bcd\",\"arn:aws:s3:::vautyn-s3-acceptance-cd9e0bcd/*\"],\"Sid\":\"DenyInsecureTransport\"}],\"Version\":\"2012-10-17\"}"
+                  },
+                  "collector_owned": {
+                    "bucket_policy_sha256": "bde85b68e6539f87e4bbbe511e4014b71246afa12a80f463cef29d02bb28990e",
+                    "canonical_action": "PutBucketPolicy",
+                    "canonical_service": "s3",
+                    "policy_arn": null,
+                    "primary_resource": "arn:aws:s3:::vautyn-s3-acceptance-cd9e0bcd",
+                    "raw_s3_key": "spans/v49977f9a35ec421cb01bb4dd9f274228/01M3WT2CCG0VBRE4W8ZM7RK8CK.json",
+                    "raw_s3_version_id": "KAqmxcARabZ.HARrdILj5etP9YhQZ.2Y"
+                  },
+                  "evidence_reference": {
+                    "presigned_url": null,
+                    "s3_key": "spans/v49977f9a35ec421cb01bb4dd9f274228/01M3WT2CCG0VBRE4W8ZM7RK8CK.json",
+                    "s3_version_id": "KAqmxcARabZ.HARrdILj5etP9YhQZ.2Y"
+                  },
+                  "ingested_at": "2026-10-01T22:41:26.125907Z",
+                  "instruction": "Put the deny-insecure-transport policy on the disposable release bucket",
+                  "kind": "span",
+                  "provenance": "agent_telemetry",
+                  "session_id": "v49977f9a35ec421cb01bb4dd9f274228",
+                  "sort_time": "2026-10-01T22:41:25.904647Z",
+                  "span_id": "01M3WT2CCG0VBRE4W8ZM7RK8CK",
+                  "tool_call_time": "2026-10-01T22:41:25.904647Z",
+                  "tool_name": "aws_s3_put_bucket_policy"
+                },
+                {
+                  "attribution": {
+                    "candidate_count_recorded": "1",
+                    "candidates": [
+                      {
+                        "action_points": "40",
+                        "delta_seconds": "0.095353",
+                        "eligibility_reason": null,
+                        "eligible": true,
+                        "resource_points": "40",
+                        "span_id": "01M3WT2CCG0VBRE4W8ZM7RK8CK",
+                        "temporal_points": "19.997881044444444",
+                        "total": "99.99788104444444"
+                      }
+                    ],
+                    "candidates_truncated": false,
+                    "correlated_at": "2026-10-01T22:41:51.916661Z",
+                    "finalization_reason": "match",
+                    "matched_span_id": "01M3WT2CCG0VBRE4W8ZM7RK8CK",
+                    "scorer": {
+                      "action_match_points": "40",
+                      "ambiguity_margin": "10",
+                      "match_threshold": "60",
+                      "policy_version": "3",
+                      "resource_match_points": "40",
+                      "temporal_max_points": "20",
+                      "temporal_window_seconds": "900"
+                    },
+                    "status": "match",
+                    "terminal": true
+                  },
+                  "aws_observation": {
+                    "bucket_name": "vautyn-s3-acceptance-cd9e0bcd",
+                    "bucket_policy_sha256": "bde85b68e6539f87e4bbbe511e4014b71246afa12a80f463cef29d02bb28990e",
+                    "error_code": null,
+                    "event_id": "56259840-5a3e-48e4-bf9d-1146e83696f2",
+                    "event_name": "PutBucketPolicy",
+                    "event_source": "s3.amazonaws.com",
+                    "event_time": "2026-10-01T22:41:26.000000Z"
+                  },
+                  "event_id": "56259840-5a3e-48e4-bf9d-1146e83696f2",
+                  "kind": "correlation",
+                  "policy_findings": {
+                    "findings": [
+                      {
+                        "agent_id": null,
+                        "aws_observation": {
+                          "account": "623242866475",
+                          "action": null,
+                          "error_code": null,
+                          "event_id": "56259840-5a3e-48e4-bf9d-1146e83696f2",
+                          "event_source": "s3.amazonaws.com",
+                          "event_time": "2026-10-01T22:41:26Z",
+                          "execution_role_arn": null,
+                          "observed_policy_arn": null,
+                          "observed_role_name": null,
+                          "region": "us-east-1",
+                          "source_identity": "v49977f9a35ec421cb01bb4dd9f274228"
+                        },
+                        "boundary_applicable": false,
+                        "boundary_considered": true,
+                        "boundary_digest": "82cc79b80360d2965d778575cbd4233b436e78f9ac8163e8f68162ba78d045a7",
+                        "boundary_version": "1",
+                        "considered_agent_id": "vautyn-agent-role-tf",
+                        "evaluated_at": "2026-10-01T22:41:51.916661Z",
+                        "evidence": {
+                          "malformed": [],
+                          "missing": [],
+                          "unsupported": [
+                            "eventSource",
+                            "eventName"
+                          ]
+                        },
+                        "finding_id": "ACCOUNT#623242866475\nFINDING#56259840-5a3e-48e4-bf9d-1146e83696f2#us-east-1#VAUTYN-IAM-001#1#1#82cc79b80360d2965d778575cbd4233b436e78f9ac8163e8f68162ba78d045a7",
+                        "outcome": "cannot_evaluate",
+                        "reason": "unsupported_action",
+                        "rule_id": "VAUTYN-IAM-001",
+                        "rule_version": "1",
+                        "severity": null
+                      }
+                    ],
+                    "incomplete_reason": null,
+                    "status": "stored"
+                  },
+                  "provenance": "vautyn_attribution",
+                  "receive_count": {
+                    "meaning": "diagnostic_metadata",
+                    "retry_history_inferred": false,
+                    "value": "1"
+                  },
+                  "retry_clock": {
+                    "first_received_at": "2026-10-01T22:41:31.823000Z",
+                    "retry_deadline": "2026-10-01T22:56:31.823000Z"
+                  },
+                  "session_id": "v49977f9a35ec421cb01bb4dd9f274228",
+                  "sort_time": "2026-10-01T22:41:26.000000Z",
+                  "unavailable": []
+                }
+              ],
+              "next_cursor": null,
+              "numeric_representation": "dynamodb_n_as_string",
+              "processing_status": "terminal",
+              "session_id": "v49977f9a35ec421cb01bb4dd9f274228",
+              "truncated_scan": false
+            },
+            "path": "/sessions/v49977f9a35ec421cb01bb4dd9f274228/events",
+            "status": 200
+          }
+        ],
+        "case": "success",
+        "journal": "build/acceptance/release-harness-84727c4d95594dc99e4df796852ed6bc.json",
+        "journal_sha256": "213555b9c52173b315be7e045d391d2e2d2f945fd8d3497a343632bdb9ef3dc2",
+        "mode": "live-s3"
+      }
+    ]
+  },
+  "applied_saved_plans": [
+    {
+      "applied": true,
+      "counts": {
+        "add": 0,
+        "change": 1,
+        "destroy": 0
+      },
+      "output_changes": {},
+      "path": "build/terraform/phase3-rule-only-20261001.tfplan",
+      "resource_changes": [
+        {
+          "actions": [
+            "update"
+          ],
+          "address": "aws_cloudwatch_event_rule.iam_attach_role_policy"
+        }
+      ],
+      "sha256": "58a65f6b8cc4719a33300239f74559c0f6c00c76e44334cc555f42583f9af27a"
+    },
+    {
+      "applied": true,
+      "counts": {
+        "add": 8,
+        "change": 6,
+        "destroy": 9
+      },
+      "output_changes": {
+        "correlation_monitoring_alarm_names": {
+          "actions": [
+            "create"
+          ],
+          "after": [
+            "vautyn-correlation-worker-errors",
+            "vautyn-correlation-dlq-growth"
+          ],
+          "after_sensitive": false,
+          "after_unknown": false,
+          "before": null,
+          "before_sensitive": false
+        },
+        "s3_acceptance_bucket_name": {
+          "actions": [
+            "create"
+          ],
+          "after_sensitive": false,
+          "after_unknown": true,
+          "before": null,
+          "before_sensitive": false
+        }
+      },
+      "path": "build/terraform/phase3-live-full-20261001.tfplan",
+      "resource_changes": [
+        {
+          "actions": [
+            "create"
+          ],
+          "address": "aws_cloudwatch_metric_alarm.correlation_dlq_growth"
+        },
+        {
+          "actions": [
+            "create"
+          ],
+          "address": "aws_cloudwatch_metric_alarm.correlation_worker_errors"
+        },
+        {
+          "actions": [
+            "create"
+          ],
+          "address": "aws_iam_role_policy.agent_s3_acceptance[0]"
+        },
+        {
+          "actions": [
+            "update"
+          ],
+          "address": "aws_lambda_function.collector"
+        },
+        {
+          "actions": [
+            "update"
+          ],
+          "address": "aws_lambda_function.correlation_worker"
+        },
+        {
+          "actions": [
+            "update"
+          ],
+          "address": "aws_lambda_function.investigator[0]"
+        },
+        {
+          "actions": [
+            "create"
+          ],
+          "address": "aws_s3_bucket.s3_acceptance[0]"
+        },
+        {
+          "actions": [
+            "create"
+          ],
+          "address": "aws_s3_bucket_public_access_block.s3_acceptance[0]"
+        },
+        {
+          "actions": [
+            "create"
+          ],
+          "address": "aws_s3_bucket_server_side_encryption_configuration.s3_acceptance[0]"
+        },
+        {
+          "actions": [
+            "delete"
+          ],
+          "address": "aws_s3_object.investigator_ui[\"assets/BrandMark-CSSoyf3n.js\"]"
+        },
+        {
+          "actions": [
+            "delete"
+          ],
+          "address": "aws_s3_object.investigator_ui[\"assets/client-BW4HFQ8H.js\"]"
+        },
+        {
+          "actions": [
+            "delete"
+          ],
+          "address": "aws_s3_object.investigator_ui[\"assets/index-B8h7oHod.css\"]"
+        },
+        {
+          "actions": [
+            "delete"
+          ],
+          "address": "aws_s3_object.investigator_ui[\"assets/index-BNTCm_9H.css\"]"
+        },
+        {
+          "actions": [
+            "delete"
+          ],
+          "address": "aws_s3_object.investigator_ui[\"assets/index-Bdf4ZWXx.js\"]"
+        },
+        {
+          "actions": [
+            "delete"
+          ],
+          "address": "aws_s3_object.investigator_ui[\"assets/index-CxHQewOu.js\"]"
+        },
+        {
+          "actions": [
+            "update"
+          ],
+          "address": "aws_s3_object.investigator_ui[\"assets/investigator-CT62UDmF.css\"]"
+        },
+        {
+          "actions": [
+            "delete"
+          ],
+          "address": "aws_s3_object.investigator_ui[\"assets/investigator-CqU7PSMF.js\"]"
+        },
+        {
+          "actions": [
+            "delete"
+          ],
+          "address": "aws_s3_object.investigator_ui[\"assets/investigator-DCpLJ32X.css\"]"
+        },
+        {
+          "actions": [
+            "create"
+          ],
+          "address": "aws_s3_object.investigator_ui[\"assets/investigator-DgpvMMTV.js\"]"
+        },
+        {
+          "actions": [
+            "delete"
+          ],
+          "address": "aws_s3_object.investigator_ui[\"assets/investigator-ETc5TxCX.js\"]"
+        },
+        {
+          "actions": [
+            "update"
+          ],
+          "address": "aws_s3_object.investigator_ui[\"favicon.svg\"]"
+        },
+        {
+          "actions": [
+            "update"
+          ],
+          "address": "aws_s3_object.investigator_ui[\"index.html\"]"
+        },
+        {
+          "actions": [
+            "create"
+          ],
+          "address": "random_id.s3_acceptance[0]"
+        }
+      ],
+      "sha256": "a530d8071bfdecc183a095f5f3933499ffe968ddfaefa1dc0f2c5b78743047e7"
+    },
+    {
+      "applied": true,
+      "counts": {
+        "add": 1,
+        "change": 1,
+        "destroy": 0
+      },
+      "output_changes": {},
+      "path": "build/terraform/phase3-live-enable-targeted-20261001.tfplan",
+      "resource_changes": [
+        {
+          "actions": [
+            "create"
+          ],
+          "address": "aws_cloudwatch_event_target.iam_attach_role_policy_correlation[0]"
+        },
+        {
+          "actions": [
+            "update"
+          ],
+          "address": "aws_lambda_event_source_mapping.correlation"
+        }
+      ],
+      "sha256": "cc0faf4a6b52f6656b0e21c342e2d3d0eea6229eac08d43e671b3f39121306fd"
+    },
+    {
+      "applied": true,
+      "counts": {
+        "add": 0,
+        "change": 1,
+        "destroy": 1
+      },
+      "output_changes": {},
+      "path": "build/terraform/phase3-live-disable-targeted-20261002.tfplan",
+      "resource_changes": [
+        {
+          "actions": [
+            "delete"
+          ],
+          "address": "aws_cloudwatch_event_target.iam_attach_role_policy_correlation[0]"
+        },
+        {
+          "actions": [
+            "update"
+          ],
+          "address": "aws_lambda_event_source_mapping.correlation"
+        }
+      ],
+      "sha256": "d51e361d0d2afce87de47d019e8c7806ac4625081d09154cac4cd09fc70d905c"
+    },
+    {
+      "applied": true,
+      "counts": {
+        "add": 0,
+        "change": 0,
+        "destroy": 0
+      },
+      "output_changes": {},
+      "path": "build/terraform/phase3-live-refresh-20261002.tfplan",
+      "resource_changes": [],
+      "sha256": "146c4efc656cbe5c858ffe1aa3befcd08f69d60dacb357447d09413bc631083e"
+    }
+  ],
+  "aws_account": "623242866475",
+  "browser_check": {
+    "bucket": "vautyn-s3-acceptance-cd9e0bcd",
+    "bucket_policy_sha256": "bde85b68e6539f87e4bbbe511e4014b71246afa12a80f463cef29d02bb28990e",
+    "event_id": "60939d36-b42c-46d5-85ce-4319cfacffb8",
+    "label": "Claude-observed after the owner signed in",
+    "observations": [
+      "Event view showed cannot_evaluate / unsupported_action.",
+      "Linked session showed terminal match with AccessDenied.",
+      "Bucket and policy digest matched the run.",
+      "The UI stated that a match does not mean the bucket changed."
+    ],
+    "owner_confirmed_passed": true,
+    "reload_and_back_forward_rechecked": false,
+    "session_id": "vf31556d7183143dfa0caac680f5eedb4"
+  },
+  "claim_scope": "Live attribution of the recorded successful and denied S3 attempts. A match does not prove bucket change or success. S3 policy evaluation remains cannot_evaluate / unsupported_action; the original IAM denied-resource match requirement remains unmet.",
+  "cloudtrail_captures": {
+    "captured_at": "2026-10-01T22:44:17.011906+00:00",
+    "records": [
+      {
+        "case": null,
+        "cloudtrail_verified_fields": {
+          "errorCode": null,
+          "eventID": "fbc0c4cb-842e-4c35-a808-713e8716afc1",
+          "eventName": "AttachRolePolicy",
+          "eventSource": "iam.amazonaws.com",
+          "eventTime": "2026-10-01T22:40:36Z",
+          "recipientAccountId": "623242866475",
+          "requestID": "762d3a86-32c1-4828-a324-4ecbf8da2859",
+          "requestParameters": {
+            "policyArn": "arn:aws:iam::623242866475:policy/vautyn-attribution-deny-only",
+            "roleName": "vautyn-attribution-target-tf"
+          },
+          "resources": null,
+          "sourceIdentity": "v5988105b8867421f90be8d045cf28dc4"
+        },
+        "mode": "live-quickstart"
+      },
+      {
+        "case": "denied",
+        "cloudtrail_verified_fields": {
+          "errorCode": "AccessDenied",
+          "eventID": "60939d36-b42c-46d5-85ce-4319cfacffb8",
+          "eventName": "PutBucketPolicy",
+          "eventSource": "s3.amazonaws.com",
+          "eventTime": "2026-10-01T22:42:13Z",
+          "recipientAccountId": "623242866475",
+          "requestID": "KTZTK7YJVWKNC5QW",
+          "requestParameters": {
+            "Host": "vautyn-s3-acceptance-cd9e0bcd.s3.amazonaws.com",
+            "bucketName": "vautyn-s3-acceptance-cd9e0bcd",
+            "bucketPolicy": {
+              "Statement": [
+                {
+                  "Action": "s3:*",
+                  "Condition": {
+                    "Bool": {
+                      "aws:SecureTransport": "false"
+                    }
+                  },
+                  "Effect": "Deny",
+                  "Principal": "*",
+                  "Resource": [
+                    "arn:aws:s3:::vautyn-s3-acceptance-cd9e0bcd",
+                    "arn:aws:s3:::vautyn-s3-acceptance-cd9e0bcd/*"
+                  ],
+                  "Sid": "DenyInsecureTransport"
+                }
+              ],
+              "Version": "2012-10-17"
+            },
+            "policy": ""
+          },
+          "resources": [
+            {
+              "ARN": "arn:aws:s3:::vautyn-s3-acceptance-cd9e0bcd",
+              "accountId": "623242866475",
+              "type": "AWS::S3::Bucket"
+            }
+          ],
+          "sourceIdentity": "vf31556d7183143dfa0caac680f5eedb4"
+        },
+        "mode": "live-s3"
+      },
+      {
+        "case": "success",
+        "cloudtrail_verified_fields": {
+          "errorCode": null,
+          "eventID": "56259840-5a3e-48e4-bf9d-1146e83696f2",
+          "eventName": "PutBucketPolicy",
+          "eventSource": "s3.amazonaws.com",
+          "eventTime": "2026-10-01T22:41:26Z",
+          "recipientAccountId": "623242866475",
+          "requestID": "M0XW9VSVZPEB514R",
+          "requestParameters": {
+            "Host": "vautyn-s3-acceptance-cd9e0bcd.s3.amazonaws.com",
+            "bucketName": "vautyn-s3-acceptance-cd9e0bcd",
+            "bucketPolicy": {
+              "Statement": [
+                {
+                  "Action": "s3:*",
+                  "Condition": {
+                    "Bool": {
+                      "aws:SecureTransport": "false"
+                    }
+                  },
+                  "Effect": "Deny",
+                  "Principal": "*",
+                  "Resource": [
+                    "arn:aws:s3:::vautyn-s3-acceptance-cd9e0bcd",
+                    "arn:aws:s3:::vautyn-s3-acceptance-cd9e0bcd/*"
+                  ],
+                  "Sid": "DenyInsecureTransport"
+                }
+              ],
+              "Version": "2012-10-17"
+            },
+            "policy": ""
+          },
+          "resources": [
+            {
+              "ARN": "arn:aws:s3:::vautyn-s3-acceptance-cd9e0bcd",
+              "accountId": "623242866475",
+              "type": "AWS::S3::Bucket"
+            }
+          ],
+          "sourceIdentity": "v49977f9a35ec421cb01bb4dd9f274228"
+        },
+        "mode": "live-s3"
+      }
+    ]
+  },
+  "cold_install": {
+    "environment": {
+      "PIP_NO_CACHE_DIR": "1"
+    },
+    "human_setup_time_measured": false,
+    "section2_seconds": 8.09554437501356,
+    "wheel_sha256": "8f082d452918a7b28d7ac699f160a24601dc5b81045ca84401c56e11bfe32be6"
+  },
+  "d13_met": true,
+  "each_live_case_invocations": {
+    "live-quickstart": 1,
+    "live-s3 denied": 1,
+    "live-s3 success": 1
+  },
+  "evidence_kind": "Phase 3.6 live acceptance and deployment",
+  "execution_order": [
+    "status",
+    "live-quickstart",
+    "live-s3 success",
+    "live-s3 denied"
+  ],
+  "git_commit": "963617c6d39738dcf77d9513dd4d71e8fb6c7789",
+  "journals": [
+    {
+      "attribution": {
+        "matched_span_id": "01M3WT0RD8V941GSFXMRPN7H5Q",
+        "status": "match"
+      },
+      "case": null,
+      "ids": {
+        "aws_account": "623242866475",
+        "event_id": "fbc0c4cb-842e-4c35-a808-713e8716afc1",
+        "iam_request_id": "762d3a86-32c1-4828-a324-4ecbf8da2859",
+        "session_id": "v5988105b8867421f90be8d045cf28dc4",
+        "span_id": "01M3WT0RD8V941GSFXMRPN7H5Q"
+      },
+      "local_path": "build/acceptance/release-harness-2abdb698fa7a449e8b9fe710b7137e2e.json",
+      "mode": "live-quickstart",
+      "path": "docs/evidence/release-harness-2abdb698fa7a449e8b9fe710b7137e2e.json",
+      "policy": {
+        "outcomes": [
+          "within_boundary"
+        ]
+      },
+      "sha256": "37b9f9821b6170a9982b42d478cc55a37b52b9bb2b196a5805465dedd69862af"
+    },
+    {
+      "attribution": {
+        "matched_span_id": "01M3WT2CCG0VBRE4W8ZM7RK8CK",
+        "status": "match"
+      },
+      "case": "success",
+      "ids": {
+        "aws_account": "623242866475",
+        "event_id": "56259840-5a3e-48e4-bf9d-1146e83696f2",
+        "s3_request_id": "M0XW9VSVZPEB514R",
+        "session_id": "v49977f9a35ec421cb01bb4dd9f274228",
+        "span_id": "01M3WT2CCG0VBRE4W8ZM7RK8CK"
+      },
+      "local_path": "build/acceptance/release-harness-84727c4d95594dc99e4df796852ed6bc.json",
+      "mode": "live-s3",
+      "path": "docs/evidence/release-harness-84727c4d95594dc99e4df796852ed6bc.json",
+      "policy": {
+        "outcomes": [
+          "cannot_evaluate"
+        ],
+        "reasons": [
+          "unsupported_action"
+        ]
+      },
+      "sha256": "213555b9c52173b315be7e045d391d2e2d2f945fd8d3497a343632bdb9ef3dc2"
+    },
+    {
+      "attribution": {
+        "matched_span_id": "01M3WT3TA4493D78RMMJTD4SW4",
+        "status": "match"
+      },
+      "case": "denied",
+      "ids": {
+        "aws_account": "623242866475",
+        "event_id": "60939d36-b42c-46d5-85ce-4319cfacffb8",
+        "s3_request_id": "KTZTK7YJVWKNC5QW",
+        "session_id": "vf31556d7183143dfa0caac680f5eedb4",
+        "span_id": "01M3WT3TA4493D78RMMJTD4SW4"
+      },
+      "local_path": "build/acceptance/release-harness-59e48c61dbd149abb3ba7ae5eae141ec.json",
+      "mode": "live-s3",
+      "path": "docs/evidence/release-harness-59e48c61dbd149abb3ba7ae5eae141ec.json",
+      "policy": {
+        "outcomes": [
+          "cannot_evaluate"
+        ],
+        "reasons": [
+          "unsupported_action"
+        ]
+      },
+      "sha256": "e656d8af3f1a54de80feb4fd31ffc84c11f5230423f297932c2bfcc8e5ec5780"
+    }
+  ],
+  "label": "live",
+  "package_version": "0.2.0",
+  "processing_enabled_status": {
+    "dlq": {
+      "approximate_current_backlog": 0,
+      "arn": "arn:aws:sqs:us-east-1:623242866475:vautyn-correlation-dlq",
+      "name": "vautyn-correlation-dlq"
+    },
+    "dlq_gross_new_arrivals": null,
+    "dlq_observed_net_growth": {
+      "baseline_at": "2026-10-01T17:25:00-05:00",
+      "baseline_backlog": 0.0,
+      "latest_at": "2026-10-01T17:38:00-05:00",
+      "latest_backlog": 0.0,
+      "net_change": 0.0
+    },
+    "eventbridge_queue_target_present": true,
+    "mapping_states": [
+      "Enabled"
+    ],
+    "metric_note": "Approximate gauges; net growth is not gross arrivals. Automatic DLQ transfers are excluded from NumberOfMessagesSent. Null means unknown or missing data.",
+    "metric_window": {
+      "end": "2026-10-01T22:39:59.690741+00:00",
+      "period_seconds": 60,
+      "start": "2026-10-01T22:24:59.690741+00:00"
+    },
+    "policy_mode": "required",
+    "processing": "Enabled",
+    "queue": {
+      "approximate_current_backlog": 0,
+      "arn": "arn:aws:sqs:us-east-1:623242866475:vautyn-correlation",
+      "name": "vautyn-correlation"
+    },
+    "queue_age": {
+      "observed_at": "2026-10-01T17:38:00-05:00",
+      "seconds": 0.0
+    }
+  },
+  "recorded_at": "2026-10-02T05:36:55.656478+00:00",
+  "region": "us-east-1",
+  "rejected_unapplied_plan": {
+    "applied": false,
+    "path": ".worktrees/phase3-live-evidence/build/terraform/phase3-live-deploy-20261001.tfplan",
+    "reason": "Initial approval specified seven old UI deletions and excluded three existing policy writes; the plan had nine deletions and deferred policy writes. Owner replaced it with the rule-only then fresh full-plan sequence.",
+    "sha256": "506dd3f571ddbbcc955a66f6658f945caafdafde8bfa3d136bb77d867cd1182e"
+  },
+  "shutdown_evidence": "docs/evidence/phase3-shutdown-20261002.json",
+  "throwaway_bucket_retains_success_run_policy_expected": true
+}

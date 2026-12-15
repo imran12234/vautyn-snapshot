@@ -1,0 +1,1379 @@
+/* Cinema-only presentation. Repository product components remain unmodified. */
+.film-frame,
+.film-frame * {
+  box-sizing: border-box;
+}
+.film-frame {
+  background: #0b0c0e;
+  color: #f5f5f7;
+  font-family: Inter, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  overflow: hidden;
+}
+.film-grain {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 88% 20%, #2b1d191a, transparent 60%);
+  pointer-events: none;
+}
+.film-header {
+  position: absolute;
+  left: 96px;
+  right: 96px;
+  top: 47px;
+  height: 56px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.film-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-size: 36px;
+  font-weight: 650;
+  letter-spacing: -1.6px;
+}
+.film-brand svg {
+  color: #ed876f;
+  width: 40px;
+  height: 40px;
+}
+.film-brand > span {
+  color: #ed876f;
+  margin-left: -12px;
+}
+.film-series {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  color: #a4a6ae;
+}
+.film-series span {
+  margin: 0 19px;
+  color: #ed876f;
+}
+.film-footer {
+  position: absolute;
+  bottom: 37px;
+  left: 96px;
+  right: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #a4a6ae;
+  font-size: 15px;
+}
+.film-footer > span:last-child {
+  font-size: 12px;
+  letter-spacing: 1.7px;
+}
+.film-provenance {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.film-provenance i {
+  display: inline-block;
+  height: 6px;
+  width: 6px;
+  border-radius: 50%;
+  background: #a4a6ae;
+}
+.film-eyebrow {
+  color: #ed876f;
+  font-size: 15px;
+  letter-spacing: 2.2px;
+  font-weight: 500;
+  margin: 0 0 28px;
+}
+.film-captions {
+  position: absolute;
+  bottom: 95px;
+  left: 200px;
+  right: 200px;
+  text-align: center;
+  color: #f5f5f7;
+  font-size: 28px;
+  line-height: 1.45;
+}
+.film-captions > span {
+  display: inline-block;
+  padding: 11px 25px;
+  border: 1px solid #35373c;
+  background: #101114f5;
+  border-radius: 8px;
+  max-width: 100%;
+}
+.film-opening-rule {
+  width: 74px;
+  height: 3px;
+  background: #ed876f;
+  position: absolute;
+  left: 108px;
+  top: 260px;
+  transform-origin: left;
+}
+.film-opening-copy {
+  position: absolute;
+  top: 302px;
+  left: 108px;
+  width: 1190px;
+}
+.film-opening-copy .film-eyebrow {
+  margin-bottom: 43px;
+}
+.film-type-window {
+  overflow: hidden;
+  height: 172px;
+}
+.film-opening-copy h1 {
+  font-size: 154px;
+  line-height: 1.07;
+  letter-spacing: -8.5px;
+  font-weight: 550;
+  margin: 0;
+}
+.film-opening-question {
+  font-size: 28px;
+  color: #a4a6ae;
+  margin-top: 34px;
+  letter-spacing: -0.5px;
+}
+.film-orbit {
+  position: absolute;
+  top: 243px;
+  right: 75px;
+  width: 505px;
+  height: 500px;
+}
+.film-orbit-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(#565961 1px, transparent 1px);
+  background-size: 30px 30px;
+  mask-image: radial-gradient(ellipse, #000, transparent 70%);
+  opacity: 0.5;
+}
+.film-orbit-square {
+  position: absolute;
+  width: 270px;
+  height: 270px;
+  border: 1px solid #554038;
+  transform: rotate(45deg);
+  left: 119px;
+  top: 89px;
+  border-radius: 30px;
+}
+.film-orbit-square.two {
+  width: 350px;
+  height: 350px;
+  left: 79px;
+  top: 49px;
+  border-color: #302824;
+}
+.film-event-chip {
+  position: absolute;
+  top: 151px;
+  left: 46px;
+  right: 14px;
+  padding: 24px 24px;
+  background: #191a1e;
+  border: 1px solid #6b5148;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 25px 90px #0009;
+}
+.film-event-chip > span:nth-child(2) {
+  font-size: 11px;
+  letter-spacing: 1.3px;
+  color: #bab3af;
+}
+.film-event-chip code {
+  display: block;
+  font-size: 24px;
+  color: #f5f5f7;
+  margin-top: 9px;
+  letter-spacing: -1px;
+}
+.film-chip-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ed876f;
+  box-shadow: 0 0 22px #ed876f55;
+}
+.film-chip-arrow {
+  color: #ed876f;
+  font-size: 28px;
+  margin-left: auto;
+}
+.film-event-stem {
+  position: absolute;
+  left: 265px;
+  top: 264px;
+  height: 57px;
+  width: 1px;
+  background: #7a6259;
+}
+.film-question-node {
+  position: absolute;
+  top: 320px;
+  left: 235px;
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #7a6259;
+  background: #201a17;
+  border-radius: 12px;
+  color: #ed876f;
+  font-size: 29px;
+}
+.film-orbit-label {
+  position: absolute;
+  top: 448px;
+  width: 100%;
+  text-align: center;
+  color: #a49b95;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+}
+.film-scene-heading {
+  position: absolute;
+  left: 96px;
+  top: 160px;
+  right: 96px;
+}
+.film-scene-heading .film-eyebrow {
+  margin-bottom: 16px;
+}
+.film-scene-heading h1 {
+  font-size: 61px;
+  letter-spacing: -2.8px;
+  font-weight: 500;
+}
+.film-scene-deck {
+  color: #a4a6ae;
+  font-size: 23px;
+  margin-top: 13px;
+}
+.film-evidence-stage {
+  position: absolute;
+  top: 330px;
+  left: 96px;
+  right: 96px;
+  transform-origin: 50% 45%;
+}
+.film-evidence-card {
+  border: 1px solid #414248;
+  border-radius: 15px;
+  background: #141619;
+  padding: 26px 34px 22px;
+  box-shadow: 0 20px 100px #0006;
+}
+.film-card-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  letter-spacing: 1.7px;
+  color: #92959f;
+  margin-bottom: 18px;
+}
+.film-evidence-card .verdict {
+  border-color: #36393e;
+  padding-bottom: 18px;
+  margin-bottom: 16px;
+}
+.film-evidence-card .verdict h3 {
+  font-size: 26px;
+  letter-spacing: -0.4px;
+  align-items: center;
+  font-weight: 550;
+}
+.film-evidence-card .verdict svg {
+  width: 25px;
+  height: 25px;
+  margin-right: 4px;
+}
+.film-evidence-card .verdict-match h3 {
+  color: #b5d5b3;
+}
+.film-evidence-card .verdict-no_match h3,
+.film-evidence-card .verdict-ambiguous h3 {
+  color: #e8bd79;
+}
+.film-evidence-card .comparison {
+  border-color: #41444b;
+  border-radius: 8px;
+  margin-top: 0;
+}
+.film-evidence-card .comparison-head {
+  background: #22262c;
+}
+.film-evidence-card .comparison-head h4 {
+  padding: 14px 22px;
+  color: #f0f1f4;
+  font-size: 23px;
+  font-weight: 550;
+}
+.film-evidence-card .comparison-head h4 + h4,
+.film-evidence-card .recorded-value {
+  border-color: #3c424b;
+}
+.film-evidence-card .comparison-row {
+  border-color: #32373e;
+}
+.film-evidence-card .comparison-row h5 {
+  color: #aab2bf;
+  padding: 9px 22px 0;
+  font-size: 13px;
+  font-weight: 450;
+}
+.film-evidence-card .declared-value,
+.film-evidence-card .recorded-value {
+  padding: 4px 22px 13px;
+}
+.film-evidence-card .comparison-row code {
+  color: #e6e9ef;
+  font-size: 18px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+.film-evidence-card .recorded-value {
+  position: relative;
+  padding-right: 108px;
+}
+.film-evidence-card .comparison-mark {
+  position: absolute;
+  right: 20px;
+  top: 3px;
+  border-radius: 4px;
+  font-size: 12px;
+  gap: 5px;
+  padding: 4px 6px;
+  margin: 0;
+  color: #e8bd79;
+  background: #3d3020;
+}
+.film-evidence-card .comparison-mark svg {
+  width: 16px;
+  height: 16px;
+}
+.film-evidence-card .comparison-mark.equal {
+  color: #b5d5b3;
+  background: #27392b;
+}
+.film-evidence-card .comparison-row:nth-child(2) .comparison-mark {
+  opacity: var(--row-0);
+}
+.film-evidence-card .comparison-row:nth-child(3) .comparison-mark {
+  opacity: var(--row-1);
+}
+.film-evidence-card .comparison-row:nth-child(4) .comparison-mark {
+  opacity: var(--row-2);
+}
+.film-evidence-card .comparison-provenance {
+  background: #191c21;
+  border-color: #32373e;
+  color: #9ba5b5;
+  font-size: 11px;
+  padding: 10px 22px;
+}
+.film-evidence-card .policy-evaluation {
+  margin-top: 16px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+.film-evidence-card .policy-evaluation > h4 {
+  color: #aab2bf;
+  font-size: 13px;
+  font-weight: 450;
+}
+.film-evidence-card .policy-finding-list {
+  margin: 9px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.film-evidence-card .policy-finding {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.film-evidence-card .policy-finding header {
+  gap: 16px;
+}
+.film-evidence-card .policy-finding header .kicker {
+  color: #929bab;
+  font-size: 11px;
+  font-weight: 400;
+}
+.film-evidence-card .badge {
+  font-size: 16px;
+  padding: 3px 8px;
+  border-color: #536f54;
+  color: #b5d5b3;
+  background: #25382b;
+}
+.film-evidence-card .badge-violation,
+.film-evidence-card .badge-cannot_evaluate {
+  color: #e8bd79;
+  background: #3b3021;
+  border-color: #7a6442;
+}
+.film-evidence-card .policy-summary {
+  color: #b5bdc9;
+  font-size: 13px;
+  margin: 8px 0 0;
+}
+.film-evidence-card .policy-finding details {
+  color: #929bab;
+  font-size: 11px;
+  margin: 6px 0 0;
+}
+.film-evidence-card .policy-finding summary {
+  cursor: default;
+}
+.film-contradiction .comparison-row:nth-child(4) {
+  background: #30271b;
+}
+.film-contradiction .comparison-row:nth-child(4) .recorded-value code {
+  color: #efd5ac;
+}
+.film-evidence-card .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* Review 2: camera viewport and caption safe zone are separate physical regions. */
+.film-content-safe {
+  position: absolute;
+  inset: 0 0 186px;
+  overflow: hidden;
+}
+.film-grain {
+  background:
+    radial-gradient(ellipse at 82% 30%, #ed876f0c, transparent 60%),
+    radial-gradient(ellipse at 30% 70%, #81918e08, transparent 60%);
+}
+.film-captions {
+  top: 916px;
+  bottom: auto;
+  left: 170px;
+  right: 170px;
+  font-size: 28px;
+  min-height: 75px;
+  z-index: 5;
+}
+.film-captions > span {
+  padding: 13px 25px;
+}
+.film-header,
+.film-footer {
+  z-index: 4;
+}
+.film-scene-heading {
+  top: 152px;
+}
+.film-scene-heading h1 {
+  font-size: 54px;
+}
+.film-scene-heading .film-eyebrow {
+  margin-bottom: 13px;
+}
+.film-scene-deck {
+  font-size: 22px;
+  margin-top: 12px;
+}
+.film-product-window {
+  position: absolute;
+  top: 310px;
+  left: 80px;
+  right: 80px;
+  height: 562px;
+  overflow: hidden;
+  border-radius: 15px;
+}
+.film-product-camera {
+  width: 1200px;
+  position: absolute;
+  left: 50%;
+  margin-left: -600px;
+  top: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: 0 35px 100px #0007;
+}
+.film-product-scroll {
+  height: 700px;
+  overflow: hidden;
+  padding: 0 2px 320px;
+  scrollbar-width: none;
+  scroll-behavior: auto;
+}
+.film-product-scroll .investigator-main {
+  max-width: none;
+  width: 100%;
+  padding: 0;
+}
+.film-product-scroll .investigator-header,
+.film-product-scroll .investigator-main > header,
+.film-product-scroll .skip-link,
+.film-product-scroll .lookup-panel,
+.film-product-scroll .session-header,
+.film-product-scroll .session-overview,
+.film-product-scroll .overview,
+.film-product-scroll .telemetry-panel,
+.film-product-scroll .banner,
+.film-product-scroll .reading-panel,
+.film-product-scroll .session-summary {
+  display: none;
+}
+.film-product-scroll .investigation-toolbar {
+  padding: 8px 0 20px;
+  align-items: flex-end;
+}
+.film-product-scroll .investigation-toolbar > button {
+  display: none;
+}
+.film-product-scroll .demo-picker {
+  max-width: none;
+  font-size: 12px;
+  letter-spacing: 0.4px;
+  color: #a4a6ae;
+  gap: 6px;
+}
+.film-product-scroll .demo-picker select {
+  width: 100%;
+  height: 44px;
+  border: 1px solid #515660;
+  border-radius: 7px;
+  background: #1d2025;
+  color: #f5f5f7;
+  font:
+    16px Inter,
+    sans-serif;
+  padding: 8px 14px;
+}
+.film-product-scroll .demo-picker select:focus {
+  outline: 1px solid #cbb4a7;
+  outline-offset: 2px;
+}
+.film-product-scroll .timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: block;
+}
+.film-product-scroll .timeline > li {
+  margin: 0;
+  padding: 0;
+}
+.film-product-scroll .timeline > li:not(:first-child) {
+  display: none;
+}
+.film-product-scroll .card {
+  background: #15171b;
+  color: #f5f5f7;
+  border: 1px solid #42474f;
+  padding: 24px;
+  border-radius: 13px;
+}
+.film-product-scroll .event-meta,
+.film-product-scroll .card > details,
+.film-product-scroll [data-testid="matched-relationship"] {
+  display: none;
+}
+.film-product-scroll .card .comparison-reference {
+  display: none;
+}
+.film-product-scroll .empty-state {
+  border: 1px solid #3b414b;
+  border-radius: 13px;
+  background: #15171b;
+  color: #b9c1ce;
+  padding: 65px 40px;
+  min-height: 300px;
+  font-size: 18px;
+}
+.film-product-scroll .empty-state h2 {
+  color: #f5f5f7;
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+.film-evidence-card .verdict h3 {
+  font-size: 22px;
+}
+.film-evidence-card .comparison-head h4 {
+  font-size: 21px;
+  padding: 15px 18px;
+}
+.film-evidence-card .comparison-row h5 {
+  padding: 10px 18px 0;
+  font-size: 12px;
+}
+.film-evidence-card .comparison-row code {
+  font-size: 16px;
+  line-height: 1.6;
+}
+.film-evidence-card .declared-value,
+.film-evidence-card .recorded-value {
+  padding: 4px 18px 12px;
+}
+.film-evidence-card .recorded-value {
+  padding-right: 18px;
+  padding-bottom: 44px;
+}
+.film-evidence-card .comparison-mark {
+  top: auto;
+  bottom: 9px;
+  right: 16px;
+  font-size: 15px;
+  padding: 5px 9px;
+  gap: 6px;
+  transform: scale(var(--row-0));
+  transform-origin: right center;
+}
+.film-evidence-card .comparison-mark svg {
+  width: 20px;
+  height: 20px;
+}
+.film-evidence-card .comparison-row:nth-child(3) .comparison-mark {
+  transform: scale(var(--row-1));
+}
+.film-evidence-card .comparison-row:nth-child(4) .comparison-mark {
+  transform: scale(var(--row-2));
+}
+.film-evidence-card .comparison-provenance,
+.film-evidence-card .policy-finding header .kicker,
+.film-evidence-card .policy-finding details {
+  display: none;
+}
+.film-evidence-card .policy-evaluation {
+  padding: 0;
+  margin: 14px 0 0;
+}
+.film-evidence-card .policy-evaluation > h4 {
+  margin: 0 0 7px;
+}
+.film-evidence-card .policy-summary {
+  margin-top: 8px;
+  line-height: 1.6;
+  font-size: 12px;
+}
+.film-evidence-card .policy-finding-list {
+  display: block;
+}
+.film-evidence-card .policy-finding header h5 {
+  margin: 0;
+}
+.film-policy-difference {
+  color: #17120b;
+  padding: 1px 3px;
+  border-radius: 3px;
+  font-weight: 800;
+  background: rgba(255, 198, 101, var(--difference));
+  box-shadow: 0 0 14px rgba(232, 189, 121, calc(var(--difference) * 0.25));
+  color: inherit;
+}
+.film-contradiction .comparison-row:nth-child(4) {
+  background: #30271b;
+}
+.film-product-ambiguous {
+  width: 1580px;
+  margin-left: -790px;
+}
+.film-product-ambiguous .card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 18px;
+}
+.film-product-ambiguous .verdict,
+.film-product-ambiguous .margin-explanation {
+  grid-column: 1/-1;
+}
+.film-product-ambiguous .margin-explanation {
+  font-size: 16px;
+  background: #30271b;
+  color: #e8bd79;
+  margin: 0 0 18px;
+}
+.film-product-ambiguous .comparison {
+  margin: 0;
+}
+.film-product-ambiguous .comparison-head h4 {
+  font-size: 17px;
+}
+.film-product-ambiguous .comparison-row code {
+  font-size: 13px;
+}
+.film-product-ambiguous .comparison-mark {
+  font-size: 12px;
+  padding: 3px 6px;
+}
+.film-product-ambiguous .comparison-mark svg {
+  width: 16px;
+  height: 16px;
+}
+.film-product-ambiguous .policy-evaluation {
+  display: none;
+}
+.film-product-ambiguous .card .comparison-reference {
+  display: block;
+  font-size: 10px;
+  color: #adb8c9;
+  background: #1a1e24;
+  padding: 10px;
+}
+.film-product-ambiguous .comparison-reference code {
+  font-size: 10px;
+}
+.film-product-ambiguous .verdict h3 {
+  color: #e8bd79;
+}
+.film-missing .comparison-mark.neutral {
+  font-size: 13px;
+}
+.film-pointer {
+  position: absolute;
+  pointer-events: none;
+  z-index: 8;
+  transform-origin: 4px 4px;
+  filter: drop-shadow(0 2px 3px #0008);
+}
+.film-pointer i {
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  border: 2px solid #f5d3be;
+  border-radius: 50%;
+  width: 62px;
+  height: 62px;
+}
+.film-orbit {
+  right: 50px;
+  width: 570px;
+  top: 235px;
+}
+.film-event-chip {
+  left: 0;
+  right: 0;
+  padding: 31px 27px;
+  top: 145px;
+}
+.film-event-chip code {
+  font-size: 29px;
+  margin-top: 12px;
+}
+.film-event-chip > span:nth-child(2) {
+  font-size: 12px;
+}
+.film-chip-dot {
+  width: 12px;
+  height: 12px;
+}
+.film-event-stem {
+  top: 280px;
+  left: 285px;
+  height: 50px;
+}
+.film-question-node {
+  top: 330px;
+  left: 253px;
+  width: 64px;
+  height: 64px;
+}
+.film-orbit-square {
+  left: 150px;
+}
+.film-orbit-square.two {
+  left: 110px;
+}
+.film-flow-heading {
+  position: absolute;
+  top: 200px;
+  left: 100px;
+  right: 100px;
+  text-align: center;
+}
+.film-flow-heading h1 {
+  font-size: 68px;
+  letter-spacing: -3px;
+  font-weight: 500;
+}
+.film-flow-nodes {
+  position: absolute;
+  top: 405px;
+  left: 126px;
+  right: 126px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 56px;
+}
+.film-flow-node-wrap {
+  position: relative;
+}
+.film-flow-node {
+  height: 270px;
+  border: 1px solid #4a4542;
+  background: #16181c;
+  border-radius: 16px;
+  padding: 32px 25px;
+  text-align: center;
+  box-shadow: 0 30px 70px #0007;
+}
+.film-flow-icon {
+  color: #ed876f;
+  margin-bottom: 23px;
+}
+.film-flow-icon svg {
+  width: 44px;
+  height: 44px;
+}
+.film-flow-node h2 {
+  font-size: 27px;
+  letter-spacing: -0.5px;
+}
+.film-flow-node p {
+  font-size: 16px;
+  color: #aab0bb;
+  margin-top: 19px;
+  line-height: 1.6;
+}
+.film-flow-arrow {
+  position: absolute;
+  top: 101px;
+  right: -44px;
+  font-size: 32px;
+  color: #ed876f;
+}
+.film-flow-note {
+  position: absolute;
+  top: 735px;
+  width: 100%;
+  text-align: center;
+  color: #a4a6ae;
+  font-size: 24px;
+}
+.film-reading-stage {
+  position: absolute;
+  left: 340px;
+  right: 340px;
+  top: 250px;
+  transform-origin: center;
+}
+.film-reading-stage .reading-panel {
+  background: #15171b;
+  border: 1px solid #464b54;
+  color: #bfc7d4;
+  border-radius: 12px;
+  margin: 0;
+  padding: 0 28px;
+}
+.film-reading-stage .reading-panel button {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  background: transparent;
+  border: 0;
+  color: #f5f5f7;
+  font:
+    500 28px Inter,
+    sans-serif;
+  padding: 27px 0;
+}
+.film-reading-stage .reading-panel button svg {
+  width: 23px;
+  height: 23px;
+  color: #ed876f;
+}
+.film-reading-stage .reading-panel button[data-state="open"] svg {
+  transform: rotate(180deg);
+}
+.film-reading-stage .reading-panel p,
+.film-reading-stage .reading-panel li {
+  font-size: 18px;
+  line-height: 1.65;
+}
+.film-reading-stage .reading-panel p {
+  margin: 16px 0;
+}
+.film-reading-stage .reading-panel [data-state="open"][role="region"] {
+  max-height: 465px;
+  overflow: hidden;
+  padding-bottom: 22px;
+}
+.film-reading-stage .reading-panel [data-state="closed"][role="region"] {
+  display: none;
+}
+.film-reading-stage
+  .reading-panel
+  [role="region"]
+  > div
+  > p:nth-of-type(n + 3) {
+  display: none;
+}
+.film-reading-stage .reading-panel ul {
+  padding-left: 23px;
+}
+.film-closing-brand {
+  position: absolute;
+  left: 130px;
+  right: 130px;
+  top: 260px;
+  text-align: center;
+}
+.film-end-mark {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 23px;
+  font-size: 97px;
+  font-weight: 650;
+  letter-spacing: -5px;
+}
+.film-end-mark svg {
+  width: 100px;
+  height: 100px;
+  color: #ed876f;
+}
+.film-end-mark > span {
+  color: #ed876f;
+  margin-left: -20px;
+}
+.film-closing-brand h1 {
+  font-size: 65px;
+  letter-spacing: -2.5px;
+  font-weight: 500;
+  margin: 50px 0 22px;
+}
+.film-closing-brand > p {
+  font-size: 24px;
+  color: #a4a6ae;
+}
+.film-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 72px;
+  margin-top: 45px;
+  border: 1px solid #8b6053;
+  border-radius: 8px;
+  padding: 18px 27px;
+  color: #f3b39f;
+  font-size: 22px;
+  background: #271d18;
+}
+.film-cta span {
+  font-size: 28px;
+}
+/* Square composition keeps the same source values and interaction states. */
+.film-square .film-header {
+  left: 54px;
+  right: 54px;
+  top: 34px;
+}
+.film-square .film-series {
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+.film-square .film-series span {
+  margin: 0 8px;
+}
+.film-square .film-footer {
+  left: 54px;
+  right: 54px;
+  bottom: 28px;
+  font-size: 12px;
+}
+.film-square .film-footer > span:last-child {
+  display: none;
+}
+.film-square .film-captions {
+  left: 54px;
+  right: 54px;
+  top: 924px;
+  font-size: 25px;
+}
+.film-square .film-content-safe {
+  bottom: 174px;
+}
+.film-square .film-scene-heading {
+  left: 54px;
+  right: 54px;
+  top: 130px;
+}
+.film-square .film-scene-heading h1 {
+  font-size: 44px;
+}
+.film-square .film-scene-deck {
+  font-size: 19px;
+}
+.film-square .film-product-window {
+  left: 30px;
+  right: 30px;
+  top: 300px;
+  height: 590px;
+}
+.film-square .film-product-camera {
+  width: 720px;
+  margin-left: -360px;
+}
+.film-square .film-evidence-card .comparison-row code {
+  font-size: 12px;
+}
+.film-square .film-evidence-card .comparison-head h4 {
+  font-size: 17px;
+}
+.film-square .film-evidence-card .verdict h3 {
+  font-size: 18px;
+}
+.film-square .film-evidence-card .comparison-mark {
+  font-size: 12px;
+}
+.film-square .film-product-ambiguous {
+  width: 940px;
+  margin-left: -470px;
+}
+.film-square .film-product-ambiguous .card {
+  column-gap: 10px;
+  padding: 14px;
+}
+.film-square .film-product-ambiguous .comparison-head h4 {
+  font-size: 13px;
+  padding: 10px;
+}
+.film-square .film-product-ambiguous .comparison-row code {
+  font-size: 10px;
+}
+.film-square .film-product-ambiguous .comparison-row h5,
+.film-square .film-product-ambiguous .declared-value,
+.film-square .film-product-ambiguous .recorded-value {
+  padding-left: 10px;
+  padding-right: 10px;
+}
+.film-square .film-product-ambiguous .margin-explanation {
+  font-size: 13px;
+}
+.film-square .film-opening-rule {
+  left: 62px;
+  top: 185px;
+}
+.film-square .film-opening-copy {
+  left: 62px;
+  top: 220px;
+  width: 960px;
+}
+.film-square .film-opening-copy .film-eyebrow {
+  font-size: 12px;
+  margin-bottom: 30px;
+}
+.film-square .film-type-window {
+  height: 112px;
+}
+.film-square .film-opening-copy h1 {
+  font-size: 99px;
+  letter-spacing: -5px;
+}
+.film-square .film-opening-question {
+  font-size: 23px;
+  margin-top: 24px;
+}
+.film-square .film-orbit {
+  width: 515px;
+  top: 555px;
+  right: 275px;
+  height: 315px;
+  transform: scale(0.7);
+  transform-origin: top center;
+}
+.film-square .film-orbit-label {
+  top: 418px;
+}
+.film-square .film-flow-heading {
+  left: 65px;
+  right: 65px;
+  top: 175px;
+}
+.film-square .film-flow-heading h1 {
+  font-size: 50px;
+}
+.film-square .film-flow-nodes {
+  top: 345px;
+  left: 75px;
+  right: 75px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+.film-square .film-flow-node {
+  height: 224px;
+  padding: 24px;
+}
+.film-square .film-flow-arrow {
+  display: none;
+}
+.film-square .film-flow-note {
+  top: 841px;
+  font-size: 19px;
+}
+.film-square .film-reading-stage {
+  left: 60px;
+  right: 60px;
+  top: 250px;
+}
+.film-square .film-reading-stage .reading-panel p,
+.film-square .film-reading-stage .reading-panel li {
+  font-size: 16px;
+}
+.film-square .film-closing-brand {
+  left: 50px;
+  right: 50px;
+  top: 265px;
+}
+.film-square .film-closing-brand h1 {
+  font-size: 51px;
+}
+.film-product-camera .recorded-value {
+  padding-right: 125px;
+  padding-bottom: 14px;
+}
+.film-product-camera .comparison-mark {
+  top: 4px;
+  bottom: auto;
+}
+.film-product-camera .film-policy-difference {
+  color: color-mix(in srgb, #17120b calc(var(--difference) * 100%), #efd5ac);
+}
+.film-product-ambiguous .recorded-value {
+  padding-right: 18px;
+  padding-bottom: 33px;
+}
+.film-product-ambiguous .comparison-mark {
+  top: auto;
+  bottom: 9px;
+}
+.film-square .film-product-camera .recorded-value {
+  padding-right: 108px;
+}
+.film-square .film-product-ambiguous .recorded-value {
+  padding-right: 10px;
+}
+
+/* Independent lanes converge only at the investigator. */
+.film-flow-heading {
+  top: 180px;
+}
+.film-flow-paths {
+  position: absolute;
+  top: 355px;
+  left: 160px;
+  right: 160px;
+  height: 400px;
+}
+.film-flow-connectors {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.film-flow-paths .film-flow-node {
+  position: absolute;
+  width: 21.875%;
+  height: 180px;
+  padding: 24px;
+}
+.film-flow-paths .film-flow-icon {
+  margin-bottom: 14px;
+}
+.film-flow-paths .film-flow-icon svg {
+  width: 36px;
+  height: 36px;
+}
+.film-flow-paths .film-flow-node p {
+  margin-top: 9px;
+}
+.film-flow-paths .agent-call,
+.film-flow-paths .aws-call {
+  left: 0;
+}
+.film-flow-paths .telemetry,
+.film-flow-paths .cloudtrail {
+  left: 33.125%;
+}
+.film-flow-paths .aws-call,
+.film-flow-paths .cloudtrail {
+  top: 220px;
+}
+.film-flow-paths .convergence {
+  left: 78.125%;
+  top: 102px;
+  height: 196px;
+}
+.film-flow-paths .agent-call,
+.film-flow-paths .telemetry {
+  border-color: #506657;
+}
+.film-flow-paths .agent-call .film-flow-icon,
+.film-flow-paths .telemetry .film-flow-icon {
+  color: #adc7b1;
+}
+.film-flow-note {
+  top: 800px;
+}
+.film-square .film-flow-heading {
+  top: 160px;
+}
+.film-square .film-flow-paths {
+  left: 50px;
+  right: 50px;
+  top: 335px;
+}
+.film-square .film-flow-paths .film-flow-node {
+  padding: 19px 12px;
+}
+.film-square .film-flow-paths h2 {
+  font-size: 22px;
+}
+.film-square .film-flow-paths p {
+  font-size: 13px;
+}
+.film-square .film-flow-note {
+  top: 800px;
+}
+.film-ambiguity .film-product-window {
+  height: 580px;
+}
+.film-product-ambiguous .card {
+  padding: 14px;
+}
+.film-product-ambiguous .policy-evaluation {
+  display: block;
+  grid-column: 1/-1;
+  margin-top: 8px;
+}
+.film-product-ambiguous .policy-evaluation > h4,
+.film-product-ambiguous .policy-summary {
+  display: none;
+}
+.film-product-ambiguous .policy-finding-list {
+  margin: 0;
+}
+.film-product-ambiguous .badge {
+  font-size: 12px;
+}
+.film-product-ambiguous .verdict {
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+}
+.film-product-ambiguous .margin-explanation {
+  margin-bottom: 12px;
+}
+.film-product-ambiguous .card .comparison-reference {
+  padding: 6px 10px;
+}
+
+.film-why-heading {
+  position: absolute;
+  top: 154px;
+  left: 96px;
+  right: 96px;
+}
+.film-why-heading .film-eyebrow {
+  margin-bottom: 17px;
+}
+.film-why-heading h1 {
+  font-size: 72px;
+  font-weight: 500;
+  letter-spacing: -3px;
+}
+.film-why-cards {
+  position: absolute;
+  top: 325px;
+  left: 96px;
+  right: 96px;
+  height: 510px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 24px;
+  perspective: 1400px;
+}
+.film-why-card {
+  background: #17191d;
+  border: 1px solid #46494f;
+  border-radius: 17px;
+  padding: 34px;
+  box-shadow: 0 28px 75px #0006;
+  transform-origin: center;
+}
+.film-why-card header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.film-why-card header svg {
+  flex: 0 0 37px;
+  height: 37px;
+  width: 37px;
+  color: #ed876f;
+}
+.film-why-card h2 {
+  font-size: 29px;
+  letter-spacing: -0.6px;
+  font-weight: 550;
+  color: #f5f5f7;
+}
+.film-why-card p {
+  margin: 24px 0 0;
+  font-size: 23px;
+  line-height: 1.55;
+  color: #b8beca;
+  max-width: 740px;
+}
+.film-square .film-why-heading {
+  left: 54px;
+  right: 54px;
+  top: 140px;
+}
+.film-square .film-why-heading h1 {
+  font-size: 60px;
+}
+.film-square .film-why-cards {
+  left: 54px;
+  right: 54px;
+  top: 290px;
+  height: 550px;
+  gap: 18px;
+}
+.film-square .film-why-card {
+  padding: 23px;
+}
+.film-square .film-why-card header {
+  gap: 12px;
+}
+.film-square .film-why-card header svg {
+  flex-basis: 30px;
+  width: 30px;
+  height: 30px;
+}
+.film-square .film-why-card h2 {
+  font-size: 22px;
+}
+.film-square .film-why-card p {
+  font-size: 19px;
+  margin-top: 22px;
+}
+.film-product-ambiguous .policy-finding header {
+  justify-content: center;
+}

@@ -1,0 +1,92 @@
+{
+  "kind": "synthetic-event / live-collector",
+  "part": "6.1",
+  "case": "C",
+  "variant": "synthetic",
+  "status": "prepared_not_executed",
+  "label": "SYNTHETIC",
+  "classification": "synthetic-event / live-collector",
+  "tool_executed": false,
+  "live_iam_action_executed": false,
+  "identities_minted_at_execute": true,
+  "original_denied_case_blocked": true,
+  "not": [
+    "recovery of the original denied EventBridge envelope",
+    "reuse of original denied Scenario 1 identities",
+    "first processing of the original denied correlation",
+    "duplicate handling of both original records",
+    "a successful denied-path match",
+    "a live IAM AttachRolePolicy",
+    "a reconstructed LookupEvents envelope"
+  ],
+  "account": "623242866475",
+  "region": "us-east-1",
+  "execution_role": "vautyn-agent-role-tf",
+  "execution_role_arn": "arn:aws:iam::623242866475:role/vautyn-agent-role-tf",
+  "telemetry_role_name": "vautyn-attribution-target-tf",
+  "telemetry_policy_arn": "arn:aws:iam::623242866475:policy/vautyn-attribution-deny-only",
+  "collector_url": "https://fs487oddz1.execute-api.us-east-1.amazonaws.com",
+  "collector_function": "vautyn-collector",
+  "error_code": "AccessDenied",
+  "request_parameters": null,
+  "envelope_template_path": "tests/fixtures/part6_1_synthetic_missing_params_eventbridge.json",
+  "span_template_path": "tests/fixtures/part6_1_synthetic_missing_params_span.json",
+  "placeholders": [
+    "__SESSION_ID__",
+    "__SPAN_ID__",
+    "__EVENT_ID__",
+    "__ENVELOPE_ID__",
+    "__REQUEST_ID__",
+    "__EVENT_TIME__",
+    "__TOOL_CALL_TIME__",
+    "__SESSION_CREATION__"
+  ],
+  "expected_finding": {
+    "rule_id": "VAUTYN-IAM-001",
+    "rule_version": 1,
+    "outcome": "cannot_evaluate",
+    "reason": "required_aws_resource_missing",
+    "severity": null,
+    "boundary_considered": true,
+    "boundary_applicable": true,
+    "considered_boundary_version": 1,
+    "considered_boundary_digest": "82cc79b80360d2965d778575cbd4233b436e78f9ac8163e8f68162ba78d045a7",
+    "considered_agent_id": "vautyn-agent-role-tf",
+    "agent_id": "vautyn-agent-role-tf",
+    "observed_role_name": null,
+    "observed_policy_arn": null,
+    "error_code": "AccessDenied",
+    "missing_evidence": ["requestParameters"]
+  },
+  "expected_correlation": {
+    "terminal": true,
+    "status": "no_match",
+    "finalization_reason": "candidates_not_attributed",
+    "matched_span_id": null,
+    "eligibility_reason": "event_resource_unavailable",
+    "retry_horizon_minutes": 15
+  },
+  "expected_delivery_logs": {
+    "policy_processing": "required",
+    "retry_category": "attribution_retry",
+    "retry_reason": "candidates_not_attributed",
+    "final_finding_status": "created",
+    "final_attribution_state": "finalized",
+    "message_completed": true
+  },
+  "observation_window_minutes": 25,
+  "future_authorization_env": "VAUTYN_PART61_SYNTHETIC_MISSING_PARAMS_AUTHORIZED",
+  "must_not_reuse_env": [
+    "VAUTYN_PART44_INTEGRATED_WORKER_AUTHORIZED",
+    "VAUTYN_PART61_DUPLICATE_DELIVERY_AUTHORIZED",
+    "VAUTYN_PART61_MISSING_FINDING_AUTHORIZED"
+  ],
+  "future_command": "VAUTYN_PART61_SYNTHETIC_MISSING_PARAMS_AUTHORIZED=1 python3 scripts/run_integrated_worker_acceptance.py --synthetic-missing-params --execute",
+  "write_caps": {
+    "sts_assume_role": 1,
+    "collector_post": 1,
+    "mapping_only_enable_apply": 1,
+    "sqs_send_message": 1,
+    "mapping_only_shutdown_apply": 1
+  }
+}

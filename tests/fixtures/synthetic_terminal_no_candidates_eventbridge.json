@@ -1,0 +1,56 @@
+{
+  "vautyn_acceptance": {
+    "kind": "synthetic-event/terminal-no-candidates",
+    "label": "SYNTHETIC terminal no-candidates EventBridge envelope. Not a real CloudTrail event. Never POST a matching span. Do not reuse prior live session or event identities."
+  },
+  "version": "0",
+  "id": "1283e2bb-8d99-50c9-8772-d14f735f2df0",
+  "detail-type": "AWS API Call via CloudTrail",
+  "source": "aws.iam",
+  "account": "623242866475",
+  "time": "2026-09-11T06:40:00Z",
+  "region": "us-east-1",
+  "resources": [],
+  "detail": {
+    "eventVersion": "1.11",
+    "userIdentity": {
+      "type": "AssumedRole",
+      "principalId": "AROASYNTHETICTERMINAL:vsyntheticterminalnocand000000001",
+      "arn": "arn:aws:sts::623242866475:assumed-role/vautyn-agent-role-tf/vsyntheticterminalnocand000000001",
+      "accountId": "623242866475",
+      "accessKeyId": "ASIASYNTHETICTERM01",
+      "sessionContext": {
+        "sessionIssuer": {
+          "type": "Role",
+          "principalId": "AROASYNTHETICTERMINAL",
+          "arn": "arn:aws:iam::623242866475:role/vautyn-agent-role-tf",
+          "accountId": "623242866475",
+          "userName": "vautyn-agent-role-tf"
+        },
+        "attributes": {
+          "creationDate": "2026-09-11T06:39:50Z",
+          "mfaAuthenticated": "false"
+        },
+        "sourceIdentity": "vsyntheticterminalnocand000000001"
+      }
+    },
+    "eventTime": "2026-09-11T06:40:00Z",
+    "eventSource": "iam.amazonaws.com",
+    "eventName": "AttachRolePolicy",
+    "awsRegion": "us-east-1",
+    "sourceIPAddress": "192.0.2.54",
+    "userAgent": "VautynSyntheticTerminalNoCandidates/1.0",
+    "requestParameters": {
+      "roleName": "vautyn-attribution-target-tf",
+      "policyArn": "arn:aws:iam::623242866475:policy/vautyn-attribution-deny-only"
+    },
+    "responseElements": null,
+    "requestID": "f54f8b8d-335b-52ce-b1fe-bd154cda2484",
+    "eventID": "5e283752-f446-574a-8a63-1f40d2e30e44",
+    "readOnly": false,
+    "eventType": "AwsApiCall",
+    "managementEvent": true,
+    "recipientAccountId": "623242866475",
+    "eventCategory": "Management"
+  }
+}

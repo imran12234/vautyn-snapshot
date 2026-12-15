@@ -1,0 +1,46 @@
+{
+  "attribution": {
+    "duplicate_correct": true,
+    "expected_outcome_counts": {
+      "ambiguous": 2,
+      "match": 3,
+      "no_match": 3,
+      "skipped": 1
+    },
+    "historical_all_incident_accuracy": null,
+    "limitation": "Tests include mocked results and repeated variants, not one ground-truthed incident per test. A complete historical replay corpus and independent event-to-span truth are missing; nine fixture scenarios are not an all-live accuracy denominator.",
+    "local_fixture_outcomes_correct": 9,
+    "local_fixture_scenarios": 9,
+    "unique_match_cases": 3,
+    "unique_match_cases_correct": 3
+  },
+  "investigation_effort": {
+    "historical_ai_distinct_incidents": 3,
+    "historical_ai_mean_request_reduction_percent": -16.666666666666668,
+    "human_manual_reduction_percent": null,
+    "indexed_requests": 42,
+    "limitation": "Recomputed from frozen September 18 AI retrieval logs, not newly performed human investigations. Both arms have raw synthetic CloudTrail AND telemetry; indexed arm uses a local projection, not hosted Vautyn. Need 3-5 prospectively instrumented human paired attempts for the requested manual comparison.",
+    "raw_requests": 36,
+    "repeats_per_arm": 2
+  },
+  "latency": {
+    "event_landing_to_attribution_median_ms": null,
+    "event_landing_to_attribution_p95_ms": null,
+    "limitation": "In-memory process_correlation only; excludes EventBridge, SQS, Lambda, network, DynamoDB, policy evaluation and UI. Existing correlated_at is attempted_at, not result completion; first_received_at is first SQS receive, not queue landing. Need event-ID-linked arrival and completion timestamps.",
+    "local_processing_median_ms": 0.430437,
+    "local_processing_p95_ms": 1.418542,
+    "p95_method": "nearest rank",
+    "samples": 1000,
+    "warmup_excluded": 50
+  },
+  "tolerance": {
+    "actual_max_delivery_delay_minutes": null,
+    "largest_simulated_delivery_delay_tested_minutes": 43200,
+    "limitation": "Single eligible span; local condition-aware storage. Delivery limit not found: event timestamp, not arrival time, determines lookup bounds. A 15-minute retry horizon is not a maximum CloudTrail delivery delay. Actual transport/retention and late competing spans are unmeasured.",
+    "negative_offset_bound_minutes": -15.083333333333334,
+    "offset_trial_count": 1505,
+    "positive_offset_bound_minutes": 0.08333333333333333,
+    "retry_horizon_minutes": 15,
+    "symmetric_clock_offset_tolerance_minutes": 0.08333333333333333
+  }
+}

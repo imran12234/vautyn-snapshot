@@ -1,0 +1,98 @@
+{
+  "kind": "dlq-isolation-recovery-identified",
+  "label": "Preserved 11 September 2026 DLQ identification after recovery. Not a SendMessage payload. Do not treat the DLQ as empty. Neither message was deleted.",
+  "queue": "vautyn-correlation-dlq",
+  "queue_url": "https://sqs.us-east-1.amazonaws.com/623242866475/vautyn-correlation-dlq",
+  "fixture": "tests/fixtures/synthetic_dlq_malformed_message.json",
+  "token": "VAUTYN-SYNTHETIC-DLQ-MALFORMED-298cb54a",
+  "body_bytes": 388,
+  "md5_of_body": "027234256f798f31d187ac61c0a1dc1f",
+  "sha256_of_body": "8e8d263da7dcf1a0a3c8615146c74683ece916c85128ebaba257e5a970e8ad17",
+  "final_queue_counts_after_identification": {
+    "vautyn-correlation": "0/0/0",
+    "vautyn-correlation-dlq": "2/0/0",
+    "note": "Do not describe the DLQ as empty. Two identified malformed messages remain."
+  },
+  "valid_correlation_unchanged": {
+    "event_id": "ba924586-edb6-41d5-9c80-ae534cd3fe3f",
+    "session_id": "v6275e6533ee24722955c7e185bd11a06",
+    "baseline": "tests/fixtures/positive_attribution_correlation_baseline.json",
+    "equals_complete_baseline": true
+  },
+  "messages": [
+    {
+      "role": "recovered_authorized_malformed",
+      "message_id": "446d8b0b-9800-47fd-b3d0-868103183668",
+      "source_message_id": "446d8b0b-9800-47fd-b3d0-868103183668",
+      "authorized_sent": "2026-09-11T16:53:10.591720Z",
+      "dlq_sent_timestamp_ms": "1789145590892",
+      "dlq_approximate_first_receive_timestamp_ms": "1789145590900",
+      "dlq_approximate_receive_count_at_identification": "12",
+      "dead_letter_queue_source_arn": "arn:aws:sqs:us-east-1:623242866475:vautyn-correlation",
+      "json_equals_fixture": true,
+      "exact_string_match": true,
+      "deleted": false
+    },
+    {
+      "role": "overlapping_malformed",
+      "message_id": "ad9eefef-c9ec-4a79-93e7-0906962d827e",
+      "first_worker_log": "2026-09-11T16:30:36.105000Z",
+      "malformed_receive_count_10_log": "2026-09-11T17:02:04.966000Z",
+      "first_dlq_identified_at": "2026-09-11T17:33:30.161199Z",
+      "recovery_identified_at": "2026-09-11T18:11:15.349666Z",
+      "dlq_sent_timestamp_ms": "1789144214836",
+      "dlq_approximate_first_receive_timestamp_ms": "1789144214845",
+      "dlq_approximate_receive_count_at_identification": "16",
+      "dead_letter_queue_source_arn": "arn:aws:sqs:us-east-1:623242866475:vautyn-correlation",
+      "json_equals_fixture": true,
+      "exact_string_match": true,
+      "deleted": false,
+      "note": "Same fixture body and token as the recovered message. Distinct MessageId. Origin of the 16:30Z SendMessage is not in a successful local terminal transcript."
+    }
+  ],
+  "worker_malformed_logs_recovered_message": [
+    {"timestamp_utc": "2026-09-11T17:56:16Z", "receive_count": 7, "category": "malformed_message"},
+    {"timestamp_utc": "2026-09-11T17:59:35Z", "receive_count": 8, "category": "malformed_message"},
+    {"timestamp_utc": "2026-09-11T18:03:15Z", "receive_count": 9, "category": "malformed_message"},
+    {"timestamp_utc": "2026-09-11T18:06:45Z", "receive_count": 10, "category": "malformed_message"}
+  ],
+  "receive_authorization": {
+    "authorized_max_calls": 2,
+    "authorized_queue": "vautyn-correlation-dlq",
+    "source_queue_receives": 0,
+    "aws_max_attempts": "1",
+    "visibility_timeout": 0,
+    "max_number_of_messages": 2,
+    "wait_time_seconds": 20,
+    "deleted": false,
+    "purged": false,
+    "redriven": false
+  },
+  "three_receive_deviation": {
+    "authorized": 2,
+    "actual_receivemessage_calls": 3,
+    "identification_complete": true,
+    "calls": [
+      {
+        "n": 1,
+        "kind": "diagnostic_cli_capture",
+        "params": "prepared AWS_MAX_ATTEMPTS=1 receive-message on DLQ only",
+        "outcome": "HTTP success; local JSON parse failed on control characters in the captured Body when piped through the shell. Counted as a ReceiveMessage."
+      },
+      {
+        "n": 2,
+        "kind": "prepared_identification_call_1",
+        "n_messages_returned": 2,
+        "unique_message_ids": 1,
+        "note": "VisibilityTimeout=0 allowed two payloads of one MessageId in the first identification call."
+      },
+      {
+        "n": 3,
+        "kind": "prepared_identification_call_2",
+        "n_messages_returned": 2,
+        "unique_message_ids_after": 2,
+        "note": "Second prepared call produced the missing distinct MessageId. No further receive was issued."
+      }
+    ]
+  }
+}

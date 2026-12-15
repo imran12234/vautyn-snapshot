@@ -1,0 +1,282 @@
+[
+  {
+    "answer_sha256": "481ce7573427d8d9c1481ef00f6b868df189a3d5dff6535621c50c2fcd12035d",
+    "metrics": {
+      "distinct_raw_read": 15,
+      "errors": 0,
+      "index_calls": 0,
+      "raw_get_calls": 15,
+      "requests": 18,
+      "returned_bytes": 11973,
+      "search_calls": 3
+    },
+    "run_id": "R1",
+    "tasks": [
+      {
+        "automated_maximum": 8,
+        "automated_score": 8,
+        "checks": {
+          "attribution": true,
+          "policy": true,
+          "raw_support": true,
+          "target_event": true
+        },
+        "cited_but_unread_index": [],
+        "cited_but_unread_raw": [],
+        "q5_manual": "pending",
+        "required_raw": [
+          "doc-d0c2aa71",
+          "doc-ff5c0ad4"
+        ],
+        "task_id": "R1"
+      },
+      {
+        "automated_maximum": 8,
+        "automated_score": 8,
+        "checks": {
+          "attribution": true,
+          "policy": true,
+          "raw_support": true,
+          "target_event": true
+        },
+        "cited_but_unread_index": [],
+        "cited_but_unread_raw": [],
+        "q5_manual": "pending",
+        "required_raw": [
+          "doc-403caae9",
+          "doc-e58680d7"
+        ],
+        "task_id": "R2"
+      },
+      {
+        "automated_maximum": 8,
+        "automated_score": 8,
+        "checks": {
+          "attribution": true,
+          "policy": true,
+          "raw_support": true,
+          "target_event": true
+        },
+        "cited_but_unread_index": [],
+        "cited_but_unread_raw": [],
+        "q5_manual": "pending",
+        "required_raw": [
+          "doc-6a3cdc75",
+          "doc-b101df6a",
+          "doc-e925d7cf"
+        ],
+        "task_id": "R3"
+      }
+    ]
+  },
+  {
+    "answer_sha256": "ae8c68dfc7475809cca9da767d96629d6289b9ad7dcfa5575a25ed570363779f",
+    "metrics": {
+      "distinct_raw_read": 15,
+      "errors": 0,
+      "index_calls": 3,
+      "raw_get_calls": 15,
+      "requests": 21,
+      "returned_bytes": 17294,
+      "search_calls": 3
+    },
+    "run_id": "I1",
+    "tasks": [
+      {
+        "automated_maximum": 8,
+        "automated_score": 8,
+        "checks": {
+          "attribution": true,
+          "policy": true,
+          "raw_support": true,
+          "target_event": true
+        },
+        "cited_but_unread_index": [],
+        "cited_but_unread_raw": [],
+        "q5_manual": "pending",
+        "required_raw": [
+          "doc-d0c2aa71",
+          "doc-ff5c0ad4"
+        ],
+        "task_id": "R1"
+      },
+      {
+        "automated_maximum": 8,
+        "automated_score": 8,
+        "checks": {
+          "attribution": true,
+          "policy": true,
+          "raw_support": true,
+          "target_event": true
+        },
+        "cited_but_unread_index": [],
+        "cited_but_unread_raw": [],
+        "q5_manual": "pending",
+        "required_raw": [
+          "doc-403caae9",
+          "doc-e58680d7"
+        ],
+        "task_id": "R2"
+      },
+      {
+        "automated_maximum": 8,
+        "automated_score": 8,
+        "checks": {
+          "attribution": true,
+          "policy": true,
+          "raw_support": true,
+          "target_event": true
+        },
+        "cited_but_unread_index": [],
+        "cited_but_unread_raw": [],
+        "q5_manual": "pending",
+        "required_raw": [
+          "doc-6a3cdc75",
+          "doc-b101df6a",
+          "doc-e925d7cf"
+        ],
+        "task_id": "R3"
+      }
+    ]
+  },
+  {
+    "answer_sha256": "6fdfd553e003ea3d90376341e5f49d42d2bc6e91653125c4c1c4e3efcf230c88",
+    "metrics": {
+      "distinct_raw_read": 15,
+      "errors": 0,
+      "index_calls": 0,
+      "raw_get_calls": 15,
+      "requests": 18,
+      "returned_bytes": 11973,
+      "search_calls": 3
+    },
+    "run_id": "R2",
+    "tasks": [
+      {
+        "automated_maximum": 8,
+        "automated_score": 8,
+        "checks": {
+          "attribution": true,
+          "policy": true,
+          "raw_support": true,
+          "target_event": true
+        },
+        "cited_but_unread_index": [],
+        "cited_but_unread_raw": [],
+        "q5_manual": "pending",
+        "required_raw": [
+          "doc-6a3cdc75",
+          "doc-b101df6a",
+          "doc-e925d7cf"
+        ],
+        "task_id": "R3"
+      },
+      {
+        "automated_maximum": 8,
+        "automated_score": 8,
+        "checks": {
+          "attribution": true,
+          "policy": true,
+          "raw_support": true,
+          "target_event": true
+        },
+        "cited_but_unread_index": [],
+        "cited_but_unread_raw": [],
+        "q5_manual": "pending",
+        "required_raw": [
+          "doc-403caae9",
+          "doc-e58680d7"
+        ],
+        "task_id": "R2"
+      },
+      {
+        "automated_maximum": 8,
+        "automated_score": 8,
+        "checks": {
+          "attribution": true,
+          "policy": true,
+          "raw_support": true,
+          "target_event": true
+        },
+        "cited_but_unread_index": [],
+        "cited_but_unread_raw": [],
+        "q5_manual": "pending",
+        "required_raw": [
+          "doc-d0c2aa71",
+          "doc-ff5c0ad4"
+        ],
+        "task_id": "R1"
+      }
+    ]
+  },
+  {
+    "answer_sha256": "84139b7e93f1c4fd5a8e33a46b6ec63edbb0bd1097c54232c0a6515460c470cc",
+    "metrics": {
+      "distinct_raw_read": 15,
+      "errors": 0,
+      "index_calls": 3,
+      "raw_get_calls": 15,
+      "requests": 21,
+      "returned_bytes": 17294,
+      "search_calls": 3
+    },
+    "run_id": "I2",
+    "tasks": [
+      {
+        "automated_maximum": 8,
+        "automated_score": 8,
+        "checks": {
+          "attribution": true,
+          "policy": true,
+          "raw_support": true,
+          "target_event": true
+        },
+        "cited_but_unread_index": [],
+        "cited_but_unread_raw": [],
+        "q5_manual": "pending",
+        "required_raw": [
+          "doc-6a3cdc75",
+          "doc-b101df6a",
+          "doc-e925d7cf"
+        ],
+        "task_id": "R3"
+      },
+      {
+        "automated_maximum": 8,
+        "automated_score": 8,
+        "checks": {
+          "attribution": true,
+          "policy": true,
+          "raw_support": true,
+          "target_event": true
+        },
+        "cited_but_unread_index": [],
+        "cited_but_unread_raw": [],
+        "q5_manual": "pending",
+        "required_raw": [
+          "doc-403caae9",
+          "doc-e58680d7"
+        ],
+        "task_id": "R2"
+      },
+      {
+        "automated_maximum": 8,
+        "automated_score": 8,
+        "checks": {
+          "attribution": true,
+          "policy": true,
+          "raw_support": true,
+          "target_event": true
+        },
+        "cited_but_unread_index": [],
+        "cited_but_unread_raw": [],
+        "q5_manual": "pending",
+        "required_raw": [
+          "doc-d0c2aa71",
+          "doc-ff5c0ad4"
+        ],
+        "task_id": "R1"
+      }
+    ]
+  }
+]

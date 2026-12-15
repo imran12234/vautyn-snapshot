@@ -1,0 +1,67 @@
+{
+  "kind": "preserved-live-event / worker-replay",
+  "part": "4.4",
+  "not": [
+    "a new AWS action",
+    "a fresh EventBridge-delivery test"
+  ],
+  "account": "623242866475",
+  "region": "us-east-1",
+  "envelope_id": "c35d8ba9-64f5-7ae5-56e6-e0dbbc965d6d",
+  "event_id": "72aabfac-dee0-4411-8787-17dadd91b03e",
+  "request_id": "dd226cb2-a401-4a29-8ca2-341c54536fed",
+  "event_time": "2026-09-15T23:03:59Z",
+  "session_id": "v48450e2cfdb14a3386b267b8dc78deed",
+  "span_id": "01M2KN025T8006YPJJD1QT1FA9",
+  "role_name": "vautyn-attribution-target-tf",
+  "policy_arn": "arn:aws:iam::623242866475:policy/vautyn-attribution-deny-only",
+  "execution_role_arn": "arn:aws:iam::623242866475:role/vautyn-agent-role-tf",
+  "error_code": null,
+  "envelope_path": "build/acceptance/part4-4-preserved-live-event-72aabfac-eventbridge-envelope.json",
+  "envelope_bytes": 1713,
+  "envelope_sha256": "77186f439db00805c0aa806e8853aaf63da7dcf6c846ea111cf10d2b7613702b",
+  "provenance": {
+    "source": "/vautyn/eventbridge-probe",
+    "log_stream": "e417843a-acd8-3fdb-92eb-a2aae396b40c",
+    "log_timestamp_ms": 1789513439000,
+    "reconstructed_from_lookup_events": false
+  },
+  "finding_key": {
+    "PK": "ACCOUNT#623242866475",
+    "SK": "FINDING#72aabfac-dee0-4411-8787-17dadd91b03e#us-east-1#VAUTYN-IAM-001#1#1#82cc79b80360d2965d778575cbd4233b436e78f9ac8163e8f68162ba78d045a7"
+  },
+  "correlation_key": {
+    "PK": "SESSION#v48450e2cfdb14a3386b267b8dc78deed",
+    "SK": "CORRELATION#72aabfac-dee0-4411-8787-17dadd91b03e"
+  },
+  "span_key": {
+    "PK": "SESSION#v48450e2cfdb14a3386b267b8dc78deed",
+    "SK": "SPAN#01M2KN025T8006YPJJD1QT1FA9"
+  },
+  "expected_finding": {
+    "rule_id": "VAUTYN-IAM-001",
+    "rule_version": 1,
+    "outcome": "within_boundary",
+    "reason": "approved_tuple",
+    "severity": null,
+    "boundary_considered": true,
+    "boundary_applicable": true,
+    "considered_boundary_version": 1,
+    "considered_boundary_digest": "82cc79b80360d2965d778575cbd4233b436e78f9ac8163e8f68162ba78d045a7",
+    "considered_agent_id": "vautyn-agent-role-tf",
+    "agent_id": "vautyn-agent-role-tf",
+    "observed_role_name": "vautyn-attribution-target-tf",
+    "observed_policy_arn": "arn:aws:iam::623242866475:policy/vautyn-attribution-deny-only"
+  },
+  "expected_correlation": {
+    "terminal": true,
+    "status": "match",
+    "matched_span_id": "01M2KN025T8006YPJJD1QT1FA9"
+  },
+  "evidence": {
+    "bucket": "vautyn-evidence-d67a1fda",
+    "raw_s3_key": "spans/v48450e2cfdb14a3386b267b8dc78deed/01M2KN025T8006YPJJD1QT1FA9.json",
+    "raw_s3_version_id": "pNAYGA2fqIFDxIXwzbkg8DRIxtIpQ1wA",
+    "tool_call_time": "2026-09-15T23:03:55.322245Z"
+  }
+}

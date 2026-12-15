@@ -1,0 +1,4 @@
+RUN ['/Users/imran/vautyn/.venv/bin/python', 'metrics/observe_tests.py', '/Users/imran/vautyn/metrics/raw/suite'] cwd= /Users/imran/vautyn
+EXIT 1 OUTPUT python-tests.txt
+RUN ['npm', 'test', '--', '--reporter=verbose'] cwd= /Users/imran/vautyn/web
+EXIT 0 OUTPUT web-tests.txt

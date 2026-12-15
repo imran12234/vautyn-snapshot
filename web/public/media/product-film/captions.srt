@@ -1,0 +1,63 @@
+1
+00:00:00,250 --> 00:00:04,850
+Your agent just changed an IAM role. AWS recorded it.
+
+2
+00:00:04,970 --> 00:00:08,070
+But which tool call did it, and did it do what it said?
+
+3
+00:00:08,783 --> 00:00:14,583
+Vautyn puts the agent's own account beside the record AWS kept independently.
+
+4
+00:00:14,703 --> 00:00:19,053
+Trace actions. Spot mismatches. See where evidence is missing.
+
+5
+00:00:21,517 --> 00:00:24,317
+Action, role, policy: they agree.
+
+6
+00:00:24,517 --> 00:00:28,617
+One tool call, attributed. And separately, within the boundary.
+
+7
+00:00:31,217 --> 00:00:35,767
+Here the agent named one policy. AWS recorded another.
+
+8
+00:00:35,967 --> 00:00:38,117
+Vautyn won't paper over it.
+
+9
+00:00:40,717 --> 00:00:45,567
+AWS didn't record the target. The agent's claim can't fill the gap.
+
+10
+00:00:48,167 --> 00:00:51,417
+Both calls agree. Too close to call. No winner.
+
+11
+00:00:52,267 --> 00:00:53,542
+Why Vautyn?
+
+12
+00:00:53,582 --> 00:00:56,082
+AWS's record is the authority.
+
+13
+00:00:56,122 --> 00:00:57,622
+Gaps stay visible.
+
+14
+00:00:57,662 --> 00:00:59,537
+Evidence is write-once.
+
+15
+00:00:59,577 --> 00:01:01,152
+And it runs in your account.
+
+16
+00:01:04,367 --> 00:01:07,667
+Every claim, checked against the record. Vautyn.

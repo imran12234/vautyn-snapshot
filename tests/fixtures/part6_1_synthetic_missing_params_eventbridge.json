@@ -1,0 +1,55 @@
+{
+  "vautyn_acceptance": {
+    "kind": "synthetic-event / live-collector",
+    "label": "SYNTHETIC Case C missing-params EventBridge envelope. Not a real CloudTrail event. Do not treat as IAM attribution evidence. Do not reuse original denied Scenario 1 identities. live_iam_action_executed=false."
+  },
+  "version": "0",
+  "id": "__ENVELOPE_ID__",
+  "detail-type": "AWS API Call via CloudTrail",
+  "source": "aws.iam",
+  "account": "623242866475",
+  "time": "__EVENT_TIME__",
+  "region": "us-east-1",
+  "resources": [],
+  "detail": {
+    "eventVersion": "1.11",
+    "userIdentity": {
+      "type": "AssumedRole",
+      "principalId": "AROASYNTHETICCASEC:__SESSION_ID__",
+      "arn": "arn:aws:sts::623242866475:assumed-role/vautyn-agent-role-tf/__SESSION_ID__",
+      "accountId": "623242866475",
+      "accessKeyId": "ASIASYNTHETICCASEC01",
+      "sessionContext": {
+        "sessionIssuer": {
+          "type": "Role",
+          "principalId": "AROASYNTHETICCASEC",
+          "arn": "arn:aws:iam::623242866475:role/vautyn-agent-role-tf",
+          "accountId": "623242866475",
+          "userName": "vautyn-agent-role-tf"
+        },
+        "attributes": {
+          "creationDate": "__SESSION_CREATION__",
+          "mfaAuthenticated": "false"
+        },
+        "sourceIdentity": "__SESSION_ID__"
+      }
+    },
+    "eventTime": "__EVENT_TIME__",
+    "eventSource": "iam.amazonaws.com",
+    "eventName": "AttachRolePolicy",
+    "awsRegion": "us-east-1",
+    "sourceIPAddress": "192.0.2.80",
+    "userAgent": "VautynSyntheticCaseC/1.0",
+    "errorCode": "AccessDenied",
+    "errorMessage": "User is not authorized to perform iam:AttachRolePolicy on the resource because no identity-based policy allows the action",
+    "requestParameters": null,
+    "responseElements": null,
+    "requestID": "__REQUEST_ID__",
+    "eventID": "__EVENT_ID__",
+    "readOnly": false,
+    "eventType": "AwsApiCall",
+    "managementEvent": true,
+    "recipientAccountId": "623242866475",
+    "eventCategory": "Management"
+  }
+}

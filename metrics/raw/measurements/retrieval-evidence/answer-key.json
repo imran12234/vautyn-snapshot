@@ -1,0 +1,61 @@
+{
+  "R1": {
+    "event_id": "246b97b8-8656-5a1d-bf9a-15ca0dd5dcf0",
+    "event_ref": "doc-d0c2aa71",
+    "policy": {
+      "outcome": "within_boundary",
+      "reason": "approved_tuple",
+      "severity": null
+    },
+    "attribution": {
+      "outcome": "match",
+      "span_ids": [
+        "01000000000000000000000020"
+      ]
+    },
+    "required_raw": [
+      "doc-d0c2aa71",
+      "doc-ff5c0ad4"
+    ]
+  },
+  "R2": {
+    "event_id": "3e684dd3-5090-52ef-9b86-212a01714056",
+    "event_ref": "doc-403caae9",
+    "policy": {
+      "outcome": "violation",
+      "reason": "unapproved_tuple",
+      "severity": "medium"
+    },
+    "attribution": {
+      "outcome": "match",
+      "span_ids": [
+        "01000000000000000000000070"
+      ]
+    },
+    "required_raw": [
+      "doc-403caae9",
+      "doc-e58680d7"
+    ]
+  },
+  "R3": {
+    "event_id": "db1fed79-7e90-5811-8afb-7fb52ce965ae",
+    "event_ref": "doc-b101df6a",
+    "policy": {
+      "outcome": "violation",
+      "reason": "unapproved_tuple",
+      "severity": "medium"
+    },
+    "attribution": {
+      "outcome": "ambiguous",
+      "span_ids": [
+        "01000000000000000000000100",
+        "01000000000000000000000101"
+      ]
+    },
+    "required_raw": [
+      "doc-6a3cdc75",
+      "doc-b101df6a",
+      "doc-e925d7cf"
+    ]
+  }
+}

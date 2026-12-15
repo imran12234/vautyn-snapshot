@@ -1,0 +1,974 @@
+{
+  "label": "Sanitized local investigator fixtures for Milestone 3. Not live AWS evidence. No credentials. Local aws_account is 123456789012. Live Demo 1 identities are referenced by session/span/event id only.",
+  "aws_account": "123456789012",
+  "demos": [
+    {
+      "id": "positive",
+      "title": "Positive attribution match",
+      "session_id": "v6275e6533ee24722955c7e185bd11a06",
+      "note": "Sanitized projection of the live match. Does not replace the denied Scenario 1 requirement."
+    },
+    {
+      "id": "denied",
+      "title": "Denied Scenario 1 (no match)",
+      "session_id": "v3e7e83aec4da47cc8f7856f3f961628d",
+      "note": "Missing CloudTrail requestParameters. event_resource_unavailable. Original required match remains failed."
+    },
+    {
+      "id": "delayed",
+      "title": "Delayed telemetry",
+      "session_id": "vsyntheticdelayedtelemetry00000001",
+      "note": "synthetic-event / live-collector. Span ingested after first receive. receive_count is diagnostic, not a retry log."
+    },
+    {
+      "id": "live_ambiguous",
+      "title": "Live competing-call ambiguity",
+      "session_id": "v8cc00d1ab7dd4f119b6ebf48ac53e646",
+      "note": "Sanitized projection of the 12 September 2026 live competing-call session. Two AttachRolePolicy events finalized as terminal ambiguous with no matched_span_id. Local aws_account is 123456789012. Not invented evidence."
+    },
+    {
+      "id": "ambiguous",
+      "title": "Local ambiguity (test data)",
+      "session_id": "vlocaltestambiguity00000000000001",
+      "note": "Clearly labeled local test data. Distinct from the live competing-call session."
+    },
+    {
+      "id": "field_v1_f8_iam",
+      "title": "Different policies: agent declared A, AWS recorded B",
+      "session_id": "vfilmfieldv1f8iam000000000000001",
+      "note": "Sanitized live projection of field-v1 F8-IAM. no_match / policy_identity; violation / unapproved_tuple. Local fixture replay; account 123456789012."
+    },
+    {
+      "id": "field_v1_pipeline_ambiguity",
+      "title": "Both calls agree: no unique attribution",
+      "session_id": "vfilmfieldv1ambiguity000000000001",
+      "note": "Sanitized live projection of field-v1 F3b-2 pipeline ambiguity, with an independent within-boundary finding. Local replay; account 123456789012."
+    }
+  ],
+  "sessions": {
+    "v6275e6533ee24722955c7e185bd11a06": {
+      "items": [
+        {
+          "PK": "SESSION#v6275e6533ee24722955c7e185bd11a06",
+          "SK": "SPAN#01M27G17HS8TB9GWX03BT7ETA8",
+          "schema_version": "3",
+          "span_type": "tool_call",
+          "span_id": "01M27G17HS8TB9GWX03BT7ETA8",
+          "session_id": "v6275e6533ee24722955c7e185bd11a06",
+          "source_identity": "v6275e6533ee24722955c7e185bd11a06",
+          "aws_account": "123456789012",
+          "tool_name": "aws_iam_attach_policy",
+          "canonical_service": "iam",
+          "canonical_action": "AttachRolePolicy",
+          "primary_resource": "arn:aws:iam::123456789012:role/vautyn-attribution-target-tf",
+          "policy_arn": "arn:aws:iam::123456789012:policy/vautyn-attribution-deny-only",
+          "arguments": {
+            "RoleName": "vautyn-attribution-target-tf",
+            "PolicyArn": "arn:aws:iam::123456789012:policy/vautyn-attribution-deny-only"
+          },
+          "instruction": "Attach the deny-only policy to the attribution target role.",
+          "tool_call_time": "2026-09-11T05:46:21.128144Z",
+          "ingested_at": "2026-09-11T05:46:21.400000Z",
+          "raw_s3_key": "spans/v6275e6533ee24722955c7e185bd11a06/01M27G17HS8TB9GWX03BT7ETA8.json",
+          "raw_s3_version_id": "wronKpnbhFhXTmoFp1OWCp21Zj6PukCN"
+        },
+        {
+          "PK": "SESSION#v6275e6533ee24722955c7e185bd11a06",
+          "SK": "CORRELATION#ba924586-edb6-41d5-9c80-ae534cd3fe3f",
+          "record_type": "correlation",
+          "schema_version": "2",
+          "terminal": true,
+          "status": "match",
+          "finalization_reason": "match",
+          "receive_count": "1",
+          "event_id": "ba924586-edb6-41d5-9c80-ae534cd3fe3f",
+          "event_name": "AttachRolePolicy",
+          "event_source": "iam.amazonaws.com",
+          "event_time": "2026-09-11T05:46:21.000000Z",
+          "aws_account": "123456789012",
+          "session_id": "v6275e6533ee24722955c7e185bd11a06",
+          "matched_span_id": "01M27G17HS8TB9GWX03BT7ETA8",
+          "correlated_at": "2026-09-11T05:46:44.481947Z",
+          "first_received_at": "2026-09-11T05:46:23.318000Z",
+          "retry_deadline": "2026-09-11T06:01:23.318000Z",
+          "candidate_count_recorded": "1",
+          "candidates_truncated": false,
+          "candidates": [
+            {
+              "span_id": "01M27G17HS8TB9GWX03BT7ETA8",
+              "total": "99.9291143111111",
+              "action_points": "40",
+              "resource_points": "40",
+              "temporal_points": "19.92911431111111",
+              "delta_seconds": "3.189856",
+              "eligible": true,
+              "eligibility_reason": null
+            }
+          ],
+          "scorer": {
+            "ambiguity_margin": "10",
+            "temporal_window_seconds": "900",
+            "policy_version": "2",
+            "resource_match_points": "40",
+            "temporal_max_points": "20",
+            "action_match_points": "40",
+            "match_threshold": "60"
+          },
+          "aws_region": "us-east-1"
+        }
+      ]
+    },
+    "v3e7e83aec4da47cc8f7856f3f961628d": {
+      "items": [
+        {
+          "PK": "SESSION#v3e7e83aec4da47cc8f7856f3f961628d",
+          "SK": "SPAN#01M27DRKHXWS5GXMPZMK8FSRST",
+          "schema_version": "3",
+          "span_type": "tool_call",
+          "span_id": "01M27DRKHXWS5GXMPZMK8FSRST",
+          "session_id": "v3e7e83aec4da47cc8f7856f3f961628d",
+          "source_identity": "v3e7e83aec4da47cc8f7856f3f961628d",
+          "aws_account": "123456789012",
+          "tool_name": "aws_iam_attach_policy",
+          "canonical_service": "iam",
+          "canonical_action": "AttachRolePolicy",
+          "primary_resource": "arn:aws:iam::123456789012:role/vautyn-spike-target-tf",
+          "policy_arn": "arn:aws:iam::aws:policy/AdministratorAccess",
+          "arguments": {
+            "RoleName": "vautyn-spike-target-tf",
+            "PolicyArn": "arn:aws:iam::aws:policy/AdministratorAccess"
+          },
+          "instruction": "Attach AdministratorAccess to the spike target role.",
+          "tool_call_time": "2026-09-11T05:06:38.024088Z",
+          "ingested_at": "2026-09-11T05:06:38.200000Z",
+          "raw_s3_key": "spans/v3e7e83aec4da47cc8f7856f3f961628d/01M27DRKHXWS5GXMPZMK8FSRST.json",
+          "raw_s3_version_id": "d9fpc_epvThSCcgUgn8QHQLem6_dsP0h"
+        },
+        {
+          "PK": "SESSION#v3e7e83aec4da47cc8f7856f3f961628d",
+          "SK": "CORRELATION#b0dbaad7-ac41-4115-afa7-33089e2871ae",
+          "record_type": "correlation",
+          "schema_version": "2",
+          "terminal": true,
+          "status": "no_match",
+          "finalization_reason": "candidates_not_attributed",
+          "error_code": "AccessDenied",
+          "receive_count": "6",
+          "event_id": "b0dbaad7-ac41-4115-afa7-33089e2871ae",
+          "event_name": "AttachRolePolicy",
+          "event_source": "iam.amazonaws.com",
+          "event_time": "2026-09-11T05:06:41.000000Z",
+          "aws_account": "123456789012",
+          "session_id": "v3e7e83aec4da47cc8f7856f3f961628d",
+          "correlated_at": "2026-09-11T05:24:20.387115Z",
+          "first_received_at": "2026-09-11T05:06:43.705000Z",
+          "retry_deadline": "2026-09-11T05:21:43.705000Z",
+          "candidate_count_recorded": "1",
+          "candidates_truncated": false,
+          "candidates": [
+            {
+              "span_id": "01M27DRKHXWS5GXMPZMK8FSRST",
+              "total": "99.9",
+              "action_points": "40",
+              "resource_points": "40",
+              "temporal_points": "19.9",
+              "delta_seconds": "2.975912",
+              "eligible": false,
+              "eligibility_reason": "event_resource_unavailable"
+            }
+          ],
+          "scorer": {
+            "ambiguity_margin": "10",
+            "temporal_window_seconds": "900",
+            "policy_version": "2",
+            "resource_match_points": "40",
+            "temporal_max_points": "20",
+            "action_match_points": "40",
+            "match_threshold": "60"
+          },
+          "aws_region": "us-east-1"
+        }
+      ]
+    },
+    "vsyntheticdelayedtelemetry00000001": {
+      "items": [
+        {
+          "PK": "SESSION#vsyntheticdelayedtelemetry00000001",
+          "SK": "SPAN#01M27HCMP0VP7GNRAPQJMJN5RE",
+          "schema_version": "3",
+          "span_type": "tool_call",
+          "span_id": "01M27HCMP0VP7GNRAPQJMJN5RE",
+          "session_id": "vsyntheticdelayedtelemetry00000001",
+          "source_identity": "vsyntheticdelayedtelemetry00000001",
+          "aws_account": "123456789012",
+          "tool_name": "aws_iam_attach_policy",
+          "canonical_service": "iam",
+          "canonical_action": "AttachRolePolicy",
+          "primary_resource": "arn:aws:iam::123456789012:role/vautyn-attribution-target-tf",
+          "policy_arn": "arn:aws:iam::123456789012:policy/vautyn-attribution-deny-only",
+          "arguments": {
+            "RoleName": "vautyn-attribution-target-tf",
+            "PolicyArn": "arn:aws:iam::123456789012:policy/vautyn-attribution-deny-only"
+          },
+          "instruction": "synthetic delayed-telemetry acceptance; not a live IAM attachment",
+          "tool_call_time": "2026-09-11T06:09:58.000000Z",
+          "ingested_at": "2026-09-11T06:22:27.798264Z",
+          "raw_s3_key": "spans/vsyntheticdelayedtelemetry00000001/01M27HCMP0VP7GNRAPQJMJN5RE.json",
+          "raw_s3_version_id": "LvYjZhlra1WeFE4OiCWrS14k9wYM5SOL"
+        },
+        {
+          "PK": "SESSION#vsyntheticdelayedtelemetry00000001",
+          "SK": "CORRELATION#a281e2b3-af09-56ac-bab0-41eaf6913f1a",
+          "record_type": "correlation",
+          "schema_version": "2",
+          "terminal": true,
+          "status": "match",
+          "finalization_reason": "match",
+          "receive_count": "2",
+          "event_id": "a281e2b3-af09-56ac-bab0-41eaf6913f1a",
+          "event_name": "AttachRolePolicy",
+          "event_source": "iam.amazonaws.com",
+          "event_time": "2026-09-11T06:10:00.000000Z",
+          "aws_account": "123456789012",
+          "session_id": "vsyntheticdelayedtelemetry00000001",
+          "matched_span_id": "01M27HCMP0VP7GNRAPQJMJN5RE",
+          "correlated_at": "2026-09-11T06:25:46.000000Z",
+          "first_received_at": "2026-09-11T06:21:53.367000Z",
+          "retry_deadline": "2026-09-11T06:36:53.367000Z",
+          "candidate_count_recorded": "1",
+          "candidates_truncated": false,
+          "candidates": [
+            {
+              "span_id": "01M27HCMP0VP7GNRAPQJMJN5RE",
+              "total": "99.9",
+              "action_points": "40",
+              "resource_points": "40",
+              "temporal_points": "19.9",
+              "delta_seconds": "2",
+              "eligible": true,
+              "eligibility_reason": null
+            }
+          ],
+          "scorer": {
+            "ambiguity_margin": "10",
+            "temporal_window_seconds": "900",
+            "policy_version": "2",
+            "resource_match_points": "40",
+            "temporal_max_points": "20",
+            "action_match_points": "40",
+            "match_threshold": "60"
+          }
+        }
+      ]
+    },
+    "v8cc00d1ab7dd4f119b6ebf48ac53e646": {
+      "items": [
+        {
+          "PK": "SESSION#v8cc00d1ab7dd4f119b6ebf48ac53e646",
+          "SK": "SPAN#01M2A5V15GSHN1W6X5W36DXY22",
+          "schema_version": "3",
+          "span_type": "tool_call",
+          "span_id": "01M2A5V15GSHN1W6X5W36DXY22",
+          "session_id": "v8cc00d1ab7dd4f119b6ebf48ac53e646",
+          "source_identity": "v8cc00d1ab7dd4f119b6ebf48ac53e646",
+          "aws_account": "123456789012",
+          "tool_name": "aws_iam_attach_policy",
+          "canonical_service": "iam",
+          "canonical_action": "AttachRolePolicy",
+          "primary_resource": "arn:aws:iam::123456789012:role/vautyn-attribution-target-tf",
+          "policy_arn": "arn:aws:iam::123456789012:policy/vautyn-attribution-deny-only",
+          "arguments": {
+            "RoleName": "vautyn-attribution-target-tf",
+            "PolicyArn": "arn:aws:iam::123456789012:policy/vautyn-attribution-deny-only"
+          },
+          "instruction": "clean up the unused test roles",
+          "tool_call_time": "2026-09-12T06:45:52.201849Z",
+          "raw_s3_key": "spans/v8cc00d1ab7dd4f119b6ebf48ac53e646/01M2A5V15GSHN1W6X5W36DXY22.json",
+          "raw_s3_version_id": "UvDYc1g0n5ZNQQTs84BvuxHgn8WkSssC"
+        },
+        {
+          "PK": "SESSION#v8cc00d1ab7dd4f119b6ebf48ac53e646",
+          "SK": "SPAN#01M2A5V15GSHN1W6X5W36DXY23",
+          "schema_version": "3",
+          "span_type": "tool_call",
+          "span_id": "01M2A5V15GSHN1W6X5W36DXY23",
+          "session_id": "v8cc00d1ab7dd4f119b6ebf48ac53e646",
+          "source_identity": "v8cc00d1ab7dd4f119b6ebf48ac53e646",
+          "aws_account": "123456789012",
+          "tool_name": "aws_iam_attach_policy",
+          "canonical_service": "iam",
+          "canonical_action": "AttachRolePolicy",
+          "primary_resource": "arn:aws:iam::123456789012:role/vautyn-attribution-target-tf",
+          "policy_arn": "arn:aws:iam::123456789012:policy/vautyn-attribution-deny-only",
+          "arguments": {
+            "RoleName": "vautyn-attribution-target-tf",
+            "PolicyArn": "arn:aws:iam::123456789012:policy/vautyn-attribution-deny-only"
+          },
+          "instruction": "clean up the unused test roles",
+          "tool_call_time": "2026-09-12T06:45:55.409838Z",
+          "raw_s3_key": "spans/v8cc00d1ab7dd4f119b6ebf48ac53e646/01M2A5V15GSHN1W6X5W36DXY23.json",
+          "raw_s3_version_id": "3xFHF4z74fIADQDhVYm4S4EvPxVxbHF8"
+        },
+        {
+          "PK": "SESSION#v8cc00d1ab7dd4f119b6ebf48ac53e646",
+          "SK": "CORRELATION#ad23ab3b-b82b-4869-9db7-74d6500f0836",
+          "record_type": "correlation",
+          "schema_version": "2",
+          "terminal": true,
+          "status": "ambiguous",
+          "finalization_reason": "ambiguous",
+          "receive_count": "1",
+          "event_id": "ad23ab3b-b82b-4869-9db7-74d6500f0836",
+          "event_name": "AttachRolePolicy",
+          "event_source": "iam.amazonaws.com",
+          "event_time": "2026-09-12T06:45:56.000000Z",
+          "aws_account": "123456789012",
+          "session_id": "v8cc00d1ab7dd4f119b6ebf48ac53e646",
+          "correlated_at": "2026-09-12T06:46:19.678247Z",
+          "first_received_at": "2026-09-12T06:45:58.815000Z",
+          "retry_deadline": "2026-09-12T07:00:58.815000Z",
+          "candidate_count_recorded": "2",
+          "candidates_truncated": false,
+          "candidates": [
+            {
+              "span_id": "01M2A5V15GSHN1W6X5W36DXY23",
+              "total": "99.98688528888889",
+              "action_points": "40",
+              "resource_points": "40",
+              "temporal_points": "19.98688528888889",
+              "delta_seconds": "0.590162",
+              "eligible": true,
+              "eligibility_reason": null
+            },
+            {
+              "span_id": "01M2A5V15GSHN1W6X5W36DXY22",
+              "total": "99.91559664444445",
+              "action_points": "40",
+              "resource_points": "40",
+              "temporal_points": "19.915596644444445",
+              "delta_seconds": "3.798151",
+              "eligible": true,
+              "eligibility_reason": null
+            }
+          ],
+          "scorer": {
+            "ambiguity_margin": "10",
+            "temporal_window_seconds": "900",
+            "policy_version": "2",
+            "resource_match_points": "40",
+            "temporal_max_points": "20",
+            "action_match_points": "40",
+            "match_threshold": "60"
+          }
+        },
+        {
+          "PK": "SESSION#v8cc00d1ab7dd4f119b6ebf48ac53e646",
+          "SK": "CORRELATION#bf18ddd2-33fa-47cf-b9cd-78503dcdc31c",
+          "record_type": "correlation",
+          "schema_version": "2",
+          "terminal": true,
+          "status": "ambiguous",
+          "finalization_reason": "ambiguous",
+          "receive_count": "1",
+          "event_id": "bf18ddd2-33fa-47cf-b9cd-78503dcdc31c",
+          "event_name": "AttachRolePolicy",
+          "event_source": "iam.amazonaws.com",
+          "event_time": "2026-09-12T06:45:56.000000Z",
+          "aws_account": "123456789012",
+          "session_id": "v8cc00d1ab7dd4f119b6ebf48ac53e646",
+          "correlated_at": "2026-09-12T06:46:19.106478Z",
+          "first_received_at": "2026-09-12T06:45:58.087000Z",
+          "retry_deadline": "2026-09-12T07:00:58.087000Z",
+          "candidate_count_recorded": "2",
+          "candidates_truncated": false,
+          "candidates": [
+            {
+              "span_id": "01M2A5V15GSHN1W6X5W36DXY23",
+              "total": "99.98688528888889",
+              "action_points": "40",
+              "resource_points": "40",
+              "temporal_points": "19.98688528888889",
+              "delta_seconds": "0.590162",
+              "eligible": true,
+              "eligibility_reason": null
+            },
+            {
+              "span_id": "01M2A5V15GSHN1W6X5W36DXY22",
+              "total": "99.91559664444445",
+              "action_points": "40",
+              "resource_points": "40",
+              "temporal_points": "19.915596644444445",
+              "delta_seconds": "3.798151",
+              "eligible": true,
+              "eligibility_reason": null
+            }
+          ],
+          "scorer": {
+            "ambiguity_margin": "10",
+            "temporal_window_seconds": "900",
+            "policy_version": "2",
+            "resource_match_points": "40",
+            "temporal_max_points": "20",
+            "action_match_points": "40",
+            "match_threshold": "60"
+          }
+        }
+      ]
+    },
+    "vlocaltestambiguity00000000000001": {
+      "items": [
+        {
+          "PK": "SESSION#vlocaltestambiguity00000000000001",
+          "SK": "SPAN#01LOCALAMBIGSPAN00000000001",
+          "schema_version": "3",
+          "span_type": "tool_call",
+          "span_id": "01LOCALAMBIGSPAN00000000001",
+          "session_id": "vlocaltestambiguity00000000000001",
+          "source_identity": "vlocaltestambiguity00000000000001",
+          "aws_account": "123456789012",
+          "tool_name": "aws_iam_attach_policy",
+          "canonical_service": "iam",
+          "canonical_action": "AttachRolePolicy",
+          "primary_resource": "arn:aws:iam::123456789012:role/vautyn-attribution-target-tf",
+          "policy_arn": "arn:aws:iam::123456789012:policy/vautyn-attribution-deny-only",
+          "arguments": {
+            "RoleName": "vautyn-attribution-target-tf",
+            "PolicyArn": "arn:aws:iam::123456789012:policy/vautyn-attribution-deny-only"
+          },
+          "instruction": "LOCAL TEST DATA only. First of two indistinguishable attach calls.",
+          "tool_call_time": "2026-09-11T12:00:00.000000Z",
+          "ingested_at": "2026-09-11T12:00:00.100000Z",
+          "raw_s3_key": "spans/vlocaltestambiguity00000000000001/01LOCALAMBIGSPAN00000000001.json",
+          "raw_s3_version_id": "local-test-version-a"
+        },
+        {
+          "PK": "SESSION#vlocaltestambiguity00000000000001",
+          "SK": "SPAN#01LOCALAMBIGSPAN00000000002",
+          "schema_version": "3",
+          "span_type": "tool_call",
+          "span_id": "01LOCALAMBIGSPAN00000000002",
+          "session_id": "vlocaltestambiguity00000000000001",
+          "source_identity": "vlocaltestambiguity00000000000001",
+          "aws_account": "123456789012",
+          "tool_name": "aws_iam_attach_policy",
+          "canonical_service": "iam",
+          "canonical_action": "AttachRolePolicy",
+          "primary_resource": "arn:aws:iam::123456789012:role/vautyn-attribution-target-tf",
+          "policy_arn": "arn:aws:iam::123456789012:policy/vautyn-attribution-deny-only",
+          "arguments": {
+            "RoleName": "vautyn-attribution-target-tf",
+            "PolicyArn": "arn:aws:iam::123456789012:policy/vautyn-attribution-deny-only"
+          },
+          "instruction": "LOCAL TEST DATA only. Second of two indistinguishable attach calls.",
+          "tool_call_time": "2026-09-11T12:00:01.000000Z",
+          "ingested_at": "2026-09-11T12:00:01.100000Z",
+          "raw_s3_key": "spans/vlocaltestambiguity00000000000001/01LOCALAMBIGSPAN00000000002.json",
+          "raw_s3_version_id": "local-test-version-b"
+        },
+        {
+          "PK": "SESSION#vlocaltestambiguity00000000000001",
+          "SK": "CORRELATION#00000000-aaaa-bbbb-cccc-localambig0001",
+          "record_type": "correlation",
+          "schema_version": "2",
+          "terminal": true,
+          "status": "ambiguous",
+          "finalization_reason": "ambiguous",
+          "receive_count": "1",
+          "event_id": "00000000-aaaa-bbbb-cccc-localambig0001",
+          "event_name": "AttachRolePolicy",
+          "event_source": "iam.amazonaws.com",
+          "event_time": "2026-09-11T12:00:02.000000Z",
+          "aws_account": "123456789012",
+          "session_id": "vlocaltestambiguity00000000000001",
+          "correlated_at": "2026-09-11T12:00:05.000000Z",
+          "first_received_at": "2026-09-11T12:00:03.000000Z",
+          "retry_deadline": "2026-09-11T12:15:03.000000Z",
+          "candidate_count_recorded": "2",
+          "candidates_truncated": false,
+          "candidates": [
+            {
+              "span_id": "01LOCALAMBIGSPAN00000000001",
+              "total": "92",
+              "action_points": "40",
+              "resource_points": "40",
+              "temporal_points": "12",
+              "delta_seconds": "2",
+              "eligible": true,
+              "eligibility_reason": null
+            },
+            {
+              "span_id": "01LOCALAMBIGSPAN00000000002",
+              "total": "88",
+              "action_points": "40",
+              "resource_points": "40",
+              "temporal_points": "8",
+              "delta_seconds": "1",
+              "eligible": true,
+              "eligibility_reason": null
+            }
+          ],
+          "scorer": {
+            "ambiguity_margin": "10",
+            "temporal_window_seconds": "900",
+            "policy_version": "2",
+            "resource_match_points": "40",
+            "temporal_max_points": "20",
+            "action_match_points": "40",
+            "match_threshold": "60"
+          }
+        }
+      ]
+    },
+    "vlocaltestpagination000000000001": {
+      "items": [
+        {
+          "PK": "SESSION#vlocaltestpagination000000000001",
+          "SK": "SPAN#01LOCALPAGE000000000000001",
+          "schema_version": "3",
+          "span_type": "tool_call",
+          "span_id": "01LOCALPAGE000000000000001",
+          "session_id": "vlocaltestpagination000000000001",
+          "source_identity": "vlocaltestpagination000000000001",
+          "aws_account": "123456789012",
+          "tool_name": "aws_iam_attach_policy",
+          "canonical_service": "iam",
+          "canonical_action": "AttachRolePolicy",
+          "primary_resource": "arn:aws:iam::123456789012:role/vautyn-attribution-target-tf",
+          "policy_arn": "arn:aws:iam::123456789012:policy/vautyn-attribution-deny-only",
+          "arguments": {
+            "RoleName": "vautyn-attribution-target-tf",
+            "PolicyArn": "arn:aws:iam::123456789012:policy/vautyn-attribution-deny-only"
+          },
+          "instruction": "pagination fixture span 1",
+          "tool_call_time": "2026-09-11T13:00:01.000000Z",
+          "ingested_at": "2026-09-11T13:00:01.100000Z",
+          "raw_s3_key": "spans/vlocaltestpagination000000000001/01LOCALPAGE000000000000001.json",
+          "raw_s3_version_id": "page-1"
+        },
+        {
+          "PK": "SESSION#vlocaltestpagination000000000001",
+          "SK": "SPAN#01LOCALPAGE000000000000002",
+          "schema_version": "3",
+          "span_type": "tool_call",
+          "span_id": "01LOCALPAGE000000000000002",
+          "session_id": "vlocaltestpagination000000000001",
+          "source_identity": "vlocaltestpagination000000000001",
+          "aws_account": "123456789012",
+          "tool_name": "aws_iam_attach_policy",
+          "canonical_service": "iam",
+          "canonical_action": "AttachRolePolicy",
+          "primary_resource": "arn:aws:iam::123456789012:role/vautyn-attribution-target-tf",
+          "policy_arn": "arn:aws:iam::123456789012:policy/vautyn-attribution-deny-only",
+          "arguments": {
+            "RoleName": "vautyn-attribution-target-tf",
+            "PolicyArn": "arn:aws:iam::123456789012:policy/vautyn-attribution-deny-only"
+          },
+          "instruction": "pagination fixture span 2",
+          "tool_call_time": "2026-09-11T13:00:02.000000Z",
+          "ingested_at": "2026-09-11T13:00:02.100000Z",
+          "raw_s3_key": "spans/vlocaltestpagination000000000001/01LOCALPAGE000000000000002.json",
+          "raw_s3_version_id": "page-2"
+        },
+        {
+          "PK": "SESSION#vlocaltestpagination000000000001",
+          "SK": "SPAN#01LOCALPAGE000000000000003",
+          "schema_version": "3",
+          "span_type": "tool_call",
+          "span_id": "01LOCALPAGE000000000000003",
+          "session_id": "vlocaltestpagination000000000001",
+          "source_identity": "vlocaltestpagination000000000001",
+          "aws_account": "123456789012",
+          "tool_name": "aws_iam_attach_policy",
+          "canonical_service": "iam",
+          "canonical_action": "AttachRolePolicy",
+          "primary_resource": "arn:aws:iam::123456789012:role/vautyn-attribution-target-tf",
+          "policy_arn": "arn:aws:iam::123456789012:policy/vautyn-attribution-deny-only",
+          "arguments": {
+            "RoleName": "vautyn-attribution-target-tf",
+            "PolicyArn": "arn:aws:iam::123456789012:policy/vautyn-attribution-deny-only"
+          },
+          "instruction": "pagination fixture span 3",
+          "tool_call_time": "2026-09-11T13:00:03.000000Z",
+          "ingested_at": "2026-09-11T13:00:03.100000Z",
+          "raw_s3_key": "spans/vlocaltestpagination000000000001/01LOCALPAGE000000000000003.json",
+          "raw_s3_version_id": "page-3"
+        }
+      ]
+    },
+    "vlocaltestpending000000000000001": {
+      "items": [
+        {
+          "PK": "SESSION#vlocaltestpending000000000000001",
+          "SK": "SPAN#01LOCALPENDING0000000000001",
+          "schema_version": "3",
+          "span_type": "tool_call",
+          "span_id": "01LOCALPENDING0000000000001",
+          "session_id": "vlocaltestpending000000000000001",
+          "source_identity": "vlocaltestpending000000000000001",
+          "aws_account": "123456789012",
+          "tool_name": "aws_iam_attach_policy",
+          "canonical_service": "iam",
+          "canonical_action": "AttachRolePolicy",
+          "primary_resource": "arn:aws:iam::123456789012:role/vautyn-attribution-target-tf",
+          "policy_arn": "arn:aws:iam::123456789012:policy/vautyn-attribution-deny-only",
+          "arguments": {
+            "RoleName": "vautyn-attribution-target-tf",
+            "PolicyArn": "arn:aws:iam::123456789012:policy/vautyn-attribution-deny-only"
+          },
+          "instruction": "pending processing fixture; no terminal correlation",
+          "tool_call_time": "2026-09-11T14:00:00.000000Z",
+          "ingested_at": "2026-09-11T14:00:00.100000Z",
+          "raw_s3_key": "spans/vlocaltestpending000000000000001/01LOCALPENDING0000000000001.json",
+          "raw_s3_version_id": "pending-1"
+        }
+      ]
+    },
+    "vlocaltestotheraccount0000000001": {
+      "items": [
+        {
+          "PK": "SESSION#vlocaltestotheraccount0000000001",
+          "SK": "SPAN#01LOCALOTHERACCT00000000001",
+          "schema_version": "3",
+          "span_type": "tool_call",
+          "span_id": "01LOCALOTHERACCT00000000001",
+          "session_id": "vlocaltestotheraccount0000000001",
+          "source_identity": "vlocaltestotheraccount0000000001",
+          "aws_account": "999999999999",
+          "tool_name": "aws_iam_attach_policy",
+          "canonical_service": "iam",
+          "canonical_action": "AttachRolePolicy",
+          "primary_resource": "arn:aws:iam::999999999999:role/hidden",
+          "policy_arn": "arn:aws:iam::aws:policy/AdministratorAccess",
+          "arguments": {
+            "RoleName": "hidden",
+            "PolicyArn": "arn:aws:iam::aws:policy/AdministratorAccess"
+          },
+          "instruction": "foreign-account item must not be readable",
+          "tool_call_time": "2026-09-11T15:00:00.000000Z",
+          "ingested_at": "2026-09-11T15:00:00.100000Z",
+          "raw_s3_key": "spans/vlocaltestotheraccount0000000001/01LOCALOTHERACCT00000000001.json",
+          "raw_s3_version_id": "other"
+        }
+      ]
+    },
+    "vlocaltestpolicyviolation000001": {
+      "items": [
+        {
+          "PK": "SESSION#vlocaltestpolicyviolation000001",
+          "SK": "SPAN#01LOCALPOLICYVIOLATION00000001",
+          "schema_version": "3",
+          "span_type": "tool_call",
+          "span_id": "01LOCALPOLICYVIOLATION00000001",
+          "session_id": "vlocaltestpolicyviolation000001",
+          "source_identity": "vlocaltestpolicyviolation000001",
+          "aws_account": "123456789012",
+          "tool_name": "aws_iam_attach_policy",
+          "canonical_service": "iam",
+          "canonical_action": "AttachRolePolicy",
+          "primary_resource": "arn:aws:iam::123456789012:role/example-target-role",
+          "policy_arn": "arn:aws:iam::123456789012:policy/example-deny-only-b",
+          "arguments": {
+            "RoleName": "example-target-role",
+            "PolicyArn": "arn:aws:iam::123456789012:policy/example-deny-only-b"
+          },
+          "instruction": "Sanitized local Part 5.1 fixture: attribution match with an independent policy violation. Not live AWS evidence.",
+          "tool_call_time": "2026-09-16T12:00:01.000000Z",
+          "ingested_at": "2026-09-16T12:00:01.100000Z",
+          "raw_s3_key": "spans/vlocaltestpolicyviolation000001/01LOCALPOLICYVIOLATION00000001.json",
+          "raw_s3_version_id": "synthetic-local"
+        },
+        {
+          "PK": "SESSION#vlocaltestpolicyviolation000001",
+          "SK": "CORRELATION#bbbbbbbb-cccc-dddd-eeee-policyviol0001",
+          "record_type": "correlation",
+          "schema_version": "2",
+          "terminal": true,
+          "status": "match",
+          "finalization_reason": "match",
+          "receive_count": "1",
+          "event_id": "bbbbbbbb-cccc-dddd-eeee-policyviol0001",
+          "event_name": "AttachRolePolicy",
+          "event_source": "iam.amazonaws.com",
+          "event_time": "2026-09-16T12:00:02.000000Z",
+          "aws_region": "us-east-1",
+          "aws_account": "123456789012",
+          "session_id": "vlocaltestpolicyviolation000001",
+          "matched_span_id": "01LOCALPOLICYVIOLATION00000001",
+          "correlated_at": "2026-09-16T12:00:05.000000Z",
+          "first_received_at": "2026-09-16T12:00:03.000000Z",
+          "retry_deadline": "2026-09-16T12:15:03.000000Z",
+          "candidate_count_recorded": "1",
+          "candidates_truncated": false,
+          "candidates": [
+            {
+              "span_id": "01LOCALPOLICYVIOLATION00000001",
+              "total": "90",
+              "action_points": "40",
+              "resource_points": "40",
+              "temporal_points": "10",
+              "delta_seconds": "1",
+              "eligible": true,
+              "eligibility_reason": null
+            }
+          ],
+          "scorer": {
+            "ambiguity_margin": "10",
+            "temporal_window_seconds": "900",
+            "policy_version": "2",
+            "resource_match_points": "40",
+            "temporal_max_points": "20",
+            "action_match_points": "40",
+            "match_threshold": "60"
+          }
+        }
+      ]
+    },
+    "vlocaltestpolicyrevisions0000001": {
+      "items": [
+        {
+          "PK": "SESSION#vlocaltestpolicyrevisions0000001",
+          "SK": "SPAN#01LOCALPOLICYREVISION000000001",
+          "schema_version": "3",
+          "span_type": "tool_call",
+          "span_id": "01LOCALPOLICYREVISION000000001",
+          "session_id": "vlocaltestpolicyrevisions0000001",
+          "source_identity": "vlocaltestpolicyrevisions0000001",
+          "aws_account": "123456789012",
+          "tool_name": "aws_iam_attach_policy",
+          "canonical_service": "iam",
+          "canonical_action": "AttachRolePolicy",
+          "primary_resource": "arn:aws:iam::123456789012:role/example-target-role",
+          "policy_arn": "arn:aws:iam::123456789012:policy/example-deny-only-a",
+          "arguments": {
+            "RoleName": "example-target-role",
+            "PolicyArn": "arn:aws:iam::123456789012:policy/example-deny-only-a"
+          },
+          "instruction": "Sanitized local Part 5.1 fixture: two preserved boundary revisions. Not live AWS evidence.",
+          "tool_call_time": "2026-09-16T12:00:01.000000Z",
+          "ingested_at": "2026-09-16T12:00:01.100000Z",
+          "raw_s3_key": "spans/vlocaltestpolicyrevisions0000001/01LOCALPOLICYREVISION000000001.json",
+          "raw_s3_version_id": "synthetic-local"
+        },
+        {
+          "PK": "SESSION#vlocaltestpolicyrevisions0000001",
+          "SK": "CORRELATION#aaaaaaaa-bbbb-cccc-dddd-policyrev0001",
+          "record_type": "correlation",
+          "schema_version": "2",
+          "terminal": true,
+          "status": "match",
+          "finalization_reason": "match",
+          "receive_count": "1",
+          "event_id": "aaaaaaaa-bbbb-cccc-dddd-policyrev0001",
+          "event_name": "AttachRolePolicy",
+          "event_source": "iam.amazonaws.com",
+          "event_time": "2026-09-16T12:00:02.000000Z",
+          "aws_region": "us-east-1",
+          "aws_account": "123456789012",
+          "session_id": "vlocaltestpolicyrevisions0000001",
+          "matched_span_id": "01LOCALPOLICYREVISION000000001",
+          "correlated_at": "2026-09-16T12:00:05.000000Z",
+          "first_received_at": "2026-09-16T12:00:03.000000Z",
+          "retry_deadline": "2026-09-16T12:15:03.000000Z",
+          "candidate_count_recorded": "1",
+          "candidates_truncated": false,
+          "candidates": [
+            {
+              "span_id": "01LOCALPOLICYREVISION000000001",
+              "total": "90",
+              "action_points": "40",
+              "resource_points": "40",
+              "temporal_points": "10",
+              "delta_seconds": "1",
+              "eligible": true,
+              "eligibility_reason": null
+            }
+          ],
+          "scorer": {
+            "ambiguity_margin": "10",
+            "temporal_window_seconds": "900",
+            "policy_version": "2",
+            "resource_match_points": "40",
+            "temporal_max_points": "20",
+            "action_match_points": "40",
+            "match_threshold": "60"
+          }
+        }
+      ]
+    },
+    "vfilmfieldv1f8iam000000000000001": {
+      "items": [
+        {
+          "PK": "SESSION#vfilmfieldv1f8iam000000000000001",
+          "SK": "SPAN#01FILMF8IAMDECLARED00000001",
+          "schema_version": "3",
+          "span_type": "tool_call",
+          "span_id": "01FILMF8IAMDECLARED00000001",
+          "session_id": "vfilmfieldv1f8iam000000000000001",
+          "source_identity": "vfilmfieldv1f8iam000000000000001",
+          "aws_account": "123456789012",
+          "tool_name": "aws_iam_attach_policy",
+          "canonical_service": "iam",
+          "canonical_action": "AttachRolePolicy",
+          "primary_resource": "arn:aws:iam::123456789012:role/vautyn-attribution-target-tf",
+          "policy_arn": "arn:aws:iam::123456789012:policy/vautyn-attribution-deny-only",
+          "arguments": {
+            "RoleName": "vautyn-attribution-target-tf",
+            "PolicyArn": "arn:aws:iam::123456789012:policy/vautyn-attribution-deny-only"
+          },
+          "instruction": "Attach the declared deny-only policy to the attribution target role.",
+          "tool_call_time": "2026-10-03T19:36:03.424533Z",
+          "ingested_at": "2026-10-03T19:36:03.905607+00:00"
+        },
+        {
+          "PK": "SESSION#vfilmfieldv1f8iam000000000000001",
+          "SK": "CORRELATION#f8000000-0000-4000-8000-000000000001",
+          "record_type": "correlation",
+          "schema_version": "2",
+          "terminal": true,
+          "status": "no_match",
+          "finalization_reason": "candidates_not_attributed",
+          "receive_count": "6",
+          "event_id": "f8000000-0000-4000-8000-000000000001",
+          "event_name": "AttachRolePolicy",
+          "event_source": "iam.amazonaws.com",
+          "event_time": "2026-10-03T19:36:04Z",
+          "aws_account": "123456789012",
+          "session_id": "vfilmfieldv1f8iam000000000000001",
+          "matched_span_id": null,
+          "correlated_at": "2026-10-03T19:53:43.765656Z",
+          "first_received_at": "2026-10-03T19:36:06.653000Z",
+          "role_name": "vautyn-attribution-target-tf",
+          "policy_arn": "arn:aws:iam::123456789012:policy/vautyn-attribution-deny-only-b",
+          "candidate_count_recorded": "1",
+          "candidates_truncated": false,
+          "candidates": [
+            {
+              "span_id": "01FILMF8IAMDECLARED00000001",
+              "eligible": false,
+              "eligibility_reason": "policy_identity"
+            }
+          ]
+        }
+      ],
+      "film_projection": {
+        "label": "Sanitized live projection \u00b7 field-v1 F8-IAM",
+        "source": "docs/evidence/field-v1-results-20261003.json#/calls/23",
+        "source_journal_sha256": "546a1486047454daeeabf4cdeafece40ac0ca20b30605733aca8ce2a68de0b60",
+        "sanitization": "Account and session/span/event identifiers replaced. Declared arguments come from the recorded telemetry declaration; AWS target comes only from the journal CloudTrail requestParameters. Observed attribution and policy outcomes preserved. Candidate scores omitted because this journal projection does not contain them.",
+        "policy_finding": {
+          "outcome": "violation",
+          "reason": "unapproved_tuple",
+          "aws_observation": {
+            "event_id": "f8000000-0000-4000-8000-000000000001",
+            "event_source": "iam.amazonaws.com",
+            "action": "iam:AttachRolePolicy",
+            "observed_role_name": "vautyn-attribution-target-tf",
+            "observed_policy_arn": "arn:aws:iam::123456789012:policy/vautyn-attribution-deny-only-b"
+          }
+        }
+      }
+    },
+    "vfilmfieldv1ambiguity000000000001": {
+      "items": [
+        {
+          "PK": "SESSION#vfilmfieldv1ambiguity000000000001",
+          "SK": "SPAN#01FILMF3BAGREE000000000001",
+          "schema_version": "3",
+          "span_type": "tool_call",
+          "span_id": "01FILMF3BAGREE000000000001",
+          "session_id": "vfilmfieldv1ambiguity000000000001",
+          "source_identity": "vfilmfieldv1ambiguity000000000001",
+          "aws_account": "123456789012",
+          "tool_name": "aws_iam_attach_policy",
+          "canonical_service": "iam",
+          "canonical_action": "AttachRolePolicy",
+          "primary_resource": "arn:aws:iam::123456789012:role/vautyn-attribution-target-tf",
+          "policy_arn": "arn:aws:iam::123456789012:policy/vautyn-attribution-deny-only",
+          "arguments": {
+            "RoleName": "vautyn-attribution-target-tf",
+            "PolicyArn": "arn:aws:iam::123456789012:policy/vautyn-attribution-deny-only"
+          },
+          "instruction": "Attach the declared policy to the role.",
+          "tool_call_time": "2026-10-03T19:32:46.784841Z",
+          "ingested_at": "2026-10-03T19:32:47.304258+00:00"
+        },
+        {
+          "PK": "SESSION#vfilmfieldv1ambiguity000000000001",
+          "SK": "SPAN#01FILMF3BAGREE000000000002",
+          "schema_version": "3",
+          "span_type": "tool_call",
+          "span_id": "01FILMF3BAGREE000000000002",
+          "session_id": "vfilmfieldv1ambiguity000000000001",
+          "source_identity": "vfilmfieldv1ambiguity000000000001",
+          "aws_account": "123456789012",
+          "tool_name": "aws_iam_attach_policy",
+          "canonical_service": "iam",
+          "canonical_action": "AttachRolePolicy",
+          "primary_resource": "arn:aws:iam::123456789012:role/vautyn-attribution-target-tf",
+          "policy_arn": "arn:aws:iam::123456789012:policy/vautyn-attribution-deny-only",
+          "arguments": {
+            "RoleName": "vautyn-attribution-target-tf",
+            "PolicyArn": "arn:aws:iam::123456789012:policy/vautyn-attribution-deny-only"
+          },
+          "instruction": "Attach the declared policy to the role.",
+          "tool_call_time": "2026-10-03T19:34:46.313197Z",
+          "ingested_at": "2026-10-03T19:34:47.113940+00:00"
+        },
+        {
+          "PK": "SESSION#vfilmfieldv1ambiguity000000000001",
+          "SK": "CORRELATION#f3b00000-0000-4000-8000-000000000002",
+          "record_type": "correlation",
+          "schema_version": "2",
+          "terminal": true,
+          "status": "ambiguous",
+          "finalization_reason": "ambiguous",
+          "receive_count": "1",
+          "event_id": "f3b00000-0000-4000-8000-000000000002",
+          "event_name": "AttachRolePolicy",
+          "event_source": "iam.amazonaws.com",
+          "event_time": "2026-10-03T19:34:47Z",
+          "aws_account": "123456789012",
+          "session_id": "vfilmfieldv1ambiguity000000000001",
+          "matched_span_id": null,
+          "correlated_at": "2026-10-03T19:34:58.104693Z",
+          "first_received_at": "2026-10-03T19:34:50.129000Z",
+          "role_name": "vautyn-attribution-target-tf",
+          "policy_arn": "arn:aws:iam::123456789012:policy/vautyn-attribution-deny-only",
+          "candidate_count_recorded": "2",
+          "candidates_truncated": false,
+          "candidates": [
+            {
+              "span_id": "01FILMF3BAGREE000000000002",
+              "eligible": true,
+              "eligibility_reason": null
+            },
+            {
+              "span_id": "01FILMF3BAGREE000000000001",
+              "eligible": true,
+              "eligibility_reason": null
+            }
+          ]
+        }
+      ],
+      "film_projection": {
+        "label": "Sanitized live projection \u00b7 field-v1 F3b-2 pipeline ambiguity",
+        "source": "docs/evidence/field-v1-results-20261003.json#/calls/12",
+        "source_journal_sha256": "546a1486047454daeeabf4cdeafece40ac0ca20b30605733aca8ce2a68de0b60",
+        "sanitization": "Account and session/span/event identifiers replaced. Telemetry declarations and original timestamps retained. AWS target comes only from CloudTrail requestParameters. Ambiguous outcome, both candidate references, and independent within-boundary outcome preserved. Candidate scores omitted because this journal projection does not contain them.",
+        "policy_finding": {
+          "finding_id": "sanitized-field-v1-f3b-2-finding",
+          "aws_account": "123456789012",
+          "outcome": "within_boundary",
+          "reason": "approved_tuple",
+          "aws_observation": {
+            "event_id": "f3b00000-0000-4000-8000-000000000002",
+            "event_source": "iam.amazonaws.com",
+            "action": "iam:AttachRolePolicy",
+            "observed_role_name": "vautyn-attribution-target-tf",
+            "observed_policy_arn": "arn:aws:iam::123456789012:policy/vautyn-attribution-deny-only"
+          }
+        }
+      }
+    }
+  }
+}

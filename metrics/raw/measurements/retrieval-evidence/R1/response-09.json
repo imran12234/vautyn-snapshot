@@ -1,0 +1,19 @@
+{
+  "id": "doc-55d2e6a9",
+  "kind": "span",
+  "session": "v042fef07ee0951159b6952e2",
+  "time": "2026-01-10T11:48:40.000000Z",
+  "body": {
+    "session_id": "v042fef07ee0951159b6952e2",
+    "span_id": "01000000000000000000000072",
+    "aws_account": "123456789012",
+    "canonical_service": "iam",
+    "canonical_action": "AttachRolePolicy",
+    "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target",
+    "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-b",
+    "normalizer_version": 2,
+    "tool_call_time": "2026-01-10T11:48:40.000000Z",
+    "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+    "tool_executed": false
+  }
+}

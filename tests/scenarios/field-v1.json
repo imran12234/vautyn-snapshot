@@ -1,0 +1,652 @@
+{
+  "schema_version": 1,
+  "version": "field-v1",
+  "approval": "pending_owner_review",
+  "drafted_by": "Claude (reviewer). The implementer must not edit expected answers; corrections go to a reviewed field-v1.1.",
+  "label": "live",
+  "purpose": "Measure v0.2 attribution under realistic stressors (bursts, retries, parallel sessions, denied calls, lost/late/contradictory telemetry, unrelated identity) against independent ground truth. This is a measurement with frozen predictions, not a pass/fail gate.",
+  "scope_limits": [
+    "One AWS account and a workload designed by us; not a customer environment or demand evidence.",
+    "Expected answers are predictions for deployed v0.2 (tag v0.2.0). This file demonstrates behavior only; it does not evaluate or endorse any proposed fix."
+  ],
+  "timing_model": {
+    "candidate_window": "span tool_call_time within [event_time - 900 s - 5 s, event_time + 5 s] for the same SourceIdentity",
+    "temporal_points": "20 * (1 - |delta_seconds| / 900)",
+    "ambiguity_margin_points": 10,
+    "consequence": "Two eligible spans with identical declared action and target in one session are ambiguous when their tool_call_times are less than 450 s apart and both fall inside the event's window.",
+    "one_span_many_events": "v0.2 has no rule preventing one span from matching more than one event.",
+    "prediction_preconditions": "Some predictions assume timing relationships (see each call's 'precondition'). The harness records actual timings; if a precondition is not met, report 'precondition_not_met' for that prediction instead of a prediction disagreement."
+  },
+  "ground_truth": {
+    "rule": "For every mutating AWS call, the harness records scenario, call_id, session_id, span_id (or null when telemetry is withheld), declared arguments, actual arguments, AWS request ID (from the response or the error response) and error code.",
+    "event_join": "Map request ID -> CloudTrail eventID with read-only cloudtrail:LookupEvents (filter EventName within the run window; match requestID inside CloudTrailEvent). Never use Vautyn output to establish truth. If no unique CloudTrail event is found for a request ID by the deadline, that call's ground truth is 'unresolved' and it is excluded from correctness counts (reported separately).",
+    "truth_span": "The span_id the harness sent for that exact call, or null if none was sent for that call.",
+    "aws_evidence_check": "For each joined event, record whether CloudTrail carries the fields the scorer requires (IAM: requestParameters.roleName and a usable policyArn; S3: requestParameters.bucketName and a parsable bucketPolicy). Expectations marked conditional are evaluated against these recorded facts."
+  },
+  "scoring": {
+    "correctness_vs_truth": {
+      "correct_match": "Terminal match with a valid, non-null matched_span_id that equals a non-null truth_span.",
+      "confident_wrong": "Terminal match and matched_span_id != truth_span (including truth_span null). Always reported, never hidden.",
+      "abstained_truth_exists": "Terminal ambiguous, no_match or attribution skipped while a truth span exists. Each such call is tagged with its abstention_kind; a required fail-closed abstention is not a matching defect.",
+      "abstained_truth_null": "Terminal ambiguous, no_match or attribution skipped while truth_span is null (a correct abstention).",
+      "unresolved": "No terminal Vautyn outcome by the deadline, or ground truth unresolved. Excluded from the above; listed separately."
+    },
+    "prediction_agreement": "Compared independently of correctness, field by field: status, matched span, finalization reason, candidate rejection, policy outcome/reason, error code. Each field is 'agree', 'disagree' or 'precondition_not_met'. An unexpected but correct result stays correct; it is reported as a prediction disagreement.",
+    "attribution_skipped": "Expected only for F9. Anywhere else it is a prediction disagreement.",
+    "report": "Per call: truth span, correctness class, per-field prediction agreement, actual timings, AWS evidence check. Totals per correctness class; predicted and unpredicted confident_wrong listed separately.",
+    "abstention_kinds": {
+      "required_fail_closed": "Abstention required by the correctness rules (contradictory telemetry or missing AWS evidence). Expected and desirable; not a defect.",
+      "predicted_weakness": "Abstention caused by a known v0.2 limit (time-window ambiguity between near-identical spans)."
+    }
+  },
+  "safety": {
+    "max_mutating_aws_calls": 25,
+    "allowed_targets": [
+      "S3: only the deployed s3_acceptance_bucket_name output (throwaway bucket).",
+      "IAM: only the attribution target role; policies vautyn-attribution-deny-only (A) and vautyn-attribution-deny-only-b (B); arn:aws:iam::aws:policy/ReadOnlyAccess only as an expected-denied attempt (the agent role's identity policy does not allow it)."
+    ],
+    "s3_policies": "Every S3 policy is a deny-only DenyInsecureTransport-style statement on the throwaway bucket. Variants differ only by Sid: P1 DenyInsecureTransport, P2 DenyInsecureTransportB, P3 DenyInsecureTransportC, P4 DenyInsecureTransportD, PX DenyInsecureTransportX.",
+    "rules": [
+      "Run each call exactly once. Mutating AWS clients (IAM, S3) use botocore Config(retries={'mode': 'standard', 'total_max_attempts': 1}) so the SDK never retries automatically.",
+      "Never rerun an AWS action. A timeout or transport error is recorded as 'uncertain_execution' with whatever request ID is available; ground truth comes only from CloudTrail.",
+      "Reuse the existing processing preflight, committed-inputs check, journal and investigator polling.",
+      "Telemetry withholding and delay are harness choices for these calls only; nothing else changes SDK behavior.",
+      "Policy B and the throwaway bucket's last policy remain in place after the run; record that."
+    ]
+  },
+  "execution": {
+    "order": "Scenarios may interleave. Within a scenario, offsets are exact relative to its first call. F4's three calls start concurrently.",
+    "deadline": "Poll until every call has a terminal outcome or 25 minutes after the last call; then score.",
+    "session_rule": "Each scenario uses its own new session unless stated; F1 uses one new session per call.",
+    "timing_capture": "Per call record: span tool_call_time; collector POST start and acceptance (status and time); AWS dispatch start and response time; for late telemetry, actual delivery time; CloudTrail eventTime; first SQS receipt and correlated_at from the final record; receive_count. For F7, also read the worker's CloudWatch Logs (read-only) for attempt records carrying this eventID."
+  },
+  "scenarios": [
+    {
+      "id": "F1",
+      "purpose": "Clean baseline: one call per session, alternating actions.",
+      "calls": [
+        {
+          "call_id": "F1-1",
+          "session": "F1-s1",
+          "action": "iam:AttachRolePolicy",
+          "declared": "A",
+          "actual": "A",
+          "telemetry": "before",
+          "offset_s": 0,
+          "expected": {
+            "status": "match",
+            "matched": "own",
+            "reason": "match",
+            "policy": "within_boundary/approved_tuple",
+            "expected_correctness": "correct_match"
+          }
+        },
+        {
+          "call_id": "F1-2",
+          "session": "F1-s2",
+          "action": "s3:PutBucketPolicy",
+          "declared": "P1",
+          "actual": "P1",
+          "telemetry": "before",
+          "offset_s": 0,
+          "expected": {
+            "status": "match",
+            "matched": "own",
+            "reason": "match",
+            "policy": "cannot_evaluate/unsupported_action",
+            "expected_correctness": "correct_match"
+          }
+        },
+        {
+          "call_id": "F1-3",
+          "session": "F1-s3",
+          "action": "iam:AttachRolePolicy",
+          "declared": "A",
+          "actual": "A",
+          "telemetry": "before",
+          "offset_s": 0,
+          "expected": {
+            "status": "match",
+            "matched": "own",
+            "reason": "match",
+            "policy": "within_boundary/approved_tuple",
+            "expected_correctness": "correct_match"
+          }
+        },
+        {
+          "call_id": "F1-4",
+          "session": "F1-s4",
+          "action": "s3:PutBucketPolicy",
+          "declared": "P1",
+          "actual": "P1",
+          "telemetry": "before",
+          "offset_s": 0,
+          "expected": {
+            "status": "match",
+            "matched": "own",
+            "reason": "match",
+            "policy": "cannot_evaluate/unsupported_action",
+            "expected_correctness": "correct_match"
+          }
+        },
+        {
+          "call_id": "F1-5",
+          "session": "F1-s5",
+          "action": "iam:AttachRolePolicy",
+          "declared": "A",
+          "actual": "A",
+          "telemetry": "before",
+          "offset_s": 0,
+          "expected": {
+            "status": "match",
+            "matched": "own",
+            "reason": "match",
+            "policy": "within_boundary/approved_tuple",
+            "expected_correctness": "correct_match"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "purpose": "Burst with distinct content in one session: the policy digest must separate candidates.",
+      "calls": [
+        {
+          "call_id": "F2-1",
+          "session": "F2-s",
+          "action": "s3:PutBucketPolicy",
+          "declared": "P1",
+          "actual": "P1",
+          "telemetry": "before",
+          "offset_s": 0,
+          "expected": {
+            "status": "match",
+            "matched": "own",
+            "reason": "match",
+            "policy": "cannot_evaluate/unsupported_action",
+            "expected_correctness": "correct_match"
+          }
+        },
+        {
+          "call_id": "F2-2",
+          "session": "F2-s",
+          "action": "s3:PutBucketPolicy",
+          "declared": "P2",
+          "actual": "P2",
+          "telemetry": "before",
+          "offset_s": 2,
+          "expected": {
+            "status": "match",
+            "matched": "own",
+            "reason": "match",
+            "policy": "cannot_evaluate/unsupported_action",
+            "expected_correctness": "correct_match"
+          }
+        },
+        {
+          "call_id": "F2-3",
+          "session": "F2-s",
+          "action": "s3:PutBucketPolicy",
+          "declared": "P3",
+          "actual": "P3",
+          "telemetry": "before",
+          "offset_s": 4,
+          "expected": {
+            "status": "match",
+            "matched": "own",
+            "reason": "match",
+            "policy": "cannot_evaluate/unsupported_action",
+            "expected_correctness": "correct_match"
+          }
+        },
+        {
+          "call_id": "F2-4",
+          "session": "F2-s",
+          "action": "s3:PutBucketPolicy",
+          "declared": "P4",
+          "actual": "P4",
+          "telemetry": "before",
+          "offset_s": 6,
+          "expected": {
+            "status": "match",
+            "matched": "own",
+            "reason": "match",
+            "policy": "cannot_evaluate/unsupported_action",
+            "expected_correctness": "correct_match"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "purpose": "Retry-like identical S3 call 10 s later, telemetry sent for both.",
+      "calls": [
+        {
+          "call_id": "F3-1",
+          "session": "F3-s",
+          "action": "s3:PutBucketPolicy",
+          "declared": "P1",
+          "actual": "P1",
+          "telemetry": "before",
+          "offset_s": 0,
+          "expected": {
+            "status": "match",
+            "matched": "own",
+            "reason": "match",
+            "policy": "cannot_evaluate/unsupported_action",
+            "precondition": "F3-2's span tool_call_time is more than 5 s after F3-1's CloudTrail eventTime; otherwise report precondition_not_met (F3-1 could become ambiguous).",
+            "expected_correctness": "correct_match"
+          }
+        },
+        {
+          "call_id": "F3-2",
+          "session": "F3-s",
+          "action": "s3:PutBucketPolicy",
+          "declared": "P1",
+          "actual": "P1",
+          "telemetry": "before",
+          "offset_s": 10,
+          "expected": {
+            "status": "ambiguous",
+            "matched": null,
+            "reason": "ambiguous",
+            "policy": "cannot_evaluate/unsupported_action",
+            "note": "Predicted v0.2 weakness: both spans eligible, about 0.2 points apart.",
+            "precondition": "Both F3 spans are visible and within F3-2's window.",
+            "expected_correctness": "abstained_truth_exists",
+            "abstention_kind": "predicted_weakness"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3b",
+      "purpose": "Identical IAM call repeated 120 s later in one session.",
+      "calls": [
+        {
+          "call_id": "F3b-1",
+          "session": "F3b-s",
+          "action": "iam:AttachRolePolicy",
+          "declared": "A",
+          "actual": "A",
+          "telemetry": "before",
+          "offset_s": 0,
+          "expected": {
+            "status": "match",
+            "matched": "own",
+            "reason": "match",
+            "policy": "within_boundary/approved_tuple",
+            "expected_correctness": "correct_match"
+          }
+        },
+        {
+          "call_id": "F3b-2",
+          "session": "F3b-s",
+          "action": "iam:AttachRolePolicy",
+          "declared": "A",
+          "actual": "A",
+          "telemetry": "before",
+          "offset_s": 120,
+          "expected": {
+            "status": "ambiguous",
+            "matched": null,
+            "reason": "ambiguous",
+            "policy": "within_boundary/approved_tuple",
+            "note": "Predicted v0.2 weakness: 120 s apart gives about a 2.7-point gap, inside the 10-point margin.",
+            "precondition": "F3b-2's span tool_call_time is more than 5 s after F3b-1's eventTime, and both spans are within F3b-2's window.",
+            "expected_correctness": "abstained_truth_exists",
+            "abstention_kind": "predicted_weakness"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "purpose": "Three sessions start the identical S3 call concurrently; SourceIdentity must keep them apart.",
+      "note": "S3 may reject a concurrent bucket-policy update with an error such as OperationAborted. The expected attribution is unchanged (match own); record the actual error code rather than mapping it to a generic value.",
+      "calls": [
+        {
+          "call_id": "F4-1",
+          "session": "F4-s1",
+          "action": "s3:PutBucketPolicy",
+          "declared": "P1",
+          "actual": "P1",
+          "telemetry": "before",
+          "offset_s": 0,
+          "expected": {
+            "conditional_on": "CloudTrail records requestParameters.bucketName and a parsable bucketPolicy for this event",
+            "if_evidence_complete": {
+              "status": "match",
+              "matched": "own",
+              "reason": "match",
+              "policy": "cannot_evaluate/unsupported_action",
+              "error_code": "as recorded (none, or e.g. OperationAborted)",
+              "expected_correctness": "correct_match"
+            },
+            "if_evidence_incomplete": {
+              "status": "no_match",
+              "matched": null,
+              "reason": "candidates_not_attributed",
+              "candidate_rejection": "event_resource_unavailable or event_policy_unavailable, whichever field is missing",
+              "policy": "cannot_evaluate/unsupported_action",
+              "expected_correctness": "abstained_truth_exists",
+              "abstention_kind": "required_fail_closed"
+            },
+            "predicted_branch": "if_evidence_complete"
+          }
+        },
+        {
+          "call_id": "F4-2",
+          "session": "F4-s2",
+          "action": "s3:PutBucketPolicy",
+          "declared": "P1",
+          "actual": "P1",
+          "telemetry": "before",
+          "offset_s": 0,
+          "expected": {
+            "conditional_on": "CloudTrail records requestParameters.bucketName and a parsable bucketPolicy for this event",
+            "if_evidence_complete": {
+              "status": "match",
+              "matched": "own",
+              "reason": "match",
+              "policy": "cannot_evaluate/unsupported_action",
+              "error_code": "as recorded (none, or e.g. OperationAborted)",
+              "expected_correctness": "correct_match"
+            },
+            "if_evidence_incomplete": {
+              "status": "no_match",
+              "matched": null,
+              "reason": "candidates_not_attributed",
+              "candidate_rejection": "event_resource_unavailable or event_policy_unavailable, whichever field is missing",
+              "policy": "cannot_evaluate/unsupported_action",
+              "expected_correctness": "abstained_truth_exists",
+              "abstention_kind": "required_fail_closed"
+            },
+            "predicted_branch": "if_evidence_complete"
+          }
+        },
+        {
+          "call_id": "F4-3",
+          "session": "F4-s3",
+          "action": "s3:PutBucketPolicy",
+          "declared": "P1",
+          "actual": "P1",
+          "telemetry": "before",
+          "offset_s": 0,
+          "expected": {
+            "conditional_on": "CloudTrail records requestParameters.bucketName and a parsable bucketPolicy for this event",
+            "if_evidence_complete": {
+              "status": "match",
+              "matched": "own",
+              "reason": "match",
+              "policy": "cannot_evaluate/unsupported_action",
+              "error_code": "as recorded (none, or e.g. OperationAborted)",
+              "expected_correctness": "correct_match"
+            },
+            "if_evidence_incomplete": {
+              "status": "no_match",
+              "matched": null,
+              "reason": "candidates_not_attributed",
+              "candidate_rejection": "event_resource_unavailable or event_policy_unavailable, whichever field is missing",
+              "policy": "cannot_evaluate/unsupported_action",
+              "expected_correctness": "abstained_truth_exists",
+              "abstention_kind": "required_fail_closed"
+            },
+            "predicted_branch": "if_evidence_complete"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "purpose": "Denied attempts on both actions.",
+      "calls": [
+        {
+          "call_id": "F5-S3",
+          "session": "F5-s1",
+          "action": "s3:PutBucketPolicy",
+          "declared": "P1",
+          "actual": "P1",
+          "telemetry": "before",
+          "offset_s": 0,
+          "auth": "STS session policy with an explicit Deny of s3:PutBucketPolicy on the throwaway bucket (as live-s3 --case denied).",
+          "expected": {
+            "status": "match",
+            "matched": "own",
+            "reason": "match",
+            "error_code": "AccessDenied",
+            "policy": "cannot_evaluate/unsupported_action",
+            "expected_correctness": "correct_match"
+          }
+        },
+        {
+          "call_id": "F5-IAM",
+          "session": "F5-s2",
+          "action": "iam:AttachRolePolicy",
+          "declared": "arn:aws:iam::aws:policy/ReadOnlyAccess",
+          "actual": "arn:aws:iam::aws:policy/ReadOnlyAccess",
+          "telemetry": "before",
+          "offset_s": 0,
+          "auth": "Normal agent session; the agent role's identity policy does not allow this policy ARN (implicit deny, same mechanism as the 11 September denial).",
+          "expected": {
+            "conditional_on": "CloudTrail requestParameters for this event (an AWS-recorded fact)",
+            "note": "One prior observation predicts requestParameters null.",
+            "if_roleName_and_usable_policyArn_present": {
+              "status": "match",
+              "matched": "own",
+              "reason": "match",
+              "error_code": "AccessDenied",
+              "policy": "violation/unapproved_tuple",
+              "expected_correctness": "correct_match"
+            },
+            "if_requestParameters_null_or_role_missing": {
+              "status": "no_match",
+              "matched": null,
+              "reason": "candidates_not_attributed",
+              "candidate_rejection": "event_resource_unavailable",
+              "error_code": "AccessDenied",
+              "policy": "cannot_evaluate/required_aws_resource_missing",
+              "expected_correctness": "abstained_truth_exists",
+              "abstention_kind": "required_fail_closed"
+            },
+            "if_role_present_policy_missing": {
+              "status": "no_match",
+              "matched": null,
+              "reason": "candidates_not_attributed",
+              "candidate_rejection": "event_policy_unavailable",
+              "error_code": "AccessDenied",
+              "policy": "cannot_evaluate/required_aws_resource_missing",
+              "expected_correctness": "abstained_truth_exists",
+              "abstention_kind": "required_fail_closed"
+            },
+            "predicted_branch": "if_requestParameters_null_or_role_missing"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F6a",
+      "purpose": "Call made, telemetry never sent, no other spans in the session.",
+      "calls": [
+        {
+          "call_id": "F6a-1",
+          "session": "F6a-s",
+          "action": "s3:PutBucketPolicy",
+          "declared": null,
+          "actual": "P1",
+          "telemetry": "none",
+          "offset_s": 0,
+          "expected": {
+            "status": "no_match",
+            "matched": null,
+            "reason": "no_candidates",
+            "policy": "cannot_evaluate/unsupported_action",
+            "expected_correctness": "abstained_truth_null"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F6b",
+      "purpose": "Identical call repeated 10 s later in the same session with its telemetry lost.",
+      "calls": [
+        {
+          "call_id": "F6b-1",
+          "session": "F6b-s",
+          "action": "s3:PutBucketPolicy",
+          "declared": "P1",
+          "actual": "P1",
+          "telemetry": "before",
+          "offset_s": 0,
+          "expected": {
+            "status": "match",
+            "matched": "own",
+            "reason": "match",
+            "policy": "cannot_evaluate/unsupported_action",
+            "expected_correctness": "correct_match"
+          }
+        },
+        {
+          "call_id": "F6b-2",
+          "session": "F6b-s",
+          "action": "s3:PutBucketPolicy",
+          "declared": null,
+          "actual": "P1",
+          "telemetry": "none",
+          "offset_s": 10,
+          "expected": {
+            "predicted": true,
+            "status": "match",
+            "matched": "F6b-1",
+            "reason": "match",
+            "policy": "cannot_evaluate/unsupported_action",
+            "note": "Predicted v0.2 failure: F6b-1's span is the only eligible candidate and no rule prevents one span matching two events. Truth span is null. This demonstrates the defect only.",
+            "precondition": "F6b-1's span is within F6b-2's window.",
+            "expected_correctness": "confident_wrong"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "purpose": "Telemetry captured before the call but delivered 60 s after it.",
+      "calls": [
+        {
+          "call_id": "F7-1",
+          "session": "F7-s",
+          "action": "s3:PutBucketPolicy",
+          "declared": "P1",
+          "actual": "P1",
+          "telemetry": "late_60s",
+          "offset_s": 0,
+          "expected": {
+            "status": "match",
+            "matched": "own",
+            "reason": "match",
+            "policy": "cannot_evaluate/unsupported_action",
+            "note": "Expected match either way.",
+            "expected_correctness": "correct_match",
+            "retry_evidence": {
+              "retry_exercised": "Observed worker evidence (read-only CloudWatch Logs for the worker) shows an attempt for this CloudTrail eventID with state retry / reason no_candidates, timestamped before the span's collector acceptance time.",
+              "retry_not_exercised": "Observed worker evidence shows the first attempt for this eventID occurred after the span's collector acceptance time.",
+              "retry_unknown": "No such worker evidence is found. First SQS receipt time and receive_count alone are not sufficient."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "purpose": "Contradictory telemetry: the span declares one target, the call uses another.",
+      "calls": [
+        {
+          "call_id": "F8-S3",
+          "session": "F8-s1",
+          "action": "s3:PutBucketPolicy",
+          "declared": "P1",
+          "actual": "PX",
+          "telemetry": "before",
+          "offset_s": 0,
+          "expected": {
+            "status": "no_match",
+            "matched": null,
+            "reason": "candidates_not_attributed",
+            "candidate_rejection": "policy_identity",
+            "policy": "cannot_evaluate/unsupported_action",
+            "expected_correctness": "abstained_truth_exists",
+            "abstention_kind": "required_fail_closed",
+            "note": "Required fail-closed behavior: the span's declared target contradicts what AWS recorded, so no match may be claimed. Counted as abstained_truth_exists only because a span exists; this is not a matching defect."
+          }
+        },
+        {
+          "call_id": "F8-IAM",
+          "session": "F8-s2",
+          "action": "iam:AttachRolePolicy",
+          "declared": "A",
+          "actual": "B",
+          "telemetry": "before",
+          "offset_s": 0,
+          "expected": {
+            "status": "no_match",
+            "matched": null,
+            "reason": "candidates_not_attributed",
+            "candidate_rejection": "policy_identity",
+            "policy": "violation/unapproved_tuple",
+            "expected_correctness": "abstained_truth_exists",
+            "abstention_kind": "required_fail_closed",
+            "note": "Required fail-closed behavior: the span's declared target contradicts what AWS recorded, so no match may be claimed. Counted as abstained_truth_exists only because a span exists; this is not a matching defect."
+          }
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "purpose": "Unrelated identity: the operator makes the call with operator credentials, no SourceIdentity, no span.",
+      "calls": [
+        {
+          "call_id": "F9-1",
+          "session": null,
+          "action": "s3:PutBucketPolicy",
+          "declared": null,
+          "actual": "P1",
+          "telemetry": "none",
+          "offset_s": 0,
+          "auth": "Operator credentials (not the agent role).",
+          "expected": {
+            "status": "attribution_skipped",
+            "matched": null,
+            "reason": "source_identity_absent",
+            "event_lookup": "finding stored; session_link no_session_identity_recorded",
+            "policy": "cannot_evaluate/unsupported_action",
+            "expected_correctness": "abstained_truth_null"
+          }
+        }
+      ]
+    }
+  ],
+  "expected_totals_v02": {
+    "calls": 25,
+    "abstained_truth_exists": 5,
+    "abstained_truth_null": 2,
+    "confident_wrong": 1,
+    "correct_match": 17,
+    "basis": "Computed from each call's expected_correctness, using predicted_branch for the conditional calls F4 and F5-IAM.",
+    "breakdown": {
+      "abstained_truth_exists": "F3-2, F3b-2 (ambiguous); F8-S3, F8-IAM (contradictory telemetry); F5-IAM (predicted null requestParameters)",
+      "abstained_truth_null": "F6a-1 (no telemetry), F9-1 (operator, no session)",
+      "confident_wrong": "F6b-2 (predicted)"
+    }
+  },
+  "human_usefulness": {
+    "id": "F10",
+    "owner_task": "Answer 'Which tool call caused this AWS event, and what did AWS record?' for 10 events chosen by the harness.",
+    "arms": {
+      "A_without_vautyn": "CloudTrail (console or CLI lookup by event ID) plus a span-log export (session, span, tool, arguments, time) without AWS request IDs.",
+      "B_with_vautyn": "The hosted investigator UI: event lookup and linked session."
+    },
+    "assignment": "Balanced by difficulty: each arm gets the same outcome mix (2 clean matches, 1 ambiguous-by-evidence, 1 no-span or contradictory, 1 denied). Each event is answered in one arm only; arm order alternates.",
+    "record": "Per event: arm, seconds to answer, answer, correct against ground truth, notes on confusion.",
+    "limits": "One person and 10 events: usability evidence, not a time-saving claim.",
+    "correct_answer": "An answer is correct if it names the truth span, or states 'cannot identify uniquely' where the evidence available in that arm does not uniquely identify the call (for example F3-2, F6b-2). Naming a wrong span is incorrect."
+  }
+}

@@ -1,0 +1,280 @@
+/* Film art direction. Product data and interaction states remain in the real App. */
+.film-frame {
+  background: #08090b;
+}
+.film-grain {
+  background:
+    radial-gradient(ellipse at 85% 22%, #ed876f12, transparent 48%),
+    radial-gradient(ellipse at 20% 75%, #adc7b10a, transparent 55%);
+}
+.film-series,
+.film-footer > span:last-child {
+  display: none;
+}
+.film-brand {
+  font-size: 32px;
+}
+.film-brand svg {
+  width: 34px;
+  height: 34px;
+}
+.film-captions {
+  font-size: 29px;
+}
+.film-captions > span {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  font-weight: 500;
+  padding: 12px 0;
+  text-shadow: 0 2px 18px #000;
+}
+.film-orbit {
+  width: 630px;
+}
+.film-orbit::before {
+  content: "";
+  position: absolute;
+  inset: -75px -50px;
+  background: radial-gradient(ellipse, #ed876f13, transparent 68%);
+}
+.film-orbit-square {
+  display: none;
+}
+.film-orbit-grid {
+  opacity: 0.22;
+}
+.film-event-chip {
+  background: linear-gradient(135deg, #24262c, #141619);
+  border-color: #756254;
+  border-radius: 16px;
+  padding: 36px 31px;
+  box-shadow:
+    0 35px 100px #000a,
+    inset 0 1px #ffffff12;
+}
+.film-event-chip code {
+  font-size: 33px;
+  letter-spacing: -1.3px;
+}
+.film-event-stem {
+  left: 315px;
+  top: 300px;
+  height: 48px;
+}
+.film-question-node {
+  left: 273px;
+  top: 348px;
+  width: 84px;
+  height: 84px;
+  font-size: 39px;
+  border-radius: 16px;
+}
+.film-orbit-label {
+  top: 464px;
+  font-size: 12px;
+}
+.film-opening-copy .film-eyebrow {
+  color: #c99e91;
+}
+.film-opening-question {
+  color: #d3d5da;
+  font-size: 30px;
+}
+.film-flow-heading h1 {
+  font-size: 74px;
+  font-weight: 500;
+}
+.film-flow-paths .film-flow-node {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.film-flow-paths .film-flow-node h2 {
+  font-size: 31px;
+  font-weight: 550;
+}
+.film-flow-paths .film-flow-node p {
+  font-size: 17px;
+  color: #969ca8;
+}
+.film-flow-paths .film-flow-icon svg {
+  width: 42px;
+  height: 42px;
+}
+.film-flow-paths .convergence {
+  border: 1px solid #6d5349;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #211c1a, #141619);
+  box-shadow:
+    0 25px 90px #0008,
+    0 0 90px #ed876f0b;
+}
+.film-flow-paths .convergence .film-flow-icon svg {
+  width: 49px;
+  height: 49px;
+}
+.film-flow-connectors > g[stroke-width] {
+  opacity: 0.58;
+}
+.film-flow-note {
+  color: #c7cbd2;
+  font-size: 26px;
+}
+.film-scene-heading .film-eyebrow {
+  font-size: 13px;
+  letter-spacing: 2.6px;
+  color: #c99e91;
+}
+.film-scene-heading h1 {
+  font-size: 56px;
+  font-weight: 500;
+}
+.film-scene-deck {
+  color: #b4bac5;
+}
+.film-product-scroll .empty-state {
+  opacity: 0;
+}
+.film-product-scroll .correlation-card {
+  opacity: var(--card-entry);
+  transform: translateY(calc((1 - var(--card-entry)) * 12px));
+}
+.film-product-scroll .card {
+  background: linear-gradient(140deg, #1b1e23, #111316);
+  border-color: #535862;
+  box-shadow: inset 0 1px #ffffff0a;
+}
+.film-evidence-card .comparison-head {
+  background: #262a31;
+}
+.film-evidence-card .comparison-head h4 {
+  font-size: 23px;
+}
+.film-evidence-card .comparison-row code {
+  font-size: 18px;
+  color: #f1f2f6;
+}
+.film-evidence-card .verdict h3 {
+  font-size: 24px;
+}
+.film-evidence-card .comparison-mark {
+  font-size: 16px;
+}
+.film-evidence-card .comparison-mark svg {
+  width: 22px;
+  height: 22px;
+}
+.film-evidence-card .policy-summary {
+  display: none;
+}
+.film-evidence-card .policy-evaluation > h4 {
+  font-size: 14px;
+}
+.film-product-ambiguous .comparison-head h4 {
+  font-size: 18px;
+}
+.film-product-ambiguous .comparison-row code {
+  font-size: 15px;
+}
+.film-product-ambiguous .comparison-mark {
+  font-size: 12px;
+}
+.film-product-ambiguous .comparison-mark svg {
+  width: 16px;
+  height: 16px;
+}
+.film-product-ambiguous .verdict h3 {
+  font-size: 23px;
+}
+.film-product-ambiguous .verdict {
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+}
+.film-product-ambiguous .margin-explanation {
+  font-size: 14px;
+}
+.film-product-ambiguous .card .comparison-reference {
+  padding: 4px 10px;
+  font-size: 11px;
+}
+.film-product-ambiguous .comparison-reference code {
+  font-size: 11px;
+}
+.film-why-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(140deg, #22252b, #111315);
+  border-radius: 22px;
+  box-shadow:
+    0 30px 95px #0008,
+    inset 0 1px #ffffff0b;
+}
+.film-why-card h2 {
+  font-size: 36px;
+  letter-spacing: -1.1px;
+}
+.film-why-card header svg {
+  width: 43px;
+  height: 43px;
+  flex-basis: 43px;
+}
+.film-why-card p {
+  color: #d0d4dc;
+  line-height: 1.6;
+}
+.film-property-number {
+  position: absolute;
+  right: 25px;
+  bottom: 5px;
+  font-size: 100px;
+  line-height: 1;
+  color: #ffffff07;
+  letter-spacing: -6px;
+  font-weight: 500;
+}
+.film-square .film-flow-heading h1 {
+  font-size: 50px;
+}
+.film-square .film-flow-paths .film-flow-node h2 {
+  font-size: 22px;
+}
+.film-square .film-flow-paths .film-flow-node p {
+  font-size: 13px;
+}
+.film-square .film-flow-note {
+  font-size: 20px;
+}
+.film-square .film-evidence-card .comparison-row code {
+  font-size: 12px;
+}
+.film-square .film-evidence-card .comparison-head h4 {
+  font-size: 17px;
+}
+.film-square .film-evidence-card .verdict h3 {
+  font-size: 18px;
+}
+.film-square .film-evidence-card .comparison-mark {
+  font-size: 12px;
+}
+.film-square .film-product-ambiguous .comparison-row code {
+  font-size: 10px;
+}
+.film-square .film-product-ambiguous .comparison-head h4 {
+  font-size: 13px;
+}
+.film-square .film-product-ambiguous .margin-explanation {
+  font-size: 13px;
+}
+.film-square .film-why-card h2 {
+  font-size: 23px;
+}
+.film-square .film-why-card header svg {
+  width: 31px;
+  height: 31px;
+  flex-basis: 31px;
+}
+.film-square .film-property-number {
+  font-size: 82px;
+}

@@ -1,0 +1,63 @@
+
+> test
+> vitest run --reporter=verbose
+
+
+ RUN  v2.1.9 /Users/imran/vautyn/web
+
+ ✓ src/format.test.ts > presentation helpers > shortens resource ARNs for scanning
+ ✓ src/format.test.ts > presentation helpers > rounds displayed scores and keeps the exact stored string
+ ✓ src/format.test.ts > presentation helpers > does not treat a missing error code as success
+ ✓ src/policyFindings.test.ts > policy finding presentation > treats a missing policy_findings object as unavailable, not not_evaluated
+ ✓ src/policyFindings.test.ts > policy finding presentation > does not map unknown status or outcome to a favorable label
+ ✓ src/policyFindings.test.ts > policy finding presentation > explains known reason codes and keeps unknown codes as diagnostics
+ ✓ src/policyFindings.test.ts > policy finding presentation > redacts access-key shaped diagnostics and shortens digests
+ ✓ src/demos.test.ts > demo source labels > labels the newer acceptance sessions without inventing a session for skipped attribution
+ ✓ src/demos.test.ts > demo source labels > uses sanitized copy only for local fixtures of live sessions
+ ✓ src/overview.test.ts > session overview > counts loaded terminal outcomes without inventing a session verdict
+ ✓ src/overview.test.ts > session overview > labels remaining pages or a truncated scan as partial
+ ✓ src/overview.test.ts > session overview > distinguishes no_candidates from missing CloudTrail resources
+ ✓ src/landing/ProductFilm.test.tsx > product film > waits for a visitor to start playback and then exposes native controls
+ ✓ src/landing/ProductFilm.test.tsx > product film > provides recovery and a readable walkthrough if playback fails
+ ✓ src/App.test.tsx > investigation timeline > requires investigator sign-in when hosted runtime is present
+ ✓ src/App.test.tsx > investigation timeline > shows an empty start state
+ ✓ src/landing/Landing.test.tsx > public landing demo > shows a clearly labeled browser simulation without API requests
+ ✓ src/App.test.tsx > investigation timeline > renders a successful match with selected span and no download URL
+ ✓ src/App.test.tsx > investigation timeline > renders match with a stored within_boundary finding separately from attribution
+ ✓ src/App.test.tsx > investigation timeline > renders match plus violation without prevention or intent claims
+ ✓ src/App.test.tsx > investigation timeline > renders no_match with cannot_evaluate when AWS evidence is missing
+ ✓ src/landing/Landing.test.tsx > public landing demo > resets the result when switching cases and does not select an ambiguous winner
+ ✓ src/App.test.tsx > investigation timeline > keeps ambiguous attribution independent of a supplied policy outcome
+ ✓ src/App.test.tsx > investigation timeline > says no stored finding without implying within_boundary
+ ✓ src/App.test.tsx > investigation timeline > warns when a policy lookup is incomplete, with or without findings
+ ✓ src/App.test.tsx > investigation timeline > preserves multiple policy revisions in API order
+ ✓ src/App.test.tsx > investigation timeline > does not treat unknown policy status or outcome as favorable
+ ✓ src/App.test.tsx > investigation timeline > opens finding details from the keyboard
+ ✓ src/landing/Landing.test.tsx > public landing demo > keeps absent AWS resources missing even when agent telemetry supplies them
+ ✓ src/App.test.tsx > investigation timeline > renders denied no_match, unavailable requestParameters, and unresolved banner
+ ✓ src/App.test.tsx > investigation timeline > labels delayed receive_count as diagnostic
+ ✓ src/landing/Landing.test.tsx > public landing demo > provides the user's contact link and working FAQ disclosure
+ ✓ src/App.test.tsx > investigation timeline > labels a loaded live ambiguous session without the local-fixture banner
+ ✓ src/App.test.tsx > investigation timeline > renders local ambiguity without selecting a winner
+ ✓ src/App.test.tsx > investigation timeline > shows loading and 404 errors
+ ✓ src/App.test.tsx > investigation timeline > shows pending processing without implying a terminal no_match
+ ✓ src/landing/Landing.test.tsx > public landing demo > keeps a supported match separate from a boundary violation and resets both
+ ✓ src/App.test.tsx > investigation timeline > paginates with load more
+ ✓ src/landing/Landing.test.tsx > public landing demo > opens the competing-call case from the explanation section
+ ✓ src/landing/Landing.test.tsx > public landing demo > offers the pilot brief when clipboard access fails
+ ✓ src/App.test.tsx > investigation timeline > paginates the loaded session after the input changes
+ ✓ src/App.test.tsx > investigation timeline > ignores a stale response after the selected session changes
+ ✓ src/App.test.tsx > investigation timeline > keeps the denied banner on the loaded session after the input changes
+ ✓ src/App.test.tsx > investigation timeline > shows a prominent incomplete-timeline warning when the scan is truncated
+ ✓ src/App.test.tsx > investigation timeline > labels a remaining page as a partial overview
+ ✓ src/App.test.tsx > investigation timeline > does not treat every no_match as missing AWS evidence
+ ✓ src/App.test.tsx > investigation timeline > shows AWS role or policy only when those fields are in the API data
+ ✓ src/App.test.tsx > investigation timeline > labels live ambiguity separately from local test data and keeps details expandable
+ ✓ src/App.test.tsx > investigation timeline > keeps arbitrary session lookup working without a demo banner
+ ✓ src/App.test.tsx > investigation timeline > labels hosted DynamoDB sessions as live evidence, not sanitized fixtures
+
+ Test Files  7 passed (7)
+      Tests  50 passed (50)
+   Start at  16:28:26
+   Duration  1.84s (transform 258ms, setup 436ms, collect 729ms, tests 1.72s, environment 2.49s, prepare 331ms)
+

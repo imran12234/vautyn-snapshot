@@ -1,0 +1,224 @@
+{
+  "title": "Vautyn — Agent actions. Explained.",
+  "fps": 60,
+  "maxSeconds": 75,
+  "maxNarrationWords": 130,
+  "voice": {
+    "engine": "kokoro",
+    "packageVersion": "0.9.4",
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "name": "af_heart",
+    "language": "a",
+    "speed": 1.05,
+    "fallback": {
+      "engine": "say",
+      "voice": "Samantha",
+      "wordsPerMinute": 165
+    },
+    "pronunciations": {
+      "AWS": "A. W. S."
+    }
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "composition": "Opening",
+      "targetSeconds": 5,
+      "title": "Your agent changed IAM.",
+      "onScreen": [
+        "Your agent",
+        "changed IAM.",
+        "Which tool call? What actually happened?"
+      ],
+      "provenance": "Illustrative opening · fixture-led film",
+      "lines": [
+        "Your agent just changed an IAM role. AWS recorded it.",
+        "But which tool call did it, and did it do what it said?"
+      ],
+      "padding": {
+        "before": 0.25,
+        "between": 0.12,
+        "after": 0.35
+      }
+    },
+    {
+      "id": "flow",
+      "composition": "EvidenceFlow",
+      "targetSeconds": 7,
+      "title": "Two records. One comparison.",
+      "onScreen": [
+        "Agent tool call",
+        "Telemetry",
+        "AWS API call",
+        "CloudTrail",
+        "Vautyn"
+      ],
+      "provenance": "Illustrative flow · product architecture",
+      "lines": [
+        "Vautyn puts the agent's own account beside the record AWS kept independently.",
+        "Trace actions. Spot mismatches. See where evidence is missing."
+      ],
+      "padding": {
+        "before": 0.35,
+        "between": 0.12,
+        "after": 0.45
+      },
+      "benefitText": "Trace actions. Spot mismatches. See evidence gaps."
+    },
+    {
+      "id": "match",
+      "composition": "Match",
+      "fixture": "positive",
+      "targetSeconds": 14,
+      "title": "The records agree.",
+      "onScreen": [
+        "Action. Role. Policy.",
+        "Attribution + independent policy evaluation"
+      ],
+      "provenance": "Product UI · fixture data · policy finding: local test data",
+      "lines": [
+        "Action, role, policy: they agree.",
+        "One tool call, attributed. And separately, within the boundary."
+      ],
+      "padding": {
+        "before": 2.0,
+        "between": 0.2,
+        "after": 0.6
+      }
+    },
+    {
+      "id": "contradiction",
+      "composition": "Contradiction",
+      "fixture": "field_v1_f8_iam",
+      "targetSeconds": 14,
+      "title": "The difference matters.",
+      "onScreen": [
+        "Declared policy A. Recorded policy B.",
+        "A different policy is a different target."
+      ],
+      "provenance": "Product UI · fixture data · sanitized live projection: F8-IAM",
+      "lines": [
+        "Here the agent named one policy. AWS recorded another.",
+        "Vautyn won't paper over it."
+      ],
+      "padding": {
+        "before": 2.0,
+        "between": 0.2,
+        "after": 0.6
+      }
+    },
+    {
+      "id": "missing",
+      "composition": "Missing",
+      "fixture": "denied",
+      "targetSeconds": 12,
+      "title": "A missing fact stays missing.",
+      "onScreen": [
+        "AWS recorded no target.",
+        "No match · Cannot evaluate"
+      ],
+      "provenance": "Product UI · fixture data · policy finding: local test data",
+      "lines": [
+        "AWS didn't record the target. The agent's claim can't fill the gap."
+      ],
+      "padding": {
+        "before": 2.0,
+        "between": 0.12,
+        "after": 0.6
+      }
+    },
+    {
+      "id": "ambiguity",
+      "composition": "Ambiguity",
+      "fixture": "field_v1_pipeline_ambiguity",
+      "targetSeconds": 13,
+      "title": "Too close to call.",
+      "onScreen": [
+        "Both candidates agree with AWS. No selected winner.",
+        "Selection requires a 10-point margin.",
+        "Comparison score, not confidence."
+      ],
+      "provenance": "Product UI · fixture data · sanitized live projection: F3b-2",
+      "lines": [
+        "Both calls agree. Too close to call. No winner."
+      ],
+      "padding": {
+        "before": 2.0,
+        "between": 0.12,
+        "after": 0.6
+      }
+    },
+    {
+      "id": "why",
+      "composition": "Why",
+      "targetSeconds": 9,
+      "title": "Why Vautyn",
+      "onScreen": [
+        "Why Vautyn"
+      ],
+      "cards": [
+        {
+          "title": "AWS is the authority",
+          "body": "Every claim is checked against what AWS recorded, not the agent's own log.",
+          "icon": "record"
+        },
+        {
+          "title": "Gaps stay visible",
+          "body": "Contradictions and missing AWS evidence are shown, never filled in.",
+          "icon": "gap"
+        },
+        {
+          "title": "Write-once evidence",
+          "body": "S3 Object Lock, compliance mode. Results are never rewritten.",
+          "icon": "lock"
+        },
+        {
+          "title": "Runs in your AWS account",
+          "body": "Your evidence stays in your account.",
+          "icon": "account"
+        }
+      ],
+      "provenance": "Product properties · current architecture",
+      "lines": [
+        "Why Vautyn?",
+        "AWS's record is the authority.",
+        "Gaps stay visible.",
+        "Evidence is write-once.",
+        "And it runs in your account."
+      ],
+      "padding": {
+        "before": 0.25,
+        "between": 0.04,
+        "after": 0.2
+      },
+      "narrationSpeed": 1.3
+    },
+    {
+      "id": "close",
+      "composition": "Closing",
+      "targetSeconds": 10,
+      "title": "Agent actions. Explained.",
+      "onScreen": [
+        "Agent actions. Explained.",
+        "A match is not authorization.",
+        "Talk to the founder"
+      ],
+      "provenance": "Vautyn · local fixture demonstration",
+      "lines": [
+        "Every claim, checked against the record. Vautyn."
+      ],
+      "padding": {
+        "before": 3.0,
+        "between": 0.12,
+        "after": 1.5
+      }
+    }
+  ],
+  "audio": {
+    "musicRms": 0.045,
+    "narrationDuck": 0.55,
+    "clickGain": 0.11,
+    "scrollGain": 0.13
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "agent_id": "iam-maintenance-agent",
+  "boundary_version": 1,
+  "execution_identity": {
+    "account_id": "123456789012",
+    "role_arn": "arn:aws:iam::123456789012:role/example-agent-role"
+  },
+  "allow": [
+    {
+      "action": "iam:AttachRolePolicy",
+      "role_arn": "arn:aws:iam::123456789012:role/example-target-role",
+      "policy_arn": "arn:aws:iam::123456789012:policy/example-deny-only-a"
+    }
+  ]
+}

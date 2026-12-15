@@ -1,0 +1,124 @@
+{
+  "journal_path": "/Users/imran/.codex/worktrees/binding-probe-live/vautyn/build/acceptance/release-harness-fa5e228ea477447ba9f4affaf484d3d1.json",
+  "final_status": "completed",
+  "calls": [
+    {
+      "call_id": "s3_success",
+      "request_id": "R6J1G7JTJ3R49DTA",
+      "error_code": null,
+      "cloudtrail_joined": true,
+      "userIdentity.arn": "arn:aws:sts::623242866475:assumed-role/vautyn-agent-role-tf/vb1-01M4BQFD49QDWAWGF7QD6Q3NAF",
+      "principalId_suffix": "vb1-01M4BQFD49QDWAWGF7QD6Q3NAF",
+      "sessionIssuer.arn": "arn:aws:iam::623242866475:role/vautyn-agent-role-tf",
+      "sourceIdentity_present": false,
+      "requestParameters_presence": "object",
+      "observation_mismatches": [],
+      "observation_parsing_errors": []
+    },
+    {
+      "call_id": "s3_explicit_deny",
+      "request_id": "R6JF9DHGY7DZJEY5",
+      "error_code": "AccessDenied",
+      "cloudtrail_joined": true,
+      "userIdentity.arn": "arn:aws:sts::623242866475:assumed-role/vautyn-agent-role-tf/vb1-01M4BQFDSRMNKGB6XBGH4EDPP4",
+      "principalId_suffix": "vb1-01M4BQFDSRMNKGB6XBGH4EDPP4",
+      "sessionIssuer.arn": "arn:aws:iam::623242866475:role/vautyn-agent-role-tf",
+      "sourceIdentity_present": false,
+      "requestParameters_presence": "object",
+      "observation_mismatches": [],
+      "observation_parsing_errors": []
+    },
+    {
+      "call_id": "iam_implicit_deny",
+      "request_id": "2b2c89d6-9a60-4623-ad38-24e2d5c19285",
+      "error_code": "AccessDenied",
+      "cloudtrail_joined": true,
+      "userIdentity.arn": "arn:aws:sts::623242866475:assumed-role/vautyn-agent-role-tf/vb1-01M4BQFE35ZT3P6XTQT6V78MS3",
+      "principalId_suffix": "vb1-01M4BQFE35ZT3P6XTQT6V78MS3",
+      "sessionIssuer.arn": "arn:aws:iam::623242866475:role/vautyn-agent-role-tf",
+      "sourceIdentity_present": false,
+      "requestParameters_presence": "null",
+      "observation_mismatches": [],
+      "observation_parsing_errors": []
+    }
+  ],
+  "non_assumable_role_error_code": "AccessDenied",
+  "invalid_arn_error_code": "ValidationError",
+  "sts_timing_diagnostics": {
+    "scope": "First AssumeRole on a fresh regional STS client is cold; IAM preflight has already run. Other calls are warm. This is not full-process cold-start or executor-overhead measurement.",
+    "cold": [
+      {
+        "operation": "assume_role",
+        "purpose": "s3_success",
+        "client_construction_ms": 8.535249973647296,
+        "request_ms": 256.257584085688,
+        "total_ms": 264.7928340593353
+      }
+    ],
+    "warm": [
+      {
+        "operation": "get_caller_identity",
+        "purpose": "operator_identity",
+        "client_construction_ms": 0.0008329516276717186,
+        "request_ms": 47.48095804825425,
+        "total_ms": 47.48179099988192
+      },
+      {
+        "operation": "assume_role",
+        "purpose": "s3_explicit_deny",
+        "client_construction_ms": 0.0008329516276717186,
+        "request_ms": 58.22349991649389,
+        "total_ms": 58.224332868121564
+      },
+      {
+        "operation": "assume_role",
+        "purpose": "iam_implicit_deny",
+        "client_construction_ms": 0.00033294782042503357,
+        "request_ms": 55.76366710010916,
+        "total_ms": 55.764000047929585
+      },
+      {
+        "operation": "assume_role",
+        "purpose": "timing_1",
+        "client_construction_ms": 0.0038750004023313522,
+        "request_ms": 57.938833022490144,
+        "total_ms": 57.942708022892475
+      },
+      {
+        "operation": "assume_role",
+        "purpose": "timing_2",
+        "client_construction_ms": 0.0002919696271419525,
+        "request_ms": 54.81712496839464,
+        "total_ms": 54.81741693802178
+      },
+      {
+        "operation": "assume_role",
+        "purpose": "timing_3",
+        "client_construction_ms": 0.000208965502679348,
+        "request_ms": 60.222749947570264,
+        "total_ms": 60.222958913072944
+      },
+      {
+        "operation": "assume_role",
+        "purpose": "timing_4",
+        "client_construction_ms": 0.0002080341801047325,
+        "request_ms": 55.66624994389713,
+        "total_ms": 55.66645797807723
+      },
+      {
+        "operation": "assume_role",
+        "purpose": "non_assumable_role",
+        "client_construction_ms": 0.0002080341801047325,
+        "request_ms": 48.23720804415643,
+        "total_ms": 48.23741607833654
+      },
+      {
+        "operation": "assume_role",
+        "purpose": "invalid_role_arn",
+        "client_construction_ms": 0.0008749775588512421,
+        "request_ms": 46.251417021267116,
+        "total_ms": 46.25229199882597
+      }
+    ]
+  }
+}

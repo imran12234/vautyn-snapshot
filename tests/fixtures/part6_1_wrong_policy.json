@@ -1,0 +1,139 @@
+{
+  "kind": "preserved-live-event / worker-replay",
+  "classification": "fresh independent-agent AWS action followed by preserved-live-event / worker-replay",
+  "part": "6.1",
+  "case": "B",
+  "status": "agent_phase_completed_worker_replay_pending",
+  "live_execute_blocked": false,
+  "envelope_recovered": true,
+  "iam_ready": true,
+  "identities_minted_at_execute": true,
+  "tool_executed": true,
+  "live_iam_action_executed": true,
+  "not": [
+    "automatic EventBridge-to-SQS delivery",
+    "a fresh EventBridge-delivery test",
+    "privilege escalation",
+    "malicious intent",
+    "prevention",
+    "adding the second policy to the operator boundary allowlist",
+    "AdministratorAccess",
+    "a rerun of Part 4.4, Case F, original Case C, or synthetic Case C",
+    "a reconstructed LookupEvents envelope"
+  ],
+  "account": "623242866475",
+  "region": "us-east-1",
+  "workspace": "default",
+  "execution_role": "vautyn-agent-role-tf",
+  "execution_role_arn": "arn:aws:iam::623242866475:role/vautyn-agent-role-tf",
+  "target_role": "vautyn-attribution-target-tf",
+  "role_name": "vautyn-attribution-target-tf",
+  "policy_name": "vautyn-attribution-deny-only-b",
+  "policy_arn": "arn:aws:iam::623242866475:policy/vautyn-attribution-deny-only-b",
+  "boundary_allowlist_policy_arn": "arn:aws:iam::623242866475:policy/vautyn-attribution-deny-only",
+  "collector_url": "https://fs487oddz1.execute-api.us-east-1.amazonaws.com",
+  "wheel_sha256": "bca1b84a7ea86e4c4490b2dade9c3ee5f61caab9b55304d5877841554ff3ddfd",
+  "event_id": "0d097421-dd4c-4cd8-886b-164ad083b9ef",
+  "request_id": "1ec039ab-17de-4789-8835-2a0b42b076a2",
+  "event_time": "2026-09-17T16:53:41Z",
+  "session_id": "va37485d653394d59ad812e2052ce748e",
+  "span_id": "01M2R4KG215EKB9BFX6FK9T0CY",
+  "envelope_path": "build/acceptance/part6-1-case-b-eventbridge-envelope.json",
+  "envelope_bytes": 1715,
+  "envelope_sha256": "d3389f64212f51c2054338f69aa38e3d649a420557cdb2be475bcd2f055bea4f",
+  "envelope_blocker": null,
+  "iam_blocker": null,
+  "envelope_template_path": "tests/fixtures/part6_1_wrong_policy_eventbridge.json",
+  "envelope_provenance": {
+    "source": "/vautyn/eventbridge-probe",
+    "log_stream": "6fbe9ea8-b0b3-39ed-86f5-a8997fe0bec9",
+    "log_event_id": "39910841323298758305280036726970951695569723407034089472",
+    "reconstructed_from_lookup_events": false
+  },
+  "finding_key": {
+    "PK": "ACCOUNT#623242866475",
+    "SK": "FINDING#0d097421-dd4c-4cd8-886b-164ad083b9ef#us-east-1#VAUTYN-IAM-001#1#1#82cc79b80360d2965d778575cbd4233b436e78f9ac8163e8f68162ba78d045a7"
+  },
+  "correlation_key": {
+    "PK": "SESSION#va37485d653394d59ad812e2052ce748e",
+    "SK": "CORRELATION#0d097421-dd4c-4cd8-886b-164ad083b9ef"
+  },
+  "span_key": {
+    "PK": "SESSION#va37485d653394d59ad812e2052ce748e",
+    "SK": "SPAN#01M2R4KG215EKB9BFX6FK9T0CY"
+  },
+  "evidence": {
+    "bucket": "vautyn-evidence-d67a1fda",
+    "raw_s3_key": "spans/va37485d653394d59ad812e2052ce748e/01M2R4KG215EKB9BFX6FK9T0CY.json",
+    "raw_s3_version_id": "xDYmQrQS9NzZSg3aD3LRa7V_vKCRXf8w"
+  },
+  "expected_finding": {
+    "rule_id": "VAUTYN-IAM-001",
+    "rule_version": 1,
+    "outcome": "violation",
+    "reason": "unapproved_tuple",
+    "severity": "medium",
+    "boundary_considered": true,
+    "boundary_applicable": true,
+    "considered_boundary_version": 1,
+    "considered_boundary_digest": "82cc79b80360d2965d778575cbd4233b436e78f9ac8163e8f68162ba78d045a7",
+    "considered_agent_id": "vautyn-agent-role-tf",
+    "agent_id": "vautyn-agent-role-tf",
+    "observed_role_name": "vautyn-attribution-target-tf",
+    "observed_policy_arn": "arn:aws:iam::623242866475:policy/vautyn-attribution-deny-only-b"
+  },
+  "expected_correlation": {
+    "terminal": true,
+    "status": "match",
+    "matched_span_id_source": "runtime-minted independent-agent span",
+    "retry_horizon_minutes": 15
+  },
+  "expected_delivery_logs": {
+    "policy_processing": "required",
+    "finding_status": "created",
+    "attribution_state": "finalized",
+    "message_completed": true
+  },
+  "attachment_baseline": {
+    "agent_phase": {
+      "phase": "agent_phase_before_attach",
+      "source": "independent-agent operator journal baseline_attachment",
+      "recorded_by": "build/acceptance/part6-1-case-b-agent-20260917T165337Z760b2b01.json",
+      "policy_arns": [
+        "arn:aws:iam::623242866475:policy/vautyn-attribution-deny-only"
+      ]
+    },
+    "worker_replay_expected": [
+      "arn:aws:iam::623242866475:policy/vautyn-attribution-deny-only",
+      "arn:aws:iam::623242866475:policy/vautyn-attribution-deny-only-b"
+    ],
+    "inferred_from_replay": false,
+    "note": "The worker-replay baseline follows the agent AttachRolePolicy and is not evidence of the agent-phase baseline."
+  },
+  "detach_cleanup": false,
+  "persistent_attachment_consequence": "If later executed, the second deny-only policy may remain attached to vautyn-attribution-target-tf. Later tests must record that existing attachment rather than claiming a newly created one. Do not detach by default.",
+  "observation_window_minutes": 20,
+  "agent_authorization_env": "VAUTYN_PART61_CASE_B_AGENT_AUTHORIZED",
+  "future_authorization_env": "VAUTYN_PART61_CASE_B_REPLAY_AUTHORIZED",
+  "must_not_reuse_env": [
+    "VAUTYN_INDEPENDENT_AGENT_LIVE_AUTHORIZED",
+    "VAUTYN_PART44_INTEGRATED_WORKER_AUTHORIZED",
+    "VAUTYN_PART61_DUPLICATE_DELIVERY_AUTHORIZED",
+    "VAUTYN_PART61_MISSING_FINDING_AUTHORIZED",
+    "VAUTYN_PART61_SYNTHETIC_MISSING_PARAMS_AUTHORIZED"
+  ],
+  "future_agent_command": "VAUTYN_PART61_CASE_B_AGENT_AUTHORIZED=1 python3 scripts/run_part6_1_case_b_agent_acceptance.py --execute",
+  "future_replay_command": "VAUTYN_PART61_CASE_B_REPLAY_AUTHORIZED=1 python3 scripts/run_integrated_worker_acceptance.py --case-b-replay --execute",
+  "write_caps": {
+    "agent_phase": {
+      "sts_assume_role": 1,
+      "collector_post": 1,
+      "iam_attach_role_policy": 1
+    },
+    "worker_phase": {
+      "mapping_only_enable_apply": 1,
+      "sqs_send_message": 1,
+      "mapping_only_shutdown_apply": 1
+    }
+  }
+}

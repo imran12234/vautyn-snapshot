@@ -1,0 +1,1346 @@
+{
+  "doc-3f13858d": {
+    "kind": "span",
+    "session": "v21ad3b68f380591284007a7f",
+    "time": "2026-01-10T11:41:40.000000Z",
+    "body": {
+      "session_id": "v21ad3b68f380591284007a7f",
+      "span_id": "01000000000000000000000002",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-a",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T11:41:40.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-e871d217": {
+    "kind": "span",
+    "session": "v21ad3b68f380591284007a7f",
+    "time": "2026-01-10T11:59:59.000000Z",
+    "body": {
+      "session_id": "v21ad3b68f380591284007a7f",
+      "span_id": "01000000000000000000000001",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-a",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T11:59:59.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-373886e9": {
+    "kind": "span",
+    "session": "v21ad3b68f380591284007a7f",
+    "time": "2026-01-10T11:59:58.000000Z",
+    "body": {
+      "session_id": "v21ad3b68f380591284007a7f",
+      "span_id": "01000000000000000000000000",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-a",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T11:59:58.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-061fbfed": {
+    "kind": "event",
+    "session": "v21ad3b68f380591284007a7f",
+    "time": "2026-01-10T12:00:00.000000Z",
+    "body": {
+      "version": "0",
+      "source": "aws.iam",
+      "detail-type": "AWS API Call via CloudTrail",
+      "account": "123456789012",
+      "region": "us-east-1",
+      "time": "2026-01-10T12:00:00.000000Z",
+      "detail": {
+        "eventID": "619ad344-837f-5c9a-9859-07b53a21e663",
+        "requestID": "72ff8aa0-3dc0-5d85-af00-157d77d4fda6",
+        "eventSource": "iam.amazonaws.com",
+        "eventName": "AttachRolePolicy",
+        "eventTime": "2026-01-10T12:00:00.000000Z",
+        "awsRegion": "us-east-1",
+        "recipientAccountId": "123456789012",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "accountId": "123456789012",
+          "arn": "arn:aws:sts::123456789012:assumed-role/benchmark-agent/v21ad3b68f380591284007a7f",
+          "sessionContext": {
+            "sourceIdentity": "v21ad3b68f380591284007a7f",
+            "sessionIssuer": {
+              "type": "Role",
+              "arn": "arn:aws:iam::123456789012:role/benchmark-agent",
+              "accountId": "123456789012"
+            }
+          }
+        },
+        "requestParameters": {
+          "roleName": "benchmark-target",
+          "policyArn": "arn:aws:iam::123456789012:policy/benchmark-deny-a"
+        },
+        "responseElements": null
+      }
+    }
+  },
+  "doc-c5ebb905": {
+    "kind": "span",
+    "session": "v21ad3b68f380591284007a7f",
+    "time": "2026-01-10T11:59:59.000000Z",
+    "body": {
+      "session_id": "v21ad3b68f380591284007a7f",
+      "span_id": "01000000000000000000000003",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target-old",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-a",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T11:59:59.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-30ae0e40": {
+    "kind": "event",
+    "session": "v636e2c72d1695385862b6ae4",
+    "time": "2026-01-10T12:01:00.000000Z",
+    "body": {
+      "version": "0",
+      "source": "aws.iam",
+      "detail-type": "AWS API Call via CloudTrail",
+      "account": "123456789012",
+      "region": "us-east-1",
+      "time": "2026-01-10T12:01:00.000000Z",
+      "detail": {
+        "eventID": "179285d8-0fb4-5168-9602-32dad1d5cf05",
+        "requestID": "9a7f15e4-61c0-5351-a3af-12b16876044b",
+        "eventSource": "iam.amazonaws.com",
+        "eventName": "AttachRolePolicy",
+        "eventTime": "2026-01-10T12:01:00.000000Z",
+        "awsRegion": "us-east-1",
+        "recipientAccountId": "123456789012",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "accountId": "123456789012",
+          "arn": "arn:aws:sts::123456789012:assumed-role/benchmark-agent/v636e2c72d1695385862b6ae4",
+          "sessionContext": {
+            "sourceIdentity": "v636e2c72d1695385862b6ae4",
+            "sessionIssuer": {
+              "type": "Role",
+              "arn": "arn:aws:iam::123456789012:role/benchmark-agent",
+              "accountId": "123456789012"
+            }
+          }
+        },
+        "requestParameters": {
+          "roleName": "benchmark-target",
+          "policyArn": "arn:aws:iam::123456789012:policy/benchmark-deny-b"
+        },
+        "responseElements": null
+      }
+    }
+  },
+  "doc-a9c08844": {
+    "kind": "span",
+    "session": "v636e2c72d1695385862b6ae4",
+    "time": "2026-01-10T12:00:58.000000Z",
+    "body": {
+      "session_id": "v636e2c72d1695385862b6ae4",
+      "span_id": "01000000000000000000000010",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-b",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T12:00:58.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-19c1c671": {
+    "kind": "span",
+    "session": "v636e2c72d1695385862b6ae4",
+    "time": "2026-01-10T12:00:59.000000Z",
+    "body": {
+      "session_id": "v636e2c72d1695385862b6ae4",
+      "span_id": "01000000000000000000000013",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target-old",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-b",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T12:00:59.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-d2e565e0": {
+    "kind": "span",
+    "session": "v636e2c72d1695385862b6ae4",
+    "time": "2026-01-10T12:00:59.000000Z",
+    "body": {
+      "session_id": "v636e2c72d1695385862b6ae4",
+      "span_id": "01000000000000000000000011",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-a",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T12:00:59.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-511543c2": {
+    "kind": "span",
+    "session": "v636e2c72d1695385862b6ae4",
+    "time": "2026-01-10T11:42:40.000000Z",
+    "body": {
+      "session_id": "v636e2c72d1695385862b6ae4",
+      "span_id": "01000000000000000000000012",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-b",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T11:42:40.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-b63a3a3b": {
+    "kind": "span",
+    "session": "v5fd7d0e32a005cec88a69188",
+    "time": "2026-01-10T11:43:40.000000Z",
+    "body": {
+      "session_id": "v5fd7d0e32a005cec88a69188",
+      "span_id": "01000000000000000000000022",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-a",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T11:43:40.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-501e6103": {
+    "kind": "span",
+    "session": "v5fd7d0e32a005cec88a69188",
+    "time": "2026-01-10T12:01:59.000000Z",
+    "body": {
+      "session_id": "v5fd7d0e32a005cec88a69188",
+      "span_id": "01000000000000000000000023",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target-old",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-a",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T12:01:59.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-ff5c0ad4": {
+    "kind": "span",
+    "session": "v5fd7d0e32a005cec88a69188",
+    "time": "2026-01-10T12:01:58.000000Z",
+    "body": {
+      "session_id": "v5fd7d0e32a005cec88a69188",
+      "span_id": "01000000000000000000000020",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-a",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T12:01:58.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-786f6c7b": {
+    "kind": "span",
+    "session": "v5fd7d0e32a005cec88a69188",
+    "time": "2026-01-10T12:01:59.000000Z",
+    "body": {
+      "session_id": "v5fd7d0e32a005cec88a69188",
+      "span_id": "01000000000000000000000021",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-b",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T12:01:59.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-d0c2aa71": {
+    "kind": "event",
+    "session": "v5fd7d0e32a005cec88a69188",
+    "time": "2026-01-10T12:02:00.000000Z",
+    "body": {
+      "version": "0",
+      "source": "aws.iam",
+      "detail-type": "AWS API Call via CloudTrail",
+      "account": "123456789012",
+      "region": "us-east-1",
+      "time": "2026-01-10T12:02:00.000000Z",
+      "detail": {
+        "eventID": "246b97b8-8656-5a1d-bf9a-15ca0dd5dcf0",
+        "requestID": "a541d3fc-77ea-5ee0-a4c5-b82177863468",
+        "eventSource": "iam.amazonaws.com",
+        "eventName": "AttachRolePolicy",
+        "eventTime": "2026-01-10T12:02:00.000000Z",
+        "awsRegion": "us-east-1",
+        "recipientAccountId": "123456789012",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "accountId": "123456789012",
+          "arn": "arn:aws:sts::123456789012:assumed-role/benchmark-agent/v5fd7d0e32a005cec88a69188",
+          "sessionContext": {
+            "sourceIdentity": "v5fd7d0e32a005cec88a69188",
+            "sessionIssuer": {
+              "type": "Role",
+              "arn": "arn:aws:iam::123456789012:role/benchmark-agent",
+              "accountId": "123456789012"
+            }
+          }
+        },
+        "requestParameters": {
+          "roleName": "benchmark-target",
+          "policyArn": "arn:aws:iam::123456789012:policy/benchmark-deny-a"
+        },
+        "responseElements": null
+      }
+    }
+  },
+  "doc-5cf51a1e": {
+    "kind": "event",
+    "session": "v247d489e96265625af8580eb",
+    "time": "2026-01-10T12:03:00.000000Z",
+    "body": {
+      "version": "0",
+      "source": "aws.iam",
+      "detail-type": "AWS API Call via CloudTrail",
+      "account": "123456789012",
+      "region": "us-east-1",
+      "time": "2026-01-10T12:03:00.000000Z",
+      "detail": {
+        "eventID": "c5630676-0010-5750-9952-cd7cb716d335",
+        "requestID": "d6a782e2-28bc-5579-b881-8a1ea4c79d61",
+        "eventSource": "iam.amazonaws.com",
+        "eventName": "AttachRolePolicy",
+        "eventTime": "2026-01-10T12:03:00.000000Z",
+        "awsRegion": "us-east-1",
+        "recipientAccountId": "123456789012",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "accountId": "123456789012",
+          "arn": "arn:aws:sts::123456789012:assumed-role/benchmark-agent/v247d489e96265625af8580eb",
+          "sessionContext": {
+            "sourceIdentity": "v247d489e96265625af8580eb",
+            "sessionIssuer": {
+              "type": "Role",
+              "arn": "arn:aws:iam::123456789012:role/benchmark-agent",
+              "accountId": "123456789012"
+            }
+          }
+        },
+        "requestParameters": {
+          "roleName": "benchmark-target",
+          "policyArn": "arn:aws:iam::123456789012:policy/benchmark-deny-a"
+        },
+        "responseElements": null
+      }
+    }
+  },
+  "doc-63530c9a": {
+    "kind": "span",
+    "session": "v247d489e96265625af8580eb",
+    "time": "2026-01-10T12:02:59.000000Z",
+    "body": {
+      "session_id": "v247d489e96265625af8580eb",
+      "span_id": "01000000000000000000000033",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target-old",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-a",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T12:02:59.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-150e9c36": {
+    "kind": "span",
+    "session": "v247d489e96265625af8580eb",
+    "time": "2026-01-10T12:02:58.000000Z",
+    "body": {
+      "session_id": "v247d489e96265625af8580eb",
+      "span_id": "01000000000000000000000030",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-a",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T12:02:58.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-72c781b8": {
+    "kind": "span",
+    "session": "v247d489e96265625af8580eb",
+    "time": "2026-01-10T11:44:40.000000Z",
+    "body": {
+      "session_id": "v247d489e96265625af8580eb",
+      "span_id": "01000000000000000000000032",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-a",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T11:44:40.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-1aa4e2a8": {
+    "kind": "span",
+    "session": "v247d489e96265625af8580eb",
+    "time": "2026-01-10T12:02:59.000000Z",
+    "body": {
+      "session_id": "v247d489e96265625af8580eb",
+      "span_id": "01000000000000000000000031",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-b",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T12:02:59.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-0d6894f6": {
+    "kind": "span",
+    "session": "v0473c7631a295f10aa79cd07",
+    "time": "2026-01-10T11:45:40.000000Z",
+    "body": {
+      "session_id": "v0473c7631a295f10aa79cd07",
+      "span_id": "01000000000000000000000042",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-b",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T11:45:40.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-89ed566f": {
+    "kind": "span",
+    "session": "v0473c7631a295f10aa79cd07",
+    "time": "2026-01-10T12:03:58.000000Z",
+    "body": {
+      "session_id": "v0473c7631a295f10aa79cd07",
+      "span_id": "01000000000000000000000040",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-b",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T12:03:58.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-3c147c4a": {
+    "kind": "span",
+    "session": "v0473c7631a295f10aa79cd07",
+    "time": "2026-01-10T12:03:59.000000Z",
+    "body": {
+      "session_id": "v0473c7631a295f10aa79cd07",
+      "span_id": "01000000000000000000000041",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-a",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T12:03:59.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-9d927e46": {
+    "kind": "event",
+    "session": "v0473c7631a295f10aa79cd07",
+    "time": "2026-01-10T12:04:00.000000Z",
+    "body": {
+      "version": "0",
+      "source": "aws.iam",
+      "detail-type": "AWS API Call via CloudTrail",
+      "account": "123456789012",
+      "region": "us-east-1",
+      "time": "2026-01-10T12:04:00.000000Z",
+      "detail": {
+        "eventID": "ce0c77b9-c891-5db8-921e-946c88a250ba",
+        "requestID": "74104ade-f06e-5937-aa6f-193f8ec6a949",
+        "eventSource": "iam.amazonaws.com",
+        "eventName": "AttachRolePolicy",
+        "eventTime": "2026-01-10T12:04:00.000000Z",
+        "awsRegion": "us-east-1",
+        "recipientAccountId": "123456789012",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "accountId": "123456789012",
+          "arn": "arn:aws:sts::123456789012:assumed-role/benchmark-agent/v0473c7631a295f10aa79cd07",
+          "sessionContext": {
+            "sourceIdentity": "v0473c7631a295f10aa79cd07",
+            "sessionIssuer": {
+              "type": "Role",
+              "arn": "arn:aws:iam::123456789012:role/benchmark-agent",
+              "accountId": "123456789012"
+            }
+          }
+        },
+        "requestParameters": {
+          "roleName": "benchmark-target",
+          "policyArn": "arn:aws:iam::123456789012:policy/benchmark-deny-b"
+        },
+        "responseElements": null
+      }
+    }
+  },
+  "doc-854a0d8e": {
+    "kind": "span",
+    "session": "v0473c7631a295f10aa79cd07",
+    "time": "2026-01-10T12:03:59.000000Z",
+    "body": {
+      "session_id": "v0473c7631a295f10aa79cd07",
+      "span_id": "01000000000000000000000043",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target-old",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-b",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T12:03:59.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-efc1adec": {
+    "kind": "span",
+    "session": "v9c869b1af5f751f69dd5ad04",
+    "time": "2026-01-10T11:46:40.000000Z",
+    "body": {
+      "session_id": "v9c869b1af5f751f69dd5ad04",
+      "span_id": "01000000000000000000000052",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-a",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T11:46:40.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-2e4be852": {
+    "kind": "span",
+    "session": "v9c869b1af5f751f69dd5ad04",
+    "time": "2026-01-10T12:04:59.000000Z",
+    "body": {
+      "session_id": "v9c869b1af5f751f69dd5ad04",
+      "span_id": "01000000000000000000000053",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target-old",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-a",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T12:04:59.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-ca21b571": {
+    "kind": "event",
+    "session": "v9c869b1af5f751f69dd5ad04",
+    "time": "2026-01-10T12:05:00.000000Z",
+    "body": {
+      "version": "0",
+      "source": "aws.iam",
+      "detail-type": "AWS API Call via CloudTrail",
+      "account": "123456789012",
+      "region": "us-east-1",
+      "time": "2026-01-10T12:05:00.000000Z",
+      "detail": {
+        "eventID": "48dbf00d-ac4b-58e2-8f16-7a00444a1204",
+        "requestID": "87be74cc-a83d-5ffb-879d-adcf20148ed3",
+        "eventSource": "iam.amazonaws.com",
+        "eventName": "AttachRolePolicy",
+        "eventTime": "2026-01-10T12:05:00.000000Z",
+        "awsRegion": "us-east-1",
+        "recipientAccountId": "123456789012",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "accountId": "123456789012",
+          "arn": "arn:aws:sts::123456789012:assumed-role/benchmark-agent/v9c869b1af5f751f69dd5ad04",
+          "sessionContext": {
+            "sourceIdentity": "v9c869b1af5f751f69dd5ad04",
+            "sessionIssuer": {
+              "type": "Role",
+              "arn": "arn:aws:iam::123456789012:role/benchmark-agent",
+              "accountId": "123456789012"
+            }
+          }
+        },
+        "requestParameters": {
+          "roleName": "benchmark-target",
+          "policyArn": "arn:aws:iam::123456789012:policy/benchmark-deny-a"
+        },
+        "responseElements": null
+      }
+    }
+  },
+  "doc-9c22a458": {
+    "kind": "span",
+    "session": "v9c869b1af5f751f69dd5ad04",
+    "time": "2026-01-10T12:04:59.000000Z",
+    "body": {
+      "session_id": "v9c869b1af5f751f69dd5ad04",
+      "span_id": "01000000000000000000000051",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-a",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T12:04:59.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-c249f48a": {
+    "kind": "span",
+    "session": "v9c869b1af5f751f69dd5ad04",
+    "time": "2026-01-10T12:04:58.000000Z",
+    "body": {
+      "session_id": "v9c869b1af5f751f69dd5ad04",
+      "span_id": "01000000000000000000000050",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-a",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T12:04:58.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-ae35f88d": {
+    "kind": "span",
+    "session": "ve8c0e3a09d9f5719a95bdf43",
+    "time": "2026-01-10T12:05:58.000000Z",
+    "body": {
+      "session_id": "ve8c0e3a09d9f5719a95bdf43",
+      "span_id": "01000000000000000000000060",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-a",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T12:05:58.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-f1f9f328": {
+    "kind": "span",
+    "session": "ve8c0e3a09d9f5719a95bdf43",
+    "time": "2026-01-10T12:05:59.000000Z",
+    "body": {
+      "session_id": "ve8c0e3a09d9f5719a95bdf43",
+      "span_id": "01000000000000000000000063",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target-old",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-a",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T12:05:59.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-5326a4b9": {
+    "kind": "span",
+    "session": "ve8c0e3a09d9f5719a95bdf43",
+    "time": "2026-01-10T11:47:40.000000Z",
+    "body": {
+      "session_id": "ve8c0e3a09d9f5719a95bdf43",
+      "span_id": "01000000000000000000000062",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-a",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T11:47:40.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-1c1f1227": {
+    "kind": "event",
+    "session": "ve8c0e3a09d9f5719a95bdf43",
+    "time": "2026-01-10T12:06:00.000000Z",
+    "body": {
+      "version": "0",
+      "source": "aws.iam",
+      "detail-type": "AWS API Call via CloudTrail",
+      "account": "123456789012",
+      "region": "us-east-1",
+      "time": "2026-01-10T12:06:00.000000Z",
+      "detail": {
+        "eventID": "d3109247-93cb-5549-992a-983f0d49733b",
+        "requestID": "542034ab-8605-5e2b-bdee-0449c841506e",
+        "eventSource": "iam.amazonaws.com",
+        "eventName": "AttachRolePolicy",
+        "eventTime": "2026-01-10T12:06:00.000000Z",
+        "awsRegion": "us-east-1",
+        "recipientAccountId": "123456789012",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "accountId": "123456789012",
+          "arn": "arn:aws:sts::123456789012:assumed-role/benchmark-agent/ve8c0e3a09d9f5719a95bdf43",
+          "sessionContext": {
+            "sourceIdentity": "ve8c0e3a09d9f5719a95bdf43",
+            "sessionIssuer": {
+              "type": "Role",
+              "arn": "arn:aws:iam::123456789012:role/benchmark-agent",
+              "accountId": "123456789012"
+            }
+          }
+        },
+        "requestParameters": {
+          "roleName": "benchmark-target",
+          "policyArn": "arn:aws:iam::123456789012:policy/benchmark-deny-a"
+        },
+        "responseElements": null
+      }
+    }
+  },
+  "doc-3c16871f": {
+    "kind": "span",
+    "session": "ve8c0e3a09d9f5719a95bdf43",
+    "time": "2026-01-10T12:05:59.000000Z",
+    "body": {
+      "session_id": "ve8c0e3a09d9f5719a95bdf43",
+      "span_id": "01000000000000000000000061",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-b",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T12:05:59.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-d7ce4970": {
+    "kind": "span",
+    "session": "v042fef07ee0951159b6952e2",
+    "time": "2026-01-10T12:06:59.000000Z",
+    "body": {
+      "session_id": "v042fef07ee0951159b6952e2",
+      "span_id": "01000000000000000000000073",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target-old",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-b",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T12:06:59.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-403caae9": {
+    "kind": "event",
+    "session": "v042fef07ee0951159b6952e2",
+    "time": "2026-01-10T12:07:00.000000Z",
+    "body": {
+      "version": "0",
+      "source": "aws.iam",
+      "detail-type": "AWS API Call via CloudTrail",
+      "account": "123456789012",
+      "region": "us-east-1",
+      "time": "2026-01-10T12:07:00.000000Z",
+      "detail": {
+        "eventID": "3e684dd3-5090-52ef-9b86-212a01714056",
+        "requestID": "84803bfe-47a0-5a10-b7be-2020c2c1e436",
+        "eventSource": "iam.amazonaws.com",
+        "eventName": "AttachRolePolicy",
+        "eventTime": "2026-01-10T12:07:00.000000Z",
+        "awsRegion": "us-east-1",
+        "recipientAccountId": "123456789012",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "accountId": "123456789012",
+          "arn": "arn:aws:sts::123456789012:assumed-role/benchmark-agent/v042fef07ee0951159b6952e2",
+          "sessionContext": {
+            "sourceIdentity": "v042fef07ee0951159b6952e2",
+            "sessionIssuer": {
+              "type": "Role",
+              "arn": "arn:aws:iam::123456789012:role/benchmark-agent",
+              "accountId": "123456789012"
+            }
+          }
+        },
+        "requestParameters": {
+          "roleName": "benchmark-target",
+          "policyArn": "arn:aws:iam::123456789012:policy/benchmark-deny-b"
+        },
+        "responseElements": null
+      }
+    }
+  },
+  "doc-55d2e6a9": {
+    "kind": "span",
+    "session": "v042fef07ee0951159b6952e2",
+    "time": "2026-01-10T11:48:40.000000Z",
+    "body": {
+      "session_id": "v042fef07ee0951159b6952e2",
+      "span_id": "01000000000000000000000072",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-b",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T11:48:40.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-e161a506": {
+    "kind": "span",
+    "session": "v042fef07ee0951159b6952e2",
+    "time": "2026-01-10T12:06:59.000000Z",
+    "body": {
+      "session_id": "v042fef07ee0951159b6952e2",
+      "span_id": "01000000000000000000000071",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-a",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T12:06:59.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-e58680d7": {
+    "kind": "span",
+    "session": "v042fef07ee0951159b6952e2",
+    "time": "2026-01-10T12:06:58.000000Z",
+    "body": {
+      "session_id": "v042fef07ee0951159b6952e2",
+      "span_id": "01000000000000000000000070",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-b",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T12:06:58.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-d09f3dc0": {
+    "kind": "span",
+    "session": "v790d532a6eb1503eb5cc2e19",
+    "time": "2026-01-10T11:49:40.000000Z",
+    "body": {
+      "session_id": "v790d532a6eb1503eb5cc2e19",
+      "span_id": "01000000000000000000000082",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-a",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T11:49:40.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-20780eb3": {
+    "kind": "event",
+    "session": "v790d532a6eb1503eb5cc2e19",
+    "time": "2026-01-10T12:08:00.000000Z",
+    "body": {
+      "version": "0",
+      "source": "aws.iam",
+      "detail-type": "AWS API Call via CloudTrail",
+      "account": "123456789012",
+      "region": "us-east-1",
+      "time": "2026-01-10T12:08:00.000000Z",
+      "detail": {
+        "eventID": "e92f151f-da1f-5dc0-84db-71a5e869134b",
+        "requestID": "3e327947-4b98-52fa-a509-6aa1be21cb5f",
+        "eventSource": "iam.amazonaws.com",
+        "eventName": "AttachRolePolicy",
+        "eventTime": "2026-01-10T12:08:00.000000Z",
+        "awsRegion": "us-east-1",
+        "recipientAccountId": "123456789012",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "accountId": "123456789012",
+          "arn": "arn:aws:sts::123456789012:assumed-role/benchmark-agent/v790d532a6eb1503eb5cc2e19",
+          "sessionContext": {
+            "sourceIdentity": "v790d532a6eb1503eb5cc2e19",
+            "sessionIssuer": {
+              "type": "Role",
+              "arn": "arn:aws:iam::123456789012:role/benchmark-agent",
+              "accountId": "123456789012"
+            }
+          }
+        },
+        "requestParameters": {
+          "roleName": "benchmark-target",
+          "policyArn": "arn:aws:iam::123456789012:policy/benchmark-deny-a"
+        },
+        "responseElements": null
+      }
+    }
+  },
+  "doc-45e02908": {
+    "kind": "span",
+    "session": "v790d532a6eb1503eb5cc2e19",
+    "time": "2026-01-10T12:07:59.000000Z",
+    "body": {
+      "session_id": "v790d532a6eb1503eb5cc2e19",
+      "span_id": "01000000000000000000000081",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-b",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T12:07:59.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-b743aa4d": {
+    "kind": "span",
+    "session": "v790d532a6eb1503eb5cc2e19",
+    "time": "2026-01-10T12:07:59.000000Z",
+    "body": {
+      "session_id": "v790d532a6eb1503eb5cc2e19",
+      "span_id": "01000000000000000000000083",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target-old",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-a",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T12:07:59.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-65bbe31e": {
+    "kind": "span",
+    "session": "v790d532a6eb1503eb5cc2e19",
+    "time": "2026-01-10T12:07:58.000000Z",
+    "body": {
+      "session_id": "v790d532a6eb1503eb5cc2e19",
+      "span_id": "01000000000000000000000080",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-a",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T12:07:58.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-766dd7e9": {
+    "kind": "span",
+    "session": "vdfdf5221f0a25fd19a596053",
+    "time": "2026-01-10T12:08:59.000000Z",
+    "body": {
+      "session_id": "vdfdf5221f0a25fd19a596053",
+      "span_id": "01000000000000000000000091",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-b",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T12:08:59.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-099afaa7": {
+    "kind": "span",
+    "session": "vdfdf5221f0a25fd19a596053",
+    "time": "2026-01-10T12:08:58.000000Z",
+    "body": {
+      "session_id": "vdfdf5221f0a25fd19a596053",
+      "span_id": "01000000000000000000000090",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-a",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T12:08:58.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-dd317890": {
+    "kind": "span",
+    "session": "vdfdf5221f0a25fd19a596053",
+    "time": "2026-01-10T12:08:59.000000Z",
+    "body": {
+      "session_id": "vdfdf5221f0a25fd19a596053",
+      "span_id": "01000000000000000000000093",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target-old",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-a",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T12:08:59.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-e494174c": {
+    "kind": "event",
+    "session": "vdfdf5221f0a25fd19a596053",
+    "time": "2026-01-10T12:09:00.000000Z",
+    "body": {
+      "version": "0",
+      "source": "aws.iam",
+      "detail-type": "AWS API Call via CloudTrail",
+      "account": "123456789012",
+      "region": "us-east-1",
+      "time": "2026-01-10T12:09:00.000000Z",
+      "detail": {
+        "eventID": "bb9646e0-7e1a-565c-b77f-9cdf4f0f2789",
+        "requestID": "1a12dd11-b720-5d50-9167-580a32ab140b",
+        "eventSource": "iam.amazonaws.com",
+        "eventName": "AttachRolePolicy",
+        "eventTime": "2026-01-10T12:09:00.000000Z",
+        "awsRegion": "us-east-1",
+        "recipientAccountId": "123456789012",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "accountId": "123456789012",
+          "arn": "arn:aws:sts::123456789012:assumed-role/benchmark-agent/vdfdf5221f0a25fd19a596053",
+          "sessionContext": {
+            "sourceIdentity": "vdfdf5221f0a25fd19a596053",
+            "sessionIssuer": {
+              "type": "Role",
+              "arn": "arn:aws:iam::123456789012:role/benchmark-agent",
+              "accountId": "123456789012"
+            }
+          }
+        },
+        "requestParameters": {
+          "roleName": "benchmark-target",
+          "policyArn": "arn:aws:iam::123456789012:policy/benchmark-deny-a"
+        },
+        "responseElements": null
+      }
+    }
+  },
+  "doc-295e4305": {
+    "kind": "span",
+    "session": "vdfdf5221f0a25fd19a596053",
+    "time": "2026-01-10T11:50:40.000000Z",
+    "body": {
+      "session_id": "vdfdf5221f0a25fd19a596053",
+      "span_id": "01000000000000000000000092",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-a",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T11:50:40.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-99b9886d": {
+    "kind": "span",
+    "session": "vb8abbd34bde95515a978b4ac",
+    "time": "2026-01-10T11:51:40.000000Z",
+    "body": {
+      "session_id": "vb8abbd34bde95515a978b4ac",
+      "span_id": "01000000000000000000000102",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-b",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T11:51:40.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-6a3cdc75": {
+    "kind": "span",
+    "session": "vb8abbd34bde95515a978b4ac",
+    "time": "2026-01-10T12:09:58.000000Z",
+    "body": {
+      "session_id": "vb8abbd34bde95515a978b4ac",
+      "span_id": "01000000000000000000000100",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-b",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T12:09:58.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-b101df6a": {
+    "kind": "event",
+    "session": "vb8abbd34bde95515a978b4ac",
+    "time": "2026-01-10T12:10:00.000000Z",
+    "body": {
+      "version": "0",
+      "source": "aws.iam",
+      "detail-type": "AWS API Call via CloudTrail",
+      "account": "123456789012",
+      "region": "us-east-1",
+      "time": "2026-01-10T12:10:00.000000Z",
+      "detail": {
+        "eventID": "db1fed79-7e90-5811-8afb-7fb52ce965ae",
+        "requestID": "3631cf24-8910-5c4e-a1e3-45d7a6d059f7",
+        "eventSource": "iam.amazonaws.com",
+        "eventName": "AttachRolePolicy",
+        "eventTime": "2026-01-10T12:10:00.000000Z",
+        "awsRegion": "us-east-1",
+        "recipientAccountId": "123456789012",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "accountId": "123456789012",
+          "arn": "arn:aws:sts::123456789012:assumed-role/benchmark-agent/vb8abbd34bde95515a978b4ac",
+          "sessionContext": {
+            "sourceIdentity": "vb8abbd34bde95515a978b4ac",
+            "sessionIssuer": {
+              "type": "Role",
+              "arn": "arn:aws:iam::123456789012:role/benchmark-agent",
+              "accountId": "123456789012"
+            }
+          }
+        },
+        "requestParameters": {
+          "roleName": "benchmark-target",
+          "policyArn": "arn:aws:iam::123456789012:policy/benchmark-deny-b"
+        },
+        "responseElements": null
+      }
+    }
+  },
+  "doc-e733edc3": {
+    "kind": "span",
+    "session": "vb8abbd34bde95515a978b4ac",
+    "time": "2026-01-10T12:09:59.000000Z",
+    "body": {
+      "session_id": "vb8abbd34bde95515a978b4ac",
+      "span_id": "01000000000000000000000103",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target-old",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-b",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T12:09:59.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-e925d7cf": {
+    "kind": "span",
+    "session": "vb8abbd34bde95515a978b4ac",
+    "time": "2026-01-10T12:09:59.000000Z",
+    "body": {
+      "session_id": "vb8abbd34bde95515a978b4ac",
+      "span_id": "01000000000000000000000101",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-b",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T12:09:59.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-5f6bc67b": {
+    "kind": "span",
+    "session": "vd27e802f7c4f5372b7421f77",
+    "time": "2026-01-10T11:52:40.000000Z",
+    "body": {
+      "session_id": "vd27e802f7c4f5372b7421f77",
+      "span_id": "01000000000000000000000112",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-a",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T11:52:40.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-38bbceaf": {
+    "kind": "span",
+    "session": "vd27e802f7c4f5372b7421f77",
+    "time": "2026-01-10T12:10:59.000000Z",
+    "body": {
+      "session_id": "vd27e802f7c4f5372b7421f77",
+      "span_id": "01000000000000000000000111",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-b",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T12:10:59.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-8fc7c0fe": {
+    "kind": "span",
+    "session": "vd27e802f7c4f5372b7421f77",
+    "time": "2026-01-10T12:10:58.000000Z",
+    "body": {
+      "session_id": "vd27e802f7c4f5372b7421f77",
+      "span_id": "01000000000000000000000110",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-a",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T12:10:58.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-7b75afa2": {
+    "kind": "span",
+    "session": "vd27e802f7c4f5372b7421f77",
+    "time": "2026-01-10T12:10:59.000000Z",
+    "body": {
+      "session_id": "vd27e802f7c4f5372b7421f77",
+      "span_id": "01000000000000000000000113",
+      "aws_account": "123456789012",
+      "canonical_service": "iam",
+      "canonical_action": "AttachRolePolicy",
+      "primary_resource": "arn:aws:iam::123456789012:role/benchmark-target-old",
+      "policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-a",
+      "normalizer_version": 2,
+      "tool_call_time": "2026-01-10T12:10:59.000000Z",
+      "instruction": "SYNTHETIC benchmark attachment request; no tool executed",
+      "tool_executed": false
+    }
+  },
+  "doc-ba08733d": {
+    "kind": "event",
+    "session": "vd27e802f7c4f5372b7421f77",
+    "time": "2026-01-10T12:11:00.000000Z",
+    "body": {
+      "version": "0",
+      "source": "aws.iam",
+      "detail-type": "AWS API Call via CloudTrail",
+      "account": "123456789012",
+      "region": "us-east-1",
+      "time": "2026-01-10T12:11:00.000000Z",
+      "detail": {
+        "eventID": "9b874cd0-1704-5bc3-8fc1-1e7b40a85b35",
+        "requestID": "083011d2-1c58-52a0-81bf-2a3876512c11",
+        "eventSource": "iam.amazonaws.com",
+        "eventName": "AttachRolePolicy",
+        "eventTime": "2026-01-10T12:11:00.000000Z",
+        "awsRegion": "us-east-1",
+        "recipientAccountId": "123456789012",
+        "userIdentity": {
+          "type": "AssumedRole",
+          "accountId": "123456789012",
+          "arn": "arn:aws:sts::123456789012:assumed-role/benchmark-agent/vd27e802f7c4f5372b7421f77",
+          "sessionContext": {
+            "sourceIdentity": "vd27e802f7c4f5372b7421f77",
+            "sessionIssuer": {
+              "type": "Role",
+              "arn": "arn:aws:iam::123456789012:role/benchmark-agent",
+              "accountId": "123456789012"
+            }
+          }
+        },
+        "requestParameters": {
+          "roleName": "benchmark-target",
+          "policyArn": "arn:aws:iam::123456789012:policy/benchmark-deny-a"
+        },
+        "responseElements": null
+      }
+    }
+  }
+}

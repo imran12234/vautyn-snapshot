@@ -1,0 +1,30 @@
+# Independent-agent test support
+
+Actual source snapshot from the owner’s local `/Users/imran/vautyn-independent-agent` on 2026-10-01, vendored with explicit owner approval for reproducible offline tests. The original project had no commits, remote, or license file. Source and package configuration are copied byte for byte; no implementation was invented. No environments, credentials, journals, historical evidence, or original acceptance README were copied.
+
+CI installs a newly built Vautyn wheel into this project’s isolated `.venv`. This validates current SDK installation and mocked integration, not historical wheel acceptance or live AWS activity. The original sibling project remains untouched.
+
+Snapshot SHA-256:
+
+```text
+85c3062edd5c0ad05055b2f21e404eaa2f66ae50167e1e4babb81a04271b73bc  pyproject.toml
+5aa689d7e0d05bfc1c4d69600dca49cec9852648275a574e78d70260703d9454  src/independent_agent/__init__.py
+32508a9da906a4920316e33182898ada10f8acf253fd4538a0e8a9cde8c379cf  src/independent_agent/__main__.py
+23fd99de881586f226f542b496f4c7c4e8528788f6abafc0498252e4834d0861  src/independent_agent/acceptance_context.py
+fe66ae3b4074cc69161cdcfca54efd44997f543e33ded65b9ec6424fdf969c9b  src/independent_agent/aws_adapter.py
+52b87f49372a2c2920bb2acb8b277cdc3907993b2cf3d16b56b18fb64b676bf3  src/independent_agent/caps.py
+22f39788b7d47e9bc2ba1b2ed1eecc94c09b53819531f2510169e492aeaf5cfb  src/independent_agent/case_b_context.py
+d7494a66df71e7f9a7f0d52e282c5b7b57ecd97a168a3b9367e4272881674e97  src/independent_agent/cli.py
+3e2c907b180db12a40248cf9e156277868e76c67bcbd497d10583fe893d2a3fc  src/independent_agent/journal.py
+0b09ed20bf9181ff5a38f519ae62eef128aa70528cbfca5be784087b5b45e6e6  src/independent_agent/live_clients.py
+b1f8af18ccd9322e30f6c7e0f71d47d04618a9a35f8940166cc44a82cb61759c  src/independent_agent/live_orchestrate.py
+72e5895eca23405163537d52351566abaf474683cee4c777d422730749f47b24  src/independent_agent/live_runtime.py
+48a879ece3e7ed2b2e5ae6c7844939a2128a26db04ec79498f31886c014ad65b  src/independent_agent/live_scope.py
+9499e632ba718bac85e1da4791d67326b731cc855d3e43759ef17ed687bca8fc  src/independent_agent/mock_runtime.py
+7aedbb6757ce7c5f206482c202e149a34ace94f6eeeea9fb65a3afcf77ace5e5  src/independent_agent/models.py
+82d9b2cb014b8741872c5b73812272c46a148efac24c789defd197ff7f07700f  src/independent_agent/orchestrate.py
+e155c4012bf608d8829864984bc73a82739164a050c25b0952196dccb94341a3  src/independent_agent/sanitize.py
+9968359cb2474da68201e88044f0e24c02fd7be7578203b2fdcc3429e289125c  src/independent_agent/session_adapter.py
+fd412217fe01ab9574b2d4bb86365700ce76ce7582764b731c445b57f5f4d04f  src/independent_agent/tool.py
+b5cb4252cce68631c20dd0b94791272f48edc1d1a1240cff60548cac27ccb2e1  src/independent_agent/validation.py
+```

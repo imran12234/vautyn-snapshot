@@ -1,0 +1,67 @@
+{
+  "attribution": {
+    "matched_span_id": "01M3WT0RD8V941GSFXMRPN7H5Q",
+    "status": "match"
+  },
+  "collector": {
+    "outcome": "accepted",
+    "reason": "accepted",
+    "status_code": 201
+  },
+  "command_log": "release-harness-2abdb698fa7a449e8b9fe710b7137e2e.log",
+  "finished_at": "2026-10-01T22:41:09.906344+00:00",
+  "git_commit": "963617c6d39738dcf77d9513dd4d71e8fb6c7789",
+  "ids": {
+    "aws_account": "623242866475",
+    "event_id": "fbc0c4cb-842e-4c35-a808-713e8716afc1",
+    "iam_request_id": "762d3a86-32c1-4828-a324-4ecbf8da2859",
+    "session_id": "v5988105b8867421f90be8d045cf28dc4",
+    "span_id": "01M3WT0RD8V941GSFXMRPN7H5Q"
+  },
+  "label": "live",
+  "live_action": "executed",
+  "mode": "live-quickstart",
+  "policy": {
+    "outcomes": [
+      "within_boundary"
+    ]
+  },
+  "poll_waits": 1,
+  "quickstart_sha256": "c124863faa3204200e85a968e9ce7f23710d98c36682fdfb5d10e2009ca75eb1",
+  "run_id": "2abdb698fa7a449e8b9fe710b7137e2e",
+  "stage": "event_lookup",
+  "started_at": "2026-10-01T22:40:15.856116+00:00",
+  "status": "passed",
+  "steps": [
+    "document_parsed",
+    "preflight_passed",
+    "investigator_ready",
+    "section1_exports",
+    "section2_install",
+    "section3_agent_saved",
+    "section3_started",
+    "section3_run",
+    "correlation_found",
+    "event_lookup_validated"
+  ],
+  "timings": {
+    "agent_save_seconds": 0.0023472500033676624,
+    "agent_saved_at": "2026-10-01T22:40:32.287697+00:00",
+    "correlation_found_at": "2026-10-01T22:41:09.739960+00:00",
+    "document_parsed_at": "2026-10-01T22:40:15.995248+00:00",
+    "event_lookup_done_at": "2026-10-01T22:41:09.904417+00:00",
+    "iam_completed_at": "2026-10-01T22:40:36.314158+00:00",
+    "investigator_ready_at": "2026-10-01T22:40:18.615828+00:00",
+    "preflight_done_at": "2026-10-01T22:40:17.096331+00:00",
+    "section1_done_at": "2026-10-01T22:40:24.189845+00:00",
+    "section1_seconds": 5.573234666022472,
+    "section1_started_at": "2026-10-01T22:40:18.616568+00:00",
+    "section2_done_at": "2026-10-01T22:40:32.285361+00:00",
+    "section2_seconds": 8.09554437501356,
+    "section2_started_at": "2026-10-01T22:40:24.189886+00:00",
+    "section3_done_at": "2026-10-01T22:40:36.421561+00:00",
+    "section3_seconds": 4.133509875042364,
+    "section3_started_at": "2026-10-01T22:40:32.288074+00:00"
+  },
+  "wheel_sha256": "8f082d452918a7b28d7ac699f160a24601dc5b81045ca84401c56e11bfe32be6"
+}

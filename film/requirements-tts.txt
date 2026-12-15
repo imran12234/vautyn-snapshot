@@ -1,0 +1,12 @@
+# Python 3.10–3.12, isolated in film/.venv-tts. No service credentials.
+kokoro==0.9.4
+misaki[en]==0.9.4
+torch==2.6.0
+transformers==4.49.0
+huggingface-hub==0.29.3
+numpy==1.26.4
+soundfile==0.13.1
+spacy==3.8.4
+typer==0.15.2
+click==8.1.8
+en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl

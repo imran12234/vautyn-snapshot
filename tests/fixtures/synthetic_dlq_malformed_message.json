@@ -1,0 +1,8 @@
+{
+  "vautyn_acceptance": {
+    "kind": "synthetic-dlq-malformed",
+    "label": "SYNTHETIC malformed SQS body. Not an EventBridge or CloudTrail envelope. The token uniquely identifies this payload if a later authorized DLQ ReceiveMessage is granted. Never receive from the source queue.",
+    "token": "VAUTYN-SYNTHETIC-DLQ-MALFORMED-298cb54a"
+  },
+  "not_an_eventbridge_envelope": true
+}

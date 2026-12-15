@@ -1,0 +1,31 @@
+0.000s — Your agent changed IAM.
+Illustrative opening · fixture-led film
+Your agent just changed an IAM role. AWS recorded it. But which tool call did it, and did it do what it said?
+
+8.433s — Two records. One comparison.
+Illustrative flow · product architecture
+Vautyn puts the agent's own account beside the record AWS kept independently. Trace actions. Spot mismatches. See where evidence is missing.
+
+19.517s — The records agree.
+Product UI · fixture data · policy finding: local test data
+Action, role, policy: they agree. One tool call, attributed. And separately, within the boundary.
+
+29.217s — The difference matters.
+Product UI · fixture data · sanitized live projection: F8-IAM
+Here the agent named one policy. AWS recorded another. Vautyn won't paper over it.
+
+38.717s — A missing fact stays missing.
+Product UI · fixture data · policy finding: local test data
+AWS didn't record the target. The agent's claim can't fill the gap.
+
+46.167s — Too close to call.
+Product UI · fixture data · sanitized live projection: F3b-2
+Both calls agree. Too close to call. No winner.
+
+52.017s — Why Vautyn
+Product properties · current architecture
+Why Vautyn? AWS's record is the authority. Gaps stay visible. Evidence is write-once. And it runs in your account.
+
+61.367s — Agent actions. Explained.
+Vautyn · local fixture demonstration
+Every claim, checked against the record. Vautyn.

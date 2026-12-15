@@ -1,0 +1,11 @@
+# Runtime dependencies for the Python 3.12 x86_64 correlation worker.
+# Every transitive dependency is pinned; build_lambda.py installs no extras.
+boto3==1.43.80
+botocore==1.43.80
+jmespath==1.1.0
+python-dateutil==2.9.0.post0
+python-ulid==3.1.0
+s3transfer==0.19.2
+six==1.17.0
+typing-extensions==4.16.0
+urllib3==2.7.0

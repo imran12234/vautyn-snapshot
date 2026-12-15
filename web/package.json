@@ -1,0 +1,42 @@
+{
+  "name": "vautyn-timeline",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "landing": "node scripts/stage-product-film.mjs && vite --host 127.0.0.1 --port 4175",
+    "build": "tsc --noEmit && vite build",
+    "build:verify": "tsc --noEmit && vite build --outDir ../build/frontend/part5-2-investigator-ui --emptyOutDir",
+    "build:part5-3": "tsc --noEmit && vite build --outDir ../build/frontend/part5-3-investigator-ui --emptyOutDir",
+    "build:vercel": "npm run build && node scripts/stage-product-film.mjs --dist && node scripts/publish-landing-index.mjs",
+    "test": "vitest run",
+    "build:investigator": "tsc --noEmit && vite build --mode investigator",
+    "stage:film": "node scripts/stage-product-film.mjs"
+  },
+  "dependencies": {
+    "@radix-ui/react-accordion": "1.2.12",
+    "@radix-ui/react-slot": "1.2.4",
+    "@vercel/analytics": "2.0.1",
+    "aws4fetch": "1.0.20",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "lucide-react": "0.468.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "tailwind-merge": "3.4.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.1.18",
+    "@testing-library/jest-dom": "6.9.1",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.7",
+    "@types/react": "18.3.31",
+    "@types/react-dom": "18.3.7",
+    "@vitejs/plugin-react": "4.7.0",
+    "jsdom": "25.0.1",
+    "tailwindcss": "4.1.18",
+    "typescript": "5.9.3",
+    "vite": "5.4.21",
+    "vitest": "2.1.9"
+  }
+}

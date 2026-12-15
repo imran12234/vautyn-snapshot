@@ -1,0 +1,36 @@
+{
+  "hits": [
+    {
+      "id": "doc-501e6103",
+      "kind": "span",
+      "session": "v5fd7d0e32a005cec88a69188",
+      "time": "2026-01-10T12:01:59.000000Z"
+    },
+    {
+      "id": "doc-786f6c7b",
+      "kind": "span",
+      "session": "v5fd7d0e32a005cec88a69188",
+      "time": "2026-01-10T12:01:59.000000Z"
+    },
+    {
+      "id": "doc-b63a3a3b",
+      "kind": "span",
+      "session": "v5fd7d0e32a005cec88a69188",
+      "time": "2026-01-10T11:43:40.000000Z"
+    },
+    {
+      "id": "doc-d0c2aa71",
+      "kind": "event",
+      "session": "v5fd7d0e32a005cec88a69188",
+      "time": "2026-01-10T12:02:00.000000Z"
+    },
+    {
+      "id": "doc-ff5c0ad4",
+      "kind": "span",
+      "session": "v5fd7d0e32a005cec88a69188",
+      "time": "2026-01-10T12:01:58.000000Z"
+    }
+  ],
+  "total": 5,
+  "next_page": null
+}

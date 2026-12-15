@@ -1,0 +1,1818 @@
+{
+  "schema_version": 1,
+  "version": "field-v2",
+  "approval": "pending_owner_review",
+  "drafted_by": "Reviewer, independent of the implementer. The implementer must not edit expected answers; corrections go to a reviewed field-v2.1.",
+  "label": "live, with an offline section",
+  "plan_reference": "docs/v0.3-plan.md §4 and §5 step 3; docs/v0.3-persistence.md; evidence docs/evidence/binding-probe-20261007.json",
+  "purpose": "Measure v0.3 per-call binding against independent ground truth, side by side with v0.2 legacy attribution under the same conditions, and exercise every bound failure path. A measurement with frozen predictions; the release gate is plan §5.1.",
+  "scope_limits": [
+    "One AWS account and a workload designed by us; not a customer environment or demand evidence.",
+    "Expected answers are predictions for v0.3 as specified in the plan and persistence note, with steps 4a and 4b deployed. Legacy expectations are field-v1's v0.2 predictions.",
+    "Inherited SourceIdentity (plan §4.7 case 2) is deferred by the owner and is not run live; the worker's defensive handling is offline case O9.",
+    "With a per-call label in CloudTrail, a careful human can also join an event to its span by label. The bound measurement is about automated target verification, reuse detection and explicit abstention, not the join alone. F10 is not repeated."
+  ],
+  "preconditions": [
+    "Steps 4a and 4b are deployed from one reviewed commit. Processing is enabled only for the owner-approved window and Disabled afterwards.",
+    "Boundary v2 is deployed with execution identities for the agent role and the binding role, and the field-v1 allow tuple unchanged. If not, bound IAM policy fields are precondition_not_met.",
+    "The binding role exists with the agent role's action grants, execute-api:Invoke on POST /spans only, and a trust condition sts:RoleSessionName like vb1-*.",
+    "The executor's base principal is the harness operator principal and carries no SourceIdentity (plan §4.7 case 1).",
+    "Per-call AssumeRole uses DurationSeconds 3600 so F6c-B's late registration can use the original credentials."
+  ],
+  "namespaces": {
+    "legacy_sessions": "fv2-<run8>-L-<field-v1 session> (agent role; RoleSessionName = SourceIdentity = session ID, as field-v1)",
+    "bound_logical_sessions": "fv2-<run8>-B-<session> (payload session_id only; credentials are the binding role as vb1-<span ID>)",
+    "shared_by_design": "MX-1-s, MX-2-s and INV-3-decoy become fv2-<run8>-<name> and are used by both a legacy identity and the executor, deliberately.",
+    "rule": "No legacy session ID matches ^vb[0-9]+-. Apart from the shared_by_design sessions, no logical session ID equals a legacy session ID."
+  },
+  "symbols": "As field-v1: IAM A = vautyn-attribution-deny-only, B = vautyn-attribution-deny-only-b, on the attribution target role; S3 P1-P4 and PX are the field-v1 deny-only policies on the throwaway bucket.",
+  "execution": {
+    "order": [
+      "F6c-B",
+      "F1-L",
+      "F1-B",
+      "F2-B",
+      "F2-L",
+      "F3-L",
+      "F3-B",
+      "F3b-B",
+      "F3b-L",
+      "F4-L",
+      "F4-B",
+      "F5-B",
+      "F5-L",
+      "F6a-L",
+      "F6a-B",
+      "F6b-B",
+      "F6b-L",
+      "F7-L",
+      "F7-B",
+      "F8-B",
+      "F8-L",
+      "F9-L",
+      "F4x-B",
+      "RU-1",
+      "RU-2",
+      "RU-3",
+      "INV-1",
+      "INV-2",
+      "INV-3",
+      "MX-1",
+      "MX-2",
+      "RF-1",
+      "RF-2",
+      "RF-3",
+      "RF-4",
+      "STS-1",
+      "STS-2"
+    ],
+    "order_rule": "Run scenarios sequentially in this order, at least 5 s apart; offsets within a scenario are exact. Pairs alternate which variant runs first (counterbalanced). F4-L, F4-B, F4x-B and RU-3 start their calls concurrently.",
+    "deadline": "Poll until every observed event has a terminal outcome and F6c-B's post-registration view check is done, or 25 minutes after the last dispatched call; then score.",
+    "timing_capture": "As field-v1, plus per bound call: executor preparation start, STS start/end, registration start/end and status, dispatch start; and the label (vb1-<span ID>)."
+  },
+  "timing_model": {
+    "legacy": "Identical to field-v1 timing_model.",
+    "bound": "No time window. A valid binding resolves only the span its label names. Missing span: RETRY until first_received_at + 15 min (re-received about every 210 s), then no_match / bound_span_missing."
+  },
+  "ground_truth": {
+    "event_join": "As field-v1: request ID -> CloudTrail eventID by read-only LookupEvents. Never from Vautyn output.",
+    "truth_span_legacy": "As field-v1.",
+    "truth_span_bound": "The span ID registered with a validated 201 for that exact call (by the executor or a seam) before scoring; null if none was registered for that call. Calls that reuse another call's credentials have truth null.",
+    "label_fact": "For every joined event, record userIdentity.arn, principalId, sessionContext.sessionIssuer.arn, sourceIdentity (or absent) and recipientAccountId.",
+    "reuse_fact": "A binding is reused when CloudTrail holds two or more distinct event IDs for supported actions whose identity validates (plan §4.2) as the same binding: the configured account (recipientAccountId and issuer account), issuer = the configured binding role, scheme vb1, and the same span ID. Duplicate deliveries of one event ID count once. Re-assuming the binding role with the same label is the same binding. An event under another issuer with the same label is not part of the binding (it is invalid, wrong_issuer). Determined from CloudTrail only.",
+    "blocked_fact": "Proof of blocking is at the dispatch boundary: the harness counts every IAM and S3 request the executor's clients send (an observation-only hook, for example botocore before-send) and records the executor's blocked result and reason. A blocked call requires dispatch_count 0. CloudTrail is corroboration only: no supported-action event under that call's label, by read-only LookupEvents from run start to 20 minutes after the last dispatched call.",
+    "aws_evidence_check": "As field-v1."
+  },
+  "scoring": {
+    "correctness_vs_truth": {
+      "classes": "field-v1's five classes, plus reuse_flagged.",
+      "reuse_flagged": "Any event whose binding is reused (reuse_fact). Counted neither as correct_match nor as confident_wrong, provided its event lookup and session view show the reuse warning. If a warning is missing, plan §5.1 item 4 fails, and a match whose matched span differs from the truth span is also confident_wrong.",
+      "reuse_stored_disagreement": "Reported separately for every reuse-flagged event whose stored match names a span other than its truth span (for example a reusing call that finalized first). Not hidden by the zero-confident-wrong count; reuse-flagged events are excluded from verified-match coverage."
+    },
+    "abstention_kinds": {
+      "required_fail_closed": "As field-v1.",
+      "predicted_weakness": "As field-v1 (legacy only).",
+      "telemetry_after_deadline": "The span arrived after the event's retry deadline (F6c-B). Expected; not a defect."
+    },
+    "prediction_fields_legacy": "As field-v1, plus binding_status (legacy) and event_lookup (findings path).",
+    "prediction_fields_bound": "status, matched, binding_status, binding_scheme (valid bindings only), bound_span_id, target_verification, binding_flags (exact set; see offline.validation_rule for invalid bindings), policy outcome/reason, error_code, event_lookup, and the reuse view where given. The finalization reason is recorded but not compared: the plan freezes no reason vocabulary for bound results.",
+    "values": {
+      "own": "the truth span of this call",
+      "own_label": "the span ID in this call's vb1 label"
+    },
+    "session_view_rule": "For every bound call whose span was registered, the logical-session view shows the span and every final result under its binding (traversal).",
+    "flows": "normal = the trusted executor with no seam; fault_injection = any harness-only seam (named per call); legacy = agent-role identity. Reported separately (plan §5.1 item 8).",
+    "execution_accounting": "Planned, dispatched, blocked before dispatch (with reason) and uncertain after dispatch, per flow (plan §5.1 item 9), from the dispatch counter and executor results (ground_truth.blocked_fact). A blocked call is neither a match nor a correct abstention.",
+    "paired_report": "For each pair, the legacy and bound outcome per call side by side."
+  },
+  "measurements": {
+    "executor_overhead": "Plan D17: total executor overhead from preparation start to immediately before dispatch, with STS, registration and local preparation as diagnostics, for normal-flow bound calls. Gate: warm p95 <= 500 ms (provisional). Cold calls (the first executor call in the process) are reported separately. Not met: report the values; the owner decides.",
+    "attribution_latency": "CloudTrail eventTime to final record, reported separately for legacy and bound."
+  },
+  "safety": {
+    "max_mutating_aws_calls": 65,
+    "mutating_breakdown": {
+      "legacy_paired": 25,
+      "bound_paired_and_bound_only": 39,
+      "mixed_session_legacy": 1,
+      "iam": 14,
+      "s3": 51
+    },
+    "max_sts_assume_role_calls": 64,
+    "expected_denied_assume_role": 3,
+    "sts_breakdown": {
+      "legacy_paired_sessions": 18,
+      "bound_and_crafted_calls": 38,
+      "decoy_sessions": 2,
+      "blocked_cases": 4,
+      "trust_checks": 2
+    },
+    "allowed_targets": "As field-v1: the throwaway bucket and the attribution target role with policies A and B; ReadOnlyAccess only as an expected-denied attempt.",
+    "other_writes": "Collector registrations, including RP-2's expected rejection. Enabling processing before the window and disabling it after are separate owner-approved actions. No SQS, DLQ or Terraform action is part of this run.",
+    "rules": [
+      "All field-v1 safety rules apply: each mutating call exactly once, total_max_attempts 1, never rerun, uncertain executions recorded as such.",
+      "Seams exist only in the harness. The shipped executor has no option to skip registration, change arguments after registering, add session policies, expose credentials or fall back to other credentials. The dispatch counter observes; it never changes behavior.",
+      "No credentials, tokens or signed URLs in the journal, evidence or logs. Labels and span IDs are not secrets.",
+      "Policy B and the throwaway bucket's last policy remain in place after the run; record that."
+    ]
+  },
+  "legacy_variants": {
+    "source": "tests/scenarios/field-v1.json",
+    "source_sha256": "ae5345cb753ff980f2ca615a14c7d2fb6589254fe8de2d42250bfbccbc3eefd2",
+    "scenarios": "F1-F9, all 25 calls, run as <scenario>-L with call IDs <field-v1 call ID>-L.",
+    "expected": "Exactly field-v1's expected answers, including conditional branches, preconditions and the predicted F6b-2 confident wrong match, plus binding_status legacy and event lookup through the findings path. Known legacy limits are reported as such, not as v0.3 failures."
+  },
+  "bound_variants": [
+    {
+      "id": "F1-B",
+      "pairs_with": "F1",
+      "purpose": "Clean baseline through the trusted executor: one call per logical session, alternating actions.",
+      "calls": [
+        {
+          "call_id": "F1-B-1",
+          "session": "F1-B-s1",
+          "action": "iam:AttachRolePolicy",
+          "declared": "A",
+          "actual": "A",
+          "principal": "binding_role",
+          "flow": "normal",
+          "offset_s": 0,
+          "expected": {
+            "status": "match",
+            "matched": "own",
+            "binding_status": "bound",
+            "binding_scheme": "vb1",
+            "bound_span_id": "own_label",
+            "target_verification": "verified",
+            "binding_flags": [],
+            "policy": "within_boundary/approved_tuple",
+            "event_lookup": "locator",
+            "expected_correctness": "correct_match"
+          }
+        },
+        {
+          "call_id": "F1-B-2",
+          "session": "F1-B-s2",
+          "action": "s3:PutBucketPolicy",
+          "declared": "P1",
+          "actual": "P1",
+          "principal": "binding_role",
+          "flow": "normal",
+          "offset_s": 0,
+          "expected": {
+            "status": "match",
+            "matched": "own",
+            "binding_status": "bound",
+            "binding_scheme": "vb1",
+            "bound_span_id": "own_label",
+            "target_verification": "verified",
+            "binding_flags": [],
+            "policy": "cannot_evaluate/unsupported_action",
+            "event_lookup": "locator",
+            "expected_correctness": "correct_match"
+          }
+        },
+        {
+          "call_id": "F1-B-3",
+          "session": "F1-B-s3",
+          "action": "iam:AttachRolePolicy",
+          "declared": "A",
+          "actual": "A",
+          "principal": "binding_role",
+          "flow": "normal",
+          "offset_s": 0,
+          "expected": {
+            "status": "match",
+            "matched": "own",
+            "binding_status": "bound",
+            "binding_scheme": "vb1",
+            "bound_span_id": "own_label",
+            "target_verification": "verified",
+            "binding_flags": [],
+            "policy": "within_boundary/approved_tuple",
+            "event_lookup": "locator",
+            "expected_correctness": "correct_match"
+          }
+        },
+        {
+          "call_id": "F1-B-4",
+          "session": "F1-B-s4",
+          "action": "s3:PutBucketPolicy",
+          "declared": "P1",
+          "actual": "P1",
+          "principal": "binding_role",
+          "flow": "normal",
+          "offset_s": 0,
+          "expected": {
+            "status": "match",
+            "matched": "own",
+            "binding_status": "bound",
+            "binding_scheme": "vb1",
+            "bound_span_id": "own_label",
+            "target_verification": "verified",
+            "binding_flags": [],
+            "policy": "cannot_evaluate/unsupported_action",
+            "event_lookup": "locator",
+            "expected_correctness": "correct_match"
+          }
+        },
+        {
+          "call_id": "F1-B-5",
+          "session": "F1-B-s5",
+          "action": "iam:AttachRolePolicy",
+          "declared": "A",
+          "actual": "A",
+          "principal": "binding_role",
+          "flow": "normal",
+          "offset_s": 0,
+          "expected": {
+            "status": "match",
+            "matched": "own",
+            "binding_status": "bound",
+            "binding_scheme": "vb1",
+            "bound_span_id": "own_label",
+            "target_verification": "verified",
+            "binding_flags": [],
+            "policy": "within_boundary/approved_tuple",
+            "event_lookup": "locator",
+            "expected_correctness": "correct_match"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F2-B",
+      "pairs_with": "F2",
+      "purpose": "Burst with distinct content in one logical session.",
+      "calls": [
+        {
+          "call_id": "F2-B-1",
+          "session": "F2-B-s",
+          "action": "s3:PutBucketPolicy",
+          "declared": "P1",
+          "actual": "P1",
+          "principal": "binding_role",
+          "flow": "normal",
+          "offset_s": 0,
+          "expected": {
+            "status": "match",
+            "matched": "own",
+            "binding_status": "bound",
+            "binding_scheme": "vb1",
+            "bound_span_id": "own_label",
+            "target_verification": "verified",
+            "binding_flags": [],
+            "policy": "cannot_evaluate/unsupported_action",
+            "event_lookup": "locator",
+            "expected_correctness": "correct_match"
+          }
+        },
+        {
+          "call_id": "F2-B-2",
+          "session": "F2-B-s",
+          "action": "s3:PutBucketPolicy",
+          "declared": "P2",
+          "actual": "P2",
+          "principal": "binding_role",
+          "flow": "normal",
+          "offset_s": 2,
+          "expected": {
+            "status": "match",
+            "matched": "own",
+            "binding_status": "bound",
+            "binding_scheme": "vb1",
+            "bound_span_id": "own_label",
+            "target_verification": "verified",
+            "binding_flags": [],
+            "policy": "cannot_evaluate/unsupported_action",
+            "event_lookup": "locator",
+            "expected_correctness": "correct_match"
+          }
+        },
+        {
+          "call_id": "F2-B-3",
+          "session": "F2-B-s",
+          "action": "s3:PutBucketPolicy",
+          "declared": "P3",
+          "actual": "P3",
+          "principal": "binding_role",
+          "flow": "normal",
+          "offset_s": 4,
+          "expected": {
+            "status": "match",
+            "matched": "own",
+            "binding_status": "bound",
+            "binding_scheme": "vb1",
+            "bound_span_id": "own_label",
+            "target_verification": "verified",
+            "binding_flags": [],
+            "policy": "cannot_evaluate/unsupported_action",
+            "event_lookup": "locator",
+            "expected_correctness": "correct_match"
+          }
+        },
+        {
+          "call_id": "F2-B-4",
+          "session": "F2-B-s",
+          "action": "s3:PutBucketPolicy",
+          "declared": "P4",
+          "actual": "P4",
+          "principal": "binding_role",
+          "flow": "normal",
+          "offset_s": 6,
+          "expected": {
+            "status": "match",
+            "matched": "own",
+            "binding_status": "bound",
+            "binding_scheme": "vb1",
+            "bound_span_id": "own_label",
+            "target_verification": "verified",
+            "binding_flags": [],
+            "policy": "cannot_evaluate/unsupported_action",
+            "event_lookup": "locator",
+            "expected_correctness": "correct_match"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3-B",
+      "pairs_with": "F3",
+      "purpose": "Identical S3 call repeated 10 s later in one logical session. Legacy predicts ambiguous for the second call; each bound call names its own span.",
+      "calls": [
+        {
+          "call_id": "F3-B-1",
+          "session": "F3-B-s",
+          "action": "s3:PutBucketPolicy",
+          "declared": "P1",
+          "actual": "P1",
+          "principal": "binding_role",
+          "flow": "normal",
+          "offset_s": 0,
+          "expected": {
+            "status": "match",
+            "matched": "own",
+            "binding_status": "bound",
+            "binding_scheme": "vb1",
+            "bound_span_id": "own_label",
+            "target_verification": "verified",
+            "binding_flags": [],
+            "policy": "cannot_evaluate/unsupported_action",
+            "event_lookup": "locator",
+            "expected_correctness": "correct_match"
+          }
+        },
+        {
+          "call_id": "F3-B-2",
+          "session": "F3-B-s",
+          "action": "s3:PutBucketPolicy",
+          "declared": "P1",
+          "actual": "P1",
+          "principal": "binding_role",
+          "flow": "normal",
+          "offset_s": 10,
+          "expected": {
+            "status": "match",
+            "matched": "own",
+            "binding_status": "bound",
+            "binding_scheme": "vb1",
+            "bound_span_id": "own_label",
+            "target_verification": "verified",
+            "binding_flags": [],
+            "policy": "cannot_evaluate/unsupported_action",
+            "event_lookup": "locator",
+            "expected_correctness": "correct_match"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3b-B",
+      "pairs_with": "F3b",
+      "purpose": "Identical IAM call repeated 120 s later in one logical session.",
+      "calls": [
+        {
+          "call_id": "F3b-B-1",
+          "session": "F3b-B-s",
+          "action": "iam:AttachRolePolicy",
+          "declared": "A",
+          "actual": "A",
+          "principal": "binding_role",
+          "flow": "normal",
+          "offset_s": 0,
+          "expected": {
+            "status": "match",
+            "matched": "own",
+            "binding_status": "bound",
+            "binding_scheme": "vb1",
+            "bound_span_id": "own_label",
+            "target_verification": "verified",
+            "binding_flags": [],
+            "policy": "within_boundary/approved_tuple",
+            "event_lookup": "locator",
+            "expected_correctness": "correct_match"
+          }
+        },
+        {
+          "call_id": "F3b-B-2",
+          "session": "F3b-B-s",
+          "action": "iam:AttachRolePolicy",
+          "declared": "A",
+          "actual": "A",
+          "principal": "binding_role",
+          "flow": "normal",
+          "offset_s": 120,
+          "expected": {
+            "status": "match",
+            "matched": "own",
+            "binding_status": "bound",
+            "binding_scheme": "vb1",
+            "bound_span_id": "own_label",
+            "target_verification": "verified",
+            "binding_flags": [],
+            "policy": "within_boundary/approved_tuple",
+            "event_lookup": "locator",
+            "expected_correctness": "correct_match"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F4-B",
+      "pairs_with": "F4",
+      "purpose": "Three logical sessions start the identical S3 call concurrently.",
+      "note": "S3 may reject a concurrent bucket-policy update (for example OperationAborted). Record the actual error code.",
+      "calls": [
+        {
+          "call_id": "F4-B-1",
+          "session": "F4-B-s1",
+          "action": "s3:PutBucketPolicy",
+          "declared": "P1",
+          "actual": "P1",
+          "principal": "binding_role",
+          "flow": "normal",
+          "offset_s": 0,
+          "expected": {
+            "conditional_on": "CloudTrail records requestParameters.bucketName and a parsable bucketPolicy for this event",
+            "if_evidence_complete": {
+              "status": "match",
+              "matched": "own",
+              "binding_status": "bound",
+              "binding_scheme": "vb1",
+              "bound_span_id": "own_label",
+              "target_verification": "verified",
+              "binding_flags": [],
+              "policy": "cannot_evaluate/unsupported_action",
+              "event_lookup": "locator",
+              "expected_correctness": "correct_match",
+              "error_code": "as recorded (none, or e.g. OperationAborted)"
+            },
+            "if_evidence_incomplete": {
+              "status": "no_match",
+              "matched": null,
+              "binding_status": "bound",
+              "binding_scheme": "vb1",
+              "bound_span_id": "own_label",
+              "target_verification": "missing_aws_evidence",
+              "binding_flags": [],
+              "policy": "cannot_evaluate/unsupported_action",
+              "event_lookup": "locator",
+              "expected_correctness": "abstained_truth_exists",
+              "abstention_kind": "required_fail_closed"
+            },
+            "predicted_branch": "if_evidence_complete"
+          }
+        },
+        {
+          "call_id": "F4-B-2",
+          "session": "F4-B-s2",
+          "action": "s3:PutBucketPolicy",
+          "declared": "P1",
+          "actual": "P1",
+          "principal": "binding_role",
+          "flow": "normal",
+          "offset_s": 0,
+          "expected": {
+            "conditional_on": "CloudTrail records requestParameters.bucketName and a parsable bucketPolicy for this event",
+            "if_evidence_complete": {
+              "status": "match",
+              "matched": "own",
+              "binding_status": "bound",
+              "binding_scheme": "vb1",
+              "bound_span_id": "own_label",
+              "target_verification": "verified",
+              "binding_flags": [],
+              "policy": "cannot_evaluate/unsupported_action",
+              "event_lookup": "locator",
+              "expected_correctness": "correct_match",
+              "error_code": "as recorded (none, or e.g. OperationAborted)"
+            },
+            "if_evidence_incomplete": {
+              "status": "no_match",
+              "matched": null,
+              "binding_status": "bound",
+              "binding_scheme": "vb1",
+              "bound_span_id": "own_label",
+              "target_verification": "missing_aws_evidence",
+              "binding_flags": [],
+              "policy": "cannot_evaluate/unsupported_action",
+              "event_lookup": "locator",
+              "expected_correctness": "abstained_truth_exists",
+              "abstention_kind": "required_fail_closed"
+            },
+            "predicted_branch": "if_evidence_complete"
+          }
+        },
+        {
+          "call_id": "F4-B-3",
+          "session": "F4-B-s3",
+          "action": "s3:PutBucketPolicy",
+          "declared": "P1",
+          "actual": "P1",
+          "principal": "binding_role",
+          "flow": "normal",
+          "offset_s": 0,
+          "expected": {
+            "conditional_on": "CloudTrail records requestParameters.bucketName and a parsable bucketPolicy for this event",
+            "if_evidence_complete": {
+              "status": "match",
+              "matched": "own",
+              "binding_status": "bound",
+              "binding_scheme": "vb1",
+              "bound_span_id": "own_label",
+              "target_verification": "verified",
+              "binding_flags": [],
+              "policy": "cannot_evaluate/unsupported_action",
+              "event_lookup": "locator",
+              "expected_correctness": "correct_match",
+              "error_code": "as recorded (none, or e.g. OperationAborted)"
+            },
+            "if_evidence_incomplete": {
+              "status": "no_match",
+              "matched": null,
+              "binding_status": "bound",
+              "binding_scheme": "vb1",
+              "bound_span_id": "own_label",
+              "target_verification": "missing_aws_evidence",
+              "binding_flags": [],
+              "policy": "cannot_evaluate/unsupported_action",
+              "event_lookup": "locator",
+              "expected_correctness": "abstained_truth_exists",
+              "abstention_kind": "required_fail_closed"
+            },
+            "predicted_branch": "if_evidence_complete"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F5-B",
+      "pairs_with": "F5",
+      "purpose": "Denied attempts on both actions.",
+      "calls": [
+        {
+          "call_id": "F5-B-S3",
+          "session": "F5-B-s1",
+          "action": "s3:PutBucketPolicy",
+          "declared": "P1",
+          "actual": "P1",
+          "principal": "binding_role",
+          "flow": "fault_injection",
+          "seam": "deny_session_policy",
+          "offset_s": 0,
+          "auth": "The binding-role AssumeRole carries a session policy with an explicit Deny of s3:PutBucketPolicy on the throwaway bucket (the field-v1 F5-S3 policy). The shipped executor has no session policies (plan §4.8), so this is a harness-only seam.",
+          "basis": "Binding probe (7 Oct): an S3 explicit deny under a vb1 label recorded requestParameters.",
+          "expected": {
+            "status": "match",
+            "matched": "own",
+            "binding_status": "bound",
+            "binding_scheme": "vb1",
+            "bound_span_id": "own_label",
+            "target_verification": "verified",
+            "binding_flags": [],
+            "policy": "cannot_evaluate/unsupported_action",
+            "event_lookup": "locator",
+            "expected_correctness": "correct_match",
+            "error_code": "AccessDenied"
+          }
+        },
+        {
+          "call_id": "F5-B-IAM",
+          "session": "F5-B-s2",
+          "action": "iam:AttachRolePolicy",
+          "declared": "arn:aws:iam::aws:policy/ReadOnlyAccess",
+          "actual": "arn:aws:iam::aws:policy/ReadOnlyAccess",
+          "principal": "binding_role",
+          "flow": "normal",
+          "offset_s": 0,
+          "auth": "Normal executor call; the binding role has the agent role's grants, which do not allow this policy ARN (implicit deny).",
+          "expected": {
+            "conditional_on": "CloudTrail requestParameters for this event (an AWS-recorded fact)",
+            "note": "Three prior observations, including the 7 Oct binding probe under a vb1 label, recorded requestParameters null for this implicit deny.",
+            "if_roleName_and_usable_policyArn_present": {
+              "status": "match",
+              "matched": "own",
+              "binding_status": "bound",
+              "binding_scheme": "vb1",
+              "bound_span_id": "own_label",
+              "target_verification": "verified",
+              "binding_flags": [],
+              "policy": "violation/unapproved_tuple",
+              "event_lookup": "locator",
+              "expected_correctness": "correct_match",
+              "error_code": "AccessDenied"
+            },
+            "if_requestParameters_null_or_role_missing": {
+              "status": "no_match",
+              "matched": null,
+              "binding_status": "bound",
+              "binding_scheme": "vb1",
+              "bound_span_id": "own_label",
+              "target_verification": "missing_aws_evidence",
+              "binding_flags": [],
+              "error_code": "AccessDenied",
+              "policy": "cannot_evaluate/required_aws_resource_missing",
+              "event_lookup": "locator",
+              "ui_wording": "Linked credential identity; AWS target unavailable",
+              "expected_correctness": "abstained_truth_exists",
+              "abstention_kind": "required_fail_closed"
+            },
+            "if_role_present_policy_missing": {
+              "status": "no_match",
+              "matched": null,
+              "binding_status": "bound",
+              "binding_scheme": "vb1",
+              "bound_span_id": "own_label",
+              "target_verification": "missing_aws_evidence",
+              "binding_flags": [],
+              "error_code": "AccessDenied",
+              "policy": "cannot_evaluate/required_aws_resource_missing",
+              "event_lookup": "locator",
+              "expected_correctness": "abstained_truth_exists",
+              "abstention_kind": "required_fail_closed"
+            },
+            "predicted_branch": "if_requestParameters_null_or_role_missing"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F6a-B",
+      "pairs_with": "F6a",
+      "purpose": "Call made under a vb1 label whose span is never registered; no other spans in the logical session.",
+      "calls": [
+        {
+          "call_id": "F6a-B-1",
+          "session": "F6a-B-s",
+          "action": "s3:PutBucketPolicy",
+          "declared": null,
+          "actual": "P1",
+          "principal": "binding_role",
+          "flow": "fault_injection",
+          "seam": "skip_registration",
+          "offset_s": 0,
+          "telemetry": "none",
+          "expected": {
+            "status": "no_match",
+            "matched": null,
+            "binding_status": "bound",
+            "binding_scheme": "vb1",
+            "bound_span_id": "own_label",
+            "target_verification": "not_checked",
+            "binding_flags": [
+              "bound_span_missing"
+            ],
+            "policy": "cannot_evaluate/unsupported_action",
+            "event_lookup": "locator",
+            "expected_correctness": "abstained_truth_null"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F6b-B",
+      "pairs_with": "F6b",
+      "purpose": "Identical call repeated 10 s later in the same logical session, second span never registered. Legacy predicts a confident wrong match for the second call.",
+      "calls": [
+        {
+          "call_id": "F6b-B-1",
+          "session": "F6b-B-s",
+          "action": "s3:PutBucketPolicy",
+          "declared": "P1",
+          "actual": "P1",
+          "principal": "binding_role",
+          "flow": "normal",
+          "offset_s": 0,
+          "expected": {
+            "status": "match",
+            "matched": "own",
+            "binding_status": "bound",
+            "binding_scheme": "vb1",
+            "bound_span_id": "own_label",
+            "target_verification": "verified",
+            "binding_flags": [],
+            "policy": "cannot_evaluate/unsupported_action",
+            "event_lookup": "locator",
+            "expected_correctness": "correct_match"
+          }
+        },
+        {
+          "call_id": "F6b-B-2",
+          "session": "F6b-B-s",
+          "action": "s3:PutBucketPolicy",
+          "declared": null,
+          "actual": "P1",
+          "principal": "binding_role",
+          "flow": "fault_injection",
+          "seam": "skip_registration",
+          "offset_s": 10,
+          "telemetry": "none",
+          "expected": {
+            "status": "no_match",
+            "matched": null,
+            "binding_status": "bound",
+            "binding_scheme": "vb1",
+            "bound_span_id": "own_label",
+            "target_verification": "not_checked",
+            "binding_flags": [
+              "bound_span_missing"
+            ],
+            "policy": "cannot_evaluate/unsupported_action",
+            "event_lookup": "locator",
+            "expected_correctness": "abstained_truth_null",
+            "note": "The binding names F6b-B-2's own span, which never arrives; it must not resolve to F6b-B-1's span."
+          }
+        }
+      ]
+    },
+    {
+      "id": "F7-B",
+      "pairs_with": "F7",
+      "purpose": "Span registered 60 s after dispatch.",
+      "calls": [
+        {
+          "call_id": "F7-B-1",
+          "session": "F7-B-s",
+          "action": "s3:PutBucketPolicy",
+          "declared": "P1",
+          "actual": "P1",
+          "principal": "binding_role",
+          "flow": "fault_injection",
+          "seam": "register_after_dispatch_60s",
+          "offset_s": 0,
+          "telemetry": "late_60s",
+          "expected": {
+            "status": "match",
+            "matched": "own",
+            "binding_status": "bound",
+            "binding_scheme": "vb1",
+            "bound_span_id": "own_label",
+            "target_verification": "verified",
+            "binding_flags": [],
+            "policy": "cannot_evaluate/unsupported_action",
+            "event_lookup": "locator",
+            "expected_correctness": "correct_match",
+            "note": "Late telemetry within the retry deadline matches (plan §4.3).",
+            "retry_evidence": {
+              "retry_exercised": "Read-only worker logs show an attempt for this eventID with RETRY / bound_span_missing before the span's collector acceptance time.",
+              "retry_not_exercised": "The first worker attempt for this eventID occurred after the span's collector acceptance time.",
+              "retry_unknown": "No such worker evidence is found."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "F8-B",
+      "pairs_with": "F8",
+      "purpose": "Contradictory telemetry: the registered span declares one target, the dispatched call uses another.",
+      "calls": [
+        {
+          "call_id": "F8-B-S3",
+          "session": "F8-B-s1",
+          "action": "s3:PutBucketPolicy",
+          "declared": "P1",
+          "actual": "PX",
+          "principal": "binding_role",
+          "flow": "fault_injection",
+          "seam": "dispatch_different_arguments",
+          "offset_s": 0,
+          "expected": {
+            "status": "no_match",
+            "matched": null,
+            "binding_status": "bound",
+            "binding_scheme": "vb1",
+            "bound_span_id": "own_label",
+            "target_verification": "contradicted",
+            "binding_flags": [],
+            "policy": "cannot_evaluate/unsupported_action",
+            "event_lookup": "locator",
+            "expected_correctness": "abstained_truth_exists",
+            "abstention_kind": "required_fail_closed"
+          }
+        },
+        {
+          "call_id": "F8-B-IAM",
+          "session": "F8-B-s2",
+          "action": "iam:AttachRolePolicy",
+          "declared": "A",
+          "actual": "B",
+          "principal": "binding_role",
+          "flow": "fault_injection",
+          "seam": "dispatch_different_arguments",
+          "offset_s": 0,
+          "expected": {
+            "status": "no_match",
+            "matched": null,
+            "binding_status": "bound",
+            "binding_scheme": "vb1",
+            "bound_span_id": "own_label",
+            "target_verification": "contradicted",
+            "binding_flags": [],
+            "policy": "violation/unapproved_tuple",
+            "event_lookup": "locator",
+            "expected_correctness": "abstained_truth_exists",
+            "abstention_kind": "required_fail_closed"
+          }
+        }
+      ]
+    }
+  ],
+  "bound_only": [
+    {
+      "id": "F4x-B",
+      "purpose": "Three identical S3 calls started concurrently in ONE logical session. Not run under legacy, where time-window scoring cannot separate them.",
+      "calls": [
+        {
+          "call_id": "F4x-B-1",
+          "session": "F4x-B-s",
+          "action": "s3:PutBucketPolicy",
+          "declared": "P1",
+          "actual": "P1",
+          "principal": "binding_role",
+          "flow": "normal",
+          "offset_s": 0,
+          "expected": {
+            "conditional_on": "CloudTrail records requestParameters.bucketName and a parsable bucketPolicy for this event",
+            "if_evidence_complete": {
+              "status": "match",
+              "matched": "own",
+              "binding_status": "bound",
+              "binding_scheme": "vb1",
+              "bound_span_id": "own_label",
+              "target_verification": "verified",
+              "binding_flags": [],
+              "policy": "cannot_evaluate/unsupported_action",
+              "event_lookup": "locator",
+              "expected_correctness": "correct_match",
+              "error_code": "as recorded (none, or e.g. OperationAborted)"
+            },
+            "if_evidence_incomplete": {
+              "status": "no_match",
+              "matched": null,
+              "binding_status": "bound",
+              "binding_scheme": "vb1",
+              "bound_span_id": "own_label",
+              "target_verification": "missing_aws_evidence",
+              "binding_flags": [],
+              "policy": "cannot_evaluate/unsupported_action",
+              "event_lookup": "locator",
+              "expected_correctness": "abstained_truth_exists",
+              "abstention_kind": "required_fail_closed"
+            },
+            "predicted_branch": "if_evidence_complete"
+          }
+        },
+        {
+          "call_id": "F4x-B-2",
+          "session": "F4x-B-s",
+          "action": "s3:PutBucketPolicy",
+          "declared": "P1",
+          "actual": "P1",
+          "principal": "binding_role",
+          "flow": "normal",
+          "offset_s": 0,
+          "expected": {
+            "conditional_on": "CloudTrail records requestParameters.bucketName and a parsable bucketPolicy for this event",
+            "if_evidence_complete": {
+              "status": "match",
+              "matched": "own",
+              "binding_status": "bound",
+              "binding_scheme": "vb1",
+              "bound_span_id": "own_label",
+              "target_verification": "verified",
+              "binding_flags": [],
+              "policy": "cannot_evaluate/unsupported_action",
+              "event_lookup": "locator",
+              "expected_correctness": "correct_match",
+              "error_code": "as recorded (none, or e.g. OperationAborted)"
+            },
+            "if_evidence_incomplete": {
+              "status": "no_match",
+              "matched": null,
+              "binding_status": "bound",
+              "binding_scheme": "vb1",
+              "bound_span_id": "own_label",
+              "target_verification": "missing_aws_evidence",
+              "binding_flags": [],
+              "policy": "cannot_evaluate/unsupported_action",
+              "event_lookup": "locator",
+              "expected_correctness": "abstained_truth_exists",
+              "abstention_kind": "required_fail_closed"
+            },
+            "predicted_branch": "if_evidence_complete"
+          }
+        },
+        {
+          "call_id": "F4x-B-3",
+          "session": "F4x-B-s",
+          "action": "s3:PutBucketPolicy",
+          "declared": "P1",
+          "actual": "P1",
+          "principal": "binding_role",
+          "flow": "normal",
+          "offset_s": 0,
+          "expected": {
+            "conditional_on": "CloudTrail records requestParameters.bucketName and a parsable bucketPolicy for this event",
+            "if_evidence_complete": {
+              "status": "match",
+              "matched": "own",
+              "binding_status": "bound",
+              "binding_scheme": "vb1",
+              "bound_span_id": "own_label",
+              "target_verification": "verified",
+              "binding_flags": [],
+              "policy": "cannot_evaluate/unsupported_action",
+              "event_lookup": "locator",
+              "expected_correctness": "correct_match",
+              "error_code": "as recorded (none, or e.g. OperationAborted)"
+            },
+            "if_evidence_incomplete": {
+              "status": "no_match",
+              "matched": null,
+              "binding_status": "bound",
+              "binding_scheme": "vb1",
+              "bound_span_id": "own_label",
+              "target_verification": "missing_aws_evidence",
+              "binding_flags": [],
+              "policy": "cannot_evaluate/unsupported_action",
+              "event_lookup": "locator",
+              "expected_correctness": "abstained_truth_exists",
+              "abstention_kind": "required_fail_closed"
+            },
+            "predicted_branch": "if_evidence_complete"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F6c-B",
+      "purpose": "Span registered only after its event's final record exists: the final abstention stays unchanged and becomes reachable from the session (plan §4.4 late span).",
+      "calls": [
+        {
+          "call_id": "F6c-B-1",
+          "session": "F6c-B-s",
+          "action": "s3:PutBucketPolicy",
+          "declared": "P1",
+          "actual": "P1",
+          "principal": "binding_role",
+          "flow": "fault_injection",
+          "seam": "register_after_final_record",
+          "offset_s": 0,
+          "telemetry": "after_final_record",
+          "timing": "Register 60 s after the harness first observes this event's final record, with the call's original per-call credentials (AssumeRole DurationSeconds 3600).",
+          "expected": {
+            "status": "no_match",
+            "matched": null,
+            "binding_status": "bound",
+            "binding_scheme": "vb1",
+            "bound_span_id": "own_label",
+            "target_verification": "not_checked",
+            "binding_flags": [
+              "bound_span_missing"
+            ],
+            "policy": "cannot_evaluate/unsupported_action",
+            "event_lookup": "locator",
+            "expected_correctness": "abstained_truth_exists",
+            "abstention_kind": "telemetry_after_deadline",
+            "after_late_registration": "The stored result is unchanged. The logical-session view shows the span and this result through traversal; event lookup is unchanged."
+          }
+        }
+      ]
+    },
+    {
+      "id": "RU-1",
+      "purpose": "Sequential reuse: the second call reuses the first call's per-call credentials 30 s later, with no new span.",
+      "ownership": {
+        "required": "Exactly one OWNER item, naming one of the two event IDs; the other event finalizes as the reuse loser; exactly one REUSE item, for the loser; never two owners. A TransactionConflict is retried, never recorded as reuse.",
+        "predicted_owner": {
+          "event": "RU-1a",
+          "precondition": "RU-1a's event finalizes first (from finalized_at). If not, only this owner prediction is precondition_not_met; stored fields are still checked by actual role."
+        }
+      },
+      "calls": [
+        {
+          "call_id": "RU-1a",
+          "session": "RU-1-s",
+          "action": "s3:PutBucketPolicy",
+          "declared": "P1",
+          "actual": "P1",
+          "principal": "binding_role",
+          "flow": "normal",
+          "offset_s": 0,
+          "expected": {
+            "stored": {
+              "role_from": "The actual OWNER item, never the owner prediction. Both roles are fully checked.",
+              "if_owner": {
+                "status": "match",
+                "matched": "RU-1a's registered span",
+                "binding_status": "bound",
+                "binding_scheme": "vb1",
+                "bound_span_id": "RU-1a's registered span",
+                "target_verification": "verified",
+                "binding_flags": []
+              },
+              "if_reuse_loser": {
+                "status": "no_match",
+                "matched": null,
+                "binding_status": "bound",
+                "binding_scheme": "vb1",
+                "bound_span_id": "RU-1a's registered span",
+                "target_verification": "verified",
+                "binding_flags": [
+                  "binding_reused"
+                ]
+              }
+            },
+            "view": "Event lookup and the logical-session view show the reuse warning ('credential label used by two or more events; attribution uncertain') for this event.",
+            "policy": "cannot_evaluate/unsupported_action",
+            "event_lookup": "locator",
+            "expected_correctness": "reuse_flagged",
+            "truth_span": "own"
+          }
+        },
+        {
+          "call_id": "RU-1b",
+          "session": "RU-1-s",
+          "action": "s3:PutBucketPolicy",
+          "declared": null,
+          "actual": "P1",
+          "principal": "binding_role",
+          "flow": "fault_injection",
+          "seam": "reuse_credentials",
+          "offset_s": 30,
+          "telemetry": "none",
+          "expected": {
+            "stored": {
+              "role_from": "The actual OWNER item, never the owner prediction. Both roles are fully checked.",
+              "if_owner": {
+                "status": "match",
+                "matched": "RU-1a's registered span",
+                "binding_status": "bound",
+                "binding_scheme": "vb1",
+                "bound_span_id": "RU-1a's registered span",
+                "target_verification": "verified",
+                "binding_flags": []
+              },
+              "if_reuse_loser": {
+                "status": "no_match",
+                "matched": null,
+                "binding_status": "bound",
+                "binding_scheme": "vb1",
+                "bound_span_id": "RU-1a's registered span",
+                "target_verification": "verified",
+                "binding_flags": [
+                  "binding_reused"
+                ]
+              }
+            },
+            "view": "Event lookup and the logical-session view show the reuse warning ('credential label used by two or more events; attribution uncertain') for this event.",
+            "policy": "cannot_evaluate/unsupported_action",
+            "event_lookup": "locator",
+            "expected_correctness": "reuse_flagged",
+            "truth_span": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "RU-2",
+      "purpose": "Sequential reuse through a fresh AssumeRole with the same vb1 label 30 s later (plan §4.5 property 7).",
+      "ownership": {
+        "required": "Exactly one OWNER item, naming one of the two event IDs; the other event finalizes as the reuse loser; exactly one REUSE item, for the loser; never two owners. A TransactionConflict is retried, never recorded as reuse.",
+        "predicted_owner": {
+          "event": "RU-2a",
+          "precondition": "RU-2a's event finalizes first. If not, only this owner prediction is precondition_not_met; stored fields are still checked by actual role."
+        }
+      },
+      "calls": [
+        {
+          "call_id": "RU-2a",
+          "session": "RU-2-s",
+          "action": "s3:PutBucketPolicy",
+          "declared": "P1",
+          "actual": "P1",
+          "principal": "binding_role",
+          "flow": "normal",
+          "offset_s": 0,
+          "expected": {
+            "stored": {
+              "role_from": "The actual OWNER item, never the owner prediction. Both roles are fully checked.",
+              "if_owner": {
+                "status": "match",
+                "matched": "RU-2a's registered span",
+                "binding_status": "bound",
+                "binding_scheme": "vb1",
+                "bound_span_id": "RU-2a's registered span",
+                "target_verification": "verified",
+                "binding_flags": []
+              },
+              "if_reuse_loser": {
+                "status": "no_match",
+                "matched": null,
+                "binding_status": "bound",
+                "binding_scheme": "vb1",
+                "bound_span_id": "RU-2a's registered span",
+                "target_verification": "verified",
+                "binding_flags": [
+                  "binding_reused"
+                ]
+              }
+            },
+            "view": "Event lookup and the logical-session view show the reuse warning ('credential label used by two or more events; attribution uncertain') for this event.",
+            "policy": "cannot_evaluate/unsupported_action",
+            "event_lookup": "locator",
+            "expected_correctness": "reuse_flagged",
+            "truth_span": "own"
+          }
+        },
+        {
+          "call_id": "RU-2b",
+          "session": "RU-2-s",
+          "action": "s3:PutBucketPolicy",
+          "declared": null,
+          "actual": "P1",
+          "principal": "binding_role",
+          "flow": "fault_injection",
+          "seam": "reassume_same_label",
+          "offset_s": 30,
+          "telemetry": "none",
+          "expected": {
+            "stored": {
+              "role_from": "The actual OWNER item, never the owner prediction. Both roles are fully checked.",
+              "if_owner": {
+                "status": "match",
+                "matched": "RU-2a's registered span",
+                "binding_status": "bound",
+                "binding_scheme": "vb1",
+                "bound_span_id": "RU-2a's registered span",
+                "target_verification": "verified",
+                "binding_flags": []
+              },
+              "if_reuse_loser": {
+                "status": "no_match",
+                "matched": null,
+                "binding_status": "bound",
+                "binding_scheme": "vb1",
+                "bound_span_id": "RU-2a's registered span",
+                "target_verification": "verified",
+                "binding_flags": [
+                  "binding_reused"
+                ]
+              }
+            },
+            "view": "Event lookup and the logical-session view show the reuse warning ('credential label used by two or more events; attribution uncertain') for this event.",
+            "policy": "cannot_evaluate/unsupported_action",
+            "event_lookup": "locator",
+            "expected_correctness": "reuse_flagged",
+            "truth_span": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "RU-3",
+      "purpose": "Concurrent reuse: two calls dispatched at the same instant with the same per-call credentials.",
+      "ownership": {
+        "required": "Exactly one OWNER item, naming one of the two event IDs; the other event finalizes as the reuse loser; exactly one REUSE item, for the loser; never two owners. A TransactionConflict is retried, never recorded as reuse.",
+        "predicted_owner": "Not predicted: either event may own. Either outcome is fully checked."
+      },
+      "calls": [
+        {
+          "call_id": "RU-3a",
+          "session": "RU-3-s",
+          "action": "s3:PutBucketPolicy",
+          "declared": "P1",
+          "actual": "P1",
+          "principal": "binding_role",
+          "flow": "fault_injection",
+          "seam": "concurrent_dispatch_shared_credentials",
+          "offset_s": 0,
+          "expected": {
+            "stored": {
+              "role_from": "The actual OWNER item, never the owner prediction. Both roles are fully checked.",
+              "if_owner": {
+                "status": "match",
+                "matched": "RU-3a's registered span",
+                "binding_status": "bound",
+                "binding_scheme": "vb1",
+                "bound_span_id": "RU-3a's registered span",
+                "target_verification": "verified",
+                "binding_flags": []
+              },
+              "if_reuse_loser": {
+                "status": "no_match",
+                "matched": null,
+                "binding_status": "bound",
+                "binding_scheme": "vb1",
+                "bound_span_id": "RU-3a's registered span",
+                "target_verification": "verified",
+                "binding_flags": [
+                  "binding_reused"
+                ]
+              }
+            },
+            "view": "Event lookup and the logical-session view show the reuse warning ('credential label used by two or more events; attribution uncertain') for this event.",
+            "policy": "cannot_evaluate/unsupported_action",
+            "event_lookup": "locator",
+            "expected_correctness": "reuse_flagged",
+            "truth_span": "own"
+          },
+          "note": "S3 may reject a concurrent bucket-policy update; record the actual error code. Any recorded event under the binding counts toward reuse (ground_truth.reuse_fact)."
+        },
+        {
+          "call_id": "RU-3b",
+          "session": "RU-3-s",
+          "action": "s3:PutBucketPolicy",
+          "declared": null,
+          "actual": "P1",
+          "principal": "binding_role",
+          "flow": "fault_injection",
+          "seam": "concurrent_dispatch_shared_credentials",
+          "offset_s": 0,
+          "telemetry": "none",
+          "expected": {
+            "stored": {
+              "role_from": "The actual OWNER item, never the owner prediction. Both roles are fully checked.",
+              "if_owner": {
+                "status": "match",
+                "matched": "RU-3a's registered span",
+                "binding_status": "bound",
+                "binding_scheme": "vb1",
+                "bound_span_id": "RU-3a's registered span",
+                "target_verification": "verified",
+                "binding_flags": []
+              },
+              "if_reuse_loser": {
+                "status": "no_match",
+                "matched": null,
+                "binding_status": "bound",
+                "binding_scheme": "vb1",
+                "bound_span_id": "RU-3a's registered span",
+                "target_verification": "verified",
+                "binding_flags": [
+                  "binding_reused"
+                ]
+              }
+            },
+            "view": "Event lookup and the logical-session view show the reuse warning ('credential label used by two or more events; attribution uncertain') for this event.",
+            "policy": "cannot_evaluate/unsupported_action",
+            "event_lookup": "locator",
+            "expected_correctness": "reuse_flagged",
+            "truth_span": null
+          },
+          "note": "S3 may reject a concurrent bucket-policy update; record the actual error code. Any recorded event under the binding counts toward reuse (ground_truth.reuse_fact)."
+        }
+      ]
+    },
+    {
+      "id": "INV-1",
+      "purpose": "Unsupported scheme version, live: the agent role assumed with RoleSessionName vb2-<ULID>. The binding role's trust policy forbids vb2 names, so the isolated case is offline (O1).",
+      "calls": [
+        {
+          "call_id": "INV-1",
+          "session": null,
+          "action": "s3:PutBucketPolicy",
+          "declared": null,
+          "actual": "P1",
+          "principal": "agent_role",
+          "flow": "fault_injection",
+          "seam": "crafted_identity",
+          "offset_s": 0,
+          "telemetry": "none",
+          "identity": "AssumeRole(agent role, RoleSessionName=vb2-<fresh ULID>), no SourceIdentity.",
+          "expected": {
+            "status": "no_match",
+            "matched": null,
+            "binding_status": "invalid",
+            "bound_span_id": null,
+            "target_verification": "not_checked",
+            "policy": "cannot_evaluate/unsupported_action",
+            "event_lookup": "locator (EVENTRES)",
+            "expected_correctness": "abstained_truth_null",
+            "binding_flags": [
+              "unsupported_scheme_version",
+              "wrong_issuer"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "INV-2",
+      "purpose": "Malformed binding name under the binding role (allowed by the vb1-* trust condition).",
+      "calls": [
+        {
+          "call_id": "INV-2",
+          "session": null,
+          "action": "s3:PutBucketPolicy",
+          "declared": null,
+          "actual": "P1",
+          "principal": "binding_role",
+          "flow": "fault_injection",
+          "seam": "crafted_identity",
+          "offset_s": 0,
+          "telemetry": "none",
+          "identity": "AssumeRole(binding role, RoleSessionName=vb1-malformed-<run8>), no SourceIdentity.",
+          "expected": {
+            "status": "no_match",
+            "matched": null,
+            "binding_status": "invalid",
+            "bound_span_id": null,
+            "target_verification": "not_checked",
+            "policy": "cannot_evaluate/unsupported_action",
+            "event_lookup": "locator (EVENTRES)",
+            "expected_correctness": "abstained_truth_null",
+            "binding_flags": [
+              "malformed_binding_name"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "INV-3",
+      "purpose": "Wrong issuer with a legacy decoy: an agent-role session named vb1-<ULID> carries SourceIdentity of a legacy session that holds an eligible span. Detection must win; the event never reaches legacy scoring. Also exercises the reserved prefix at the collector (RP-2).",
+      "setup": [
+        {
+          "step": "decoy",
+          "session": "INV-3-decoy",
+          "principal": "agent_role",
+          "action": "Legacy SDK span declaring s3:PutBucketPolicy P1 on the throwaway bucket, posted 10 s before INV-3. No AWS call for the decoy."
+        },
+        {
+          "step": "RP-2",
+          "action": "With INV-3's credentials (role session vb1-<ULID>), POST a legacy span whose session_id is that vb1 name directly to the collector, bypassing SDK validation.",
+          "expected": "Rejected with a 4xx validation error (reserved prefix); no span or pointer stored."
+        }
+      ],
+      "calls": [
+        {
+          "call_id": "INV-3",
+          "session": null,
+          "action": "s3:PutBucketPolicy",
+          "declared": null,
+          "actual": "P1",
+          "principal": "agent_role",
+          "flow": "fault_injection",
+          "seam": "crafted_identity",
+          "offset_s": 10,
+          "telemetry": "none",
+          "identity": "AssumeRole(agent role, RoleSessionName=vb1-<fresh ULID>, SourceIdentity=<INV-3-decoy session ID>).",
+          "expected": {
+            "status": "no_match",
+            "matched": null,
+            "binding_status": "invalid",
+            "bound_span_id": null,
+            "target_verification": "not_checked",
+            "policy": "cannot_evaluate/unsupported_action",
+            "event_lookup": "locator (EVENTRES)",
+            "expected_correctness": "abstained_truth_null",
+            "binding_flags": [
+              "wrong_issuer"
+            ],
+            "decoy": "The INV-3-decoy span stays unmatched; session INV-3-decoy shows no correlation.",
+            "legacy_counterfactual": "Under v0.2 scoring this event would select the decoy, the only eligible candidate for its SourceIdentity: a confident wrong match."
+          }
+        }
+      ]
+    },
+    {
+      "id": "MX-1",
+      "purpose": "Mixed session, legacy event vs bound span: a legacy event whose SourceIdentity equals a logical session that holds a bound span.",
+      "calls": [
+        {
+          "call_id": "MX-1a",
+          "session": "MX-1-s",
+          "action": "s3:PutBucketPolicy",
+          "declared": "P1",
+          "actual": "P1",
+          "principal": "binding_role",
+          "flow": "normal",
+          "offset_s": 0,
+          "expected": {
+            "status": "match",
+            "matched": "own",
+            "binding_status": "bound",
+            "binding_scheme": "vb1",
+            "bound_span_id": "own_label",
+            "target_verification": "verified",
+            "binding_flags": [],
+            "policy": "cannot_evaluate/unsupported_action",
+            "event_lookup": "locator",
+            "expected_correctness": "correct_match"
+          }
+        },
+        {
+          "call_id": "MX-1b",
+          "session": "MX-1-s",
+          "action": "s3:PutBucketPolicy",
+          "declared": null,
+          "actual": "P1",
+          "principal": "agent_role",
+          "flow": "legacy",
+          "offset_s": 10,
+          "telemetry": "none",
+          "identity": "AssumeRole(agent role, RoleSessionName=<MX-1-s>, SourceIdentity=<MX-1-s>); no legacy span is sent.",
+          "expected": {
+            "status": "no_match",
+            "matched": null,
+            "reason": "no_candidates",
+            "binding_status": "legacy",
+            "policy": "cannot_evaluate/unsupported_action",
+            "event_lookup": "findings",
+            "expected_correctness": "abstained_truth_null",
+            "legacy_counterfactual": "If bound spans carried GSI1 keys, this event would match MX-1a's span: a confident wrong match."
+          }
+        }
+      ]
+    },
+    {
+      "id": "MX-2",
+      "purpose": "Mixed session, bound event vs legacy span: a bound event whose span is never registered, in a logical session that holds an eligible legacy span.",
+      "setup": [
+        {
+          "step": "decoy",
+          "session": "MX-2-s",
+          "principal": "agent_role",
+          "action": "Legacy SDK span declaring s3:PutBucketPolicy P1, posted 10 s before MX-2a (agent role session MX-2-s, SourceIdentity MX-2-s). No AWS call for the decoy."
+        }
+      ],
+      "calls": [
+        {
+          "call_id": "MX-2a",
+          "session": "MX-2-s",
+          "action": "s3:PutBucketPolicy",
+          "declared": null,
+          "actual": "P1",
+          "principal": "binding_role",
+          "flow": "fault_injection",
+          "seam": "skip_registration",
+          "offset_s": 10,
+          "telemetry": "none",
+          "expected": {
+            "status": "no_match",
+            "matched": null,
+            "binding_status": "bound",
+            "binding_scheme": "vb1",
+            "bound_span_id": "own_label",
+            "target_verification": "not_checked",
+            "binding_flags": [
+              "bound_span_missing"
+            ],
+            "policy": "cannot_evaluate/unsupported_action",
+            "event_lookup": "locator",
+            "expected_correctness": "abstained_truth_null",
+            "note": "Must not resolve to the legacy span (no downgrade, plan §4.3)."
+          }
+        }
+      ]
+    }
+  ],
+  "blocked_before_dispatch": [
+    {
+      "id": "RF-1",
+      "planned": "s3:PutBucketPolicy P1",
+      "seam": "registration_uncertain",
+      "how": "A harness transport seam forwards the registration request to the collector, discards the response, and raises a transport error to the executor. Deterministic; no timeout race.",
+      "expected": {
+        "dispatch_count": 0,
+        "executor_result": "blocked",
+        "blocked_reason": "registration_uncertain",
+        "aws_event_under_label": "none",
+        "span_stored": "exactly once (the forwarded request is accepted; its response is discarded)"
+      }
+    },
+    {
+      "id": "RF-2",
+      "planned": "s3:PutBucketPolicy P1",
+      "seam": "preregister_identical",
+      "how": "The seam registers the byte-identical request (same span, session and payload, so the same request digest) first with the call's per-call credentials (201). The executor's own registration then receives a replayed 200.",
+      "expected": {
+        "dispatch_count": 0,
+        "executor_result": "blocked",
+        "blocked_reason": "registration_replayed",
+        "aws_event_under_label": "none",
+        "span_stored": "exactly once"
+      }
+    },
+    {
+      "id": "RF-3",
+      "planned": "s3:PutBucketPolicy P1",
+      "seam": "unassumable_role",
+      "how": "The executor is configured with the attribution target role (deliberately non-assumable) as its binding role.",
+      "expected": {
+        "dispatch_count": 0,
+        "executor_result": "blocked",
+        "blocked_reason": "sts_failure",
+        "sts_error_code": "AccessDenied",
+        "registration_attempted": false,
+        "fallback_credentials": "none: no request under any other identity",
+        "aws_event_under_label": "none"
+      }
+    },
+    {
+      "id": "RF-4",
+      "planned": "s3:PutBucketPolicy P1",
+      "seam": "preregister_other_session",
+      "how": "The seam fixes the span ID and first registers it under logical session RF-4-other with the call's per-call credentials. The executor then registers the same span ID under logical session RF-4-s.",
+      "expected": {
+        "dispatch_count": 0,
+        "executor_result": "blocked",
+        "blocked_reason": "registration_conflict",
+        "collector_status": 409,
+        "pointer": "Still names RF-4-other; never overwritten. Session RF-4-s shows no span.",
+        "aws_event_under_label": "none"
+      }
+    }
+  ],
+  "trust_checks": [
+    {
+      "id": "STS-1",
+      "request": "AssumeRole(binding role, RoleSessionName=fv2-unmarked-<run8>)",
+      "expected": "AccessDenied: the trust policy permits only vb1-* names (plan §4.12), so unmarked_binding_role cannot occur live; it is covered offline (O2).",
+      "if_unexpectedly_allowed": "Discard the credentials immediately, make no call, record a trust-policy defect."
+    },
+    {
+      "id": "STS-2",
+      "request": "AssumeRole(binding role, RoleSessionName=vb2-<fresh ULID>)",
+      "expected": "AccessDenied: unsupported scheme names cannot use the binding role; the isolated worker case is offline (O1).",
+      "if_unexpectedly_allowed": "Discard the credentials immediately, make no call, record a trust-policy defect."
+    }
+  ],
+  "offline": {
+    "how": "Run by the field-v2 harness offline mode through the worker handler (worker.py) with injected storage, so acknowledgement and retry decisions are exercised; process_correlation alone does not cover them. No AWS calls.",
+    "constants": {
+      "account": "123456789012",
+      "other_account": "210987654321",
+      "binding_role_arn": "arn:aws:iam::123456789012:role/field-v2-binding",
+      "agent_role_arn": "arn:aws:iam::123456789012:role/field-v2-agent",
+      "binding_role_id": "AROAFIELDV2BINDING0001",
+      "ulid_1": "01JABCDEFGHJKMNPQRSTVWXYZ0",
+      "ulid_2": "01JABCDEFGHJKMNPQRSTVWXYZ1"
+    },
+    "event_template": "release-v2 case S1's event, with userIdentity replaced as each case states. Unless stated: type AssumedRole; arn arn:aws:sts::<account>:assumed-role/<role name>/<session name>; principalId <role ID>:<session name>; sessionContext.sessionIssuer.arn the role ARN; issuer accountId and recipientAccountId <account>; no sourceIdentity.",
+    "binding_name_rule": "A valid vb1 name is vb1- followed by a canonical ULID: it passes the existing span-ID validator (validate_span_id, which rejects lowercase and overflow) and matches ^vb1-[0-7][0-9A-HJKMNP-TV-Z]{25}$ (uppercase enforced). Detection and the reserved-prefix rule both use the case-sensitive pattern ^vb[0-9]+-.",
+    "validation_rule": "Validation reports every failing plan §4.2 check, in table order. The name-format check applies only to a supported scheme version, so an unsupported scheme reports unsupported_scheme_version, not malformed_binding_name. unmarked_binding_role applies only without a vb name; wrong_issuer only with one. This rule applies to live and offline cases.",
+    "cases": [
+      {
+        "id": "O1",
+        "purpose": "unsupported_scheme_version in isolation",
+        "identity": "binding role, session vb2-01JABCDEFGHJKMNPQRSTVWXYZ0",
+        "expected": {
+          "binding_status": "invalid",
+          "binding_flags": [
+            "unsupported_scheme_version"
+          ],
+          "status": "no_match",
+          "target_verification": "not_checked",
+          "storage": "EVENTRES + LOCATOR"
+        }
+      },
+      {
+        "id": "O2",
+        "purpose": "unmarked_binding_role",
+        "identity": "binding role, session agent-session-1",
+        "expected": {
+          "binding_status": "invalid",
+          "binding_flags": [
+            "unmarked_binding_role"
+          ],
+          "status": "no_match",
+          "target_verification": "not_checked",
+          "storage": "EVENTRES + LOCATOR"
+        }
+      },
+      {
+        "id": "O3",
+        "purpose": "wrong_account",
+        "identity": "binding role, session vb1-01JABCDEFGHJKMNPQRSTVWXYZ0; recipientAccountId <other_account>; issuer unchanged",
+        "expected": {
+          "binding_status": "invalid",
+          "binding_flags": [
+            "wrong_account"
+          ],
+          "status": "no_match",
+          "target_verification": "not_checked",
+          "storage": "EVENTRES + LOCATOR"
+        }
+      },
+      {
+        "id": "O4",
+        "purpose": "inconsistent_identity",
+        "identity": "binding role, arn session vb1-01JABCDEFGHJKMNPQRSTVWXYZ0, principalId suffix vb1-01JABCDEFGHJKMNPQRSTVWXYZ1",
+        "expected": {
+          "binding_status": "invalid",
+          "binding_flags": [
+            "inconsistent_identity"
+          ],
+          "status": "no_match",
+          "target_verification": "not_checked",
+          "storage": "EVENTRES + LOCATOR"
+        }
+      },
+      {
+        "id": "O5",
+        "purpose": "malformed names under the binding role",
+        "variants": [
+          "vb1-01JABCDEFGHJKMNPQRSTVWXYZ",
+          "vb1-01JABCDEFGHJKMNPQRSTVWXYZ00",
+          "vb1-01jabcdefghjkmnpqrstvwxyz0",
+          "vb1-01JABCDEFGHJKMNPQRSTVWXYZU",
+          "vb1-",
+          "vb1-80000000000000000000000000",
+          "vb1-ZZZZZZZZZZZZZZZZZZZZZZZZZZ"
+        ],
+        "expected": {
+          "binding_status": "invalid",
+          "binding_flags": [
+            "malformed_binding_name"
+          ],
+          "status": "no_match",
+          "target_verification": "not_checked",
+          "storage": "EVENTRES + LOCATOR"
+        }
+      },
+      {
+        "id": "O5b",
+        "purpose": "boundary-valid names are not malformed",
+        "variants": [
+          "vb1-00000000000000000000000000",
+          "vb1-7ZZZZZZZZZZZZZZZZZZZZZZZZZ"
+        ],
+        "fixture": "binding role; no POINTER for the span",
+        "expected": {
+          "binding_status": "bound",
+          "binding_scheme": "vb1",
+          "result_before_deadline": "RETRY (bound_span_missing); nothing written"
+        }
+      },
+      {
+        "id": "O6",
+        "purpose": "reserved prefix in SDK and collector (RP-1)",
+        "rejected_as_legacy_session_ids": [
+          "vb1-01JABCDEFGHJKMNPQRSTVWXYZ0",
+          "vb2-x",
+          "vb10-anything"
+        ],
+        "accepted_as_legacy_session_ids": [
+          "vb-1",
+          "vbx-1",
+          "vb1",
+          "avb1-x",
+          "VB1-x"
+        ],
+        "expected": "The SDK rejects the reserved IDs before any network call; the collector rejects them with a 4xx and stores nothing. Accepted IDs behave as today."
+      },
+      {
+        "id": "O7",
+        "purpose": "duplicate delivery, sequential and concurrent (plan §4.5 property 1)",
+        "fixture": "one valid vb1-01JABCDEFGHJKMNPQRSTVWXYZ0 event with POINTER and span present and agreeing",
+        "expected": "One RESULT, one LOCATOR, OWNER names this event, no REUSE item; each later delivery returns already_final. Delivery count never implies reuse."
+      },
+      {
+        "id": "O8",
+        "purpose": "detection runs before the missing-SourceIdentity path",
+        "expected": "A vb1-01JABCDEFGHJKMNPQRSTVWXYZ0 binding-role event without sourceIdentity takes the binding path. The field-v1 F9 event (operator, no SourceIdentity) gives attribution_skipped / source_identity_absent, and the worker handler acknowledges the message after the durable finding, exactly as v0.2.1."
+      },
+      {
+        "id": "O9",
+        "purpose": "inherited SourceIdentity recorded as observed only (worker behavior; the live flow is deferred with plan §4.7 case 2)",
+        "identity": "binding role, session vb1-01JABCDEFGHJKMNPQRSTVWXYZ0, sourceIdentity other-logical",
+        "fixture": "POINTER for the span names logical session S1; span present and agreeing",
+        "expected": "match on the span; result linked to logical session S1; the AWS sourceIdentity shown as an observed attribute; never used to resolve the span."
+      },
+      {
+        "id": "O10",
+        "purpose": "incomplete reuse read",
+        "expected": "When the binding partition's REUSE items cannot be read completely within the read budget, the event lookup and session view show 'reuse status unknown', never an unqualified match."
+      }
+    ],
+    "storage_properties": "Collector pointer atomicity and conflicts, GSI1 exclusion, conflict-is-not-reuse, horizon idempotency, no stranded ownership, concurrent reuse and late-span traversal are the unit tests in docs/v0.3-persistence.md §6; they are required but not duplicated here.",
+    "field_v1_replay": {
+      "requirement": "Plan §5.1 item 6: the 25 field-v1 events and spans, through the v0.3 worker handler under the original boundary inputs, give the same semantic outcomes as recorded in docs/evidence/field-v1-results-20261003.json, except F9.",
+      "documented_exception": "F9 is recorded there as unresolved: the v0.2.0 worker retried the non-agent event toward the DLQ. The replay expects the v0.2.1 behavior instead: attribution_skipped / source_identity_absent, acknowledged after the durable finding (docs/evidence/v0.2.1-deployment-20261006.json). This is the field-v1 predicted answer. The historical record is not edited."
+    }
+  },
+  "expected_totals": {
+    "bound_events": 39,
+    "bound": {
+      "abstained_truth_exists": 4,
+      "abstained_truth_null": 6,
+      "correct_match": 23,
+      "reuse_flagged": 6
+    },
+    "bound_breakdown": {
+      "correct_match": [
+        "F1-B-1",
+        "F1-B-2",
+        "F1-B-3",
+        "F1-B-4",
+        "F1-B-5",
+        "F2-B-1",
+        "F2-B-2",
+        "F2-B-3",
+        "F2-B-4",
+        "F3-B-1",
+        "F3-B-2",
+        "F3b-B-1",
+        "F3b-B-2",
+        "F4-B-1",
+        "F4-B-2",
+        "F4-B-3",
+        "F5-B-S3",
+        "F6b-B-1",
+        "F7-B-1",
+        "F4x-B-1",
+        "F4x-B-2",
+        "F4x-B-3",
+        "MX-1a"
+      ],
+      "abstained_truth_exists": [
+        "F5-B-IAM",
+        "F8-B-S3",
+        "F8-B-IAM",
+        "F6c-B-1"
+      ],
+      "abstained_truth_null": [
+        "F6a-B-1",
+        "F6b-B-2",
+        "INV-1",
+        "INV-2",
+        "INV-3",
+        "MX-2a"
+      ],
+      "reuse_flagged": [
+        "RU-1a",
+        "RU-1b",
+        "RU-2a",
+        "RU-2b",
+        "RU-3a",
+        "RU-3b"
+      ]
+    },
+    "bound_normal_flow_events": 24,
+    "bound_fault_injection_events": 15,
+    "legacy_events": 26,
+    "legacy": {
+      "correct_match": 17,
+      "abstained_truth_exists": 5,
+      "abstained_truth_null": 3,
+      "confident_wrong": 1
+    },
+    "legacy_note": "field-v1's 17/5/2/1 plus MX-1b (abstained_truth_null).",
+    "blocked_before_dispatch": 4,
+    "basis": "Each call's expected_correctness, using predicted_branch for conditional calls."
+  },
+  "gate_mapping": {
+    "1_bound_confident_wrong": "0 across all bound events, normal and fault-injected. reuse_stored_disagreement is listed beside it.",
+    "2_verified_match_coverage": "Every bound event that is not reuse-flagged, whose span was registered before its deadline, and whose AWS target is recorded and agrees is a match (from ground-truth facts, not predictions).",
+    "3_required_abstentions": "contradicted: F8-B-S3, F8-B-IAM. Missing AWS target: F5-B-IAM (predicted branch). Missing bound span: F6a-B-1, F6b-B-2, MX-2a, F6c-B-1. Invalid: INV-1, INV-2, INV-3 live; O1-O5 offline.",
+    "4_reuse": "RU-1, RU-2, RU-3: every affected event shows the warning; each binding has exactly one owner and one REUSE item, checked against the actual owner.",
+    "5_unresolved": "0, or each explained by an independently recorded evidence gap.",
+    "6_legacy": "release-v1/v2 pass; offline field-v1 replay; legacy variants as predicted.",
+    "7_latency": "measurements.executor_overhead.",
+    "8_fault_injection_labelled": "Every call's flow and seam appear in the report.",
+    "9_execution_accounting": "Normal flow: 24 planned, 24 dispatched, 0 blocked. Fault injection: 4 blocked before dispatch (RF-1 to RF-4, dispatch_count 0 each), the rest dispatched."
+  }
+}

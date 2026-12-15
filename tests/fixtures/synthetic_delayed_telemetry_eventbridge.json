@@ -1,0 +1,56 @@
+{
+  "vautyn_acceptance": {
+    "kind": "synthetic-event/live-collector",
+    "label": "SYNTHETIC delayed-telemetry EventBridge envelope. Not a real CloudTrail event. Do not treat as IAM attribution evidence. Do not reuse the finalized positive-attribution or denied-escalation identities."
+  },
+  "version": "0",
+  "id": "b4d1ee88-f72a-585d-904f-85498223d9d4",
+  "detail-type": "AWS API Call via CloudTrail",
+  "source": "aws.iam",
+  "account": "623242866475",
+  "time": "2026-09-11T06:10:00Z",
+  "region": "us-east-1",
+  "resources": [],
+  "detail": {
+    "eventVersion": "1.11",
+    "userIdentity": {
+      "type": "AssumedRole",
+      "principalId": "AROASYNTHETICDELAYED:vsyntheticdelayedtelemetry00000001",
+      "arn": "arn:aws:sts::623242866475:assumed-role/vautyn-agent-role-tf/vsyntheticdelayedtelemetry00000001",
+      "accountId": "623242866475",
+      "accessKeyId": "ASIASYNTHETICDELAY01",
+      "sessionContext": {
+        "sessionIssuer": {
+          "type": "Role",
+          "principalId": "AROASYNTHETICDELAYED",
+          "arn": "arn:aws:iam::623242866475:role/vautyn-agent-role-tf",
+          "accountId": "623242866475",
+          "userName": "vautyn-agent-role-tf"
+        },
+        "attributes": {
+          "creationDate": "2026-09-11T06:09:50Z",
+          "mfaAuthenticated": "false"
+        },
+        "sourceIdentity": "vsyntheticdelayedtelemetry00000001"
+      }
+    },
+    "eventTime": "2026-09-11T06:10:00Z",
+    "eventSource": "iam.amazonaws.com",
+    "eventName": "AttachRolePolicy",
+    "awsRegion": "us-east-1",
+    "sourceIPAddress": "192.0.2.53",
+    "userAgent": "VautynSyntheticDelayedTelemetry/1.0",
+    "requestParameters": {
+      "roleName": "vautyn-attribution-target-tf",
+      "policyArn": "arn:aws:iam::623242866475:policy/vautyn-attribution-deny-only"
+    },
+    "responseElements": null,
+    "requestID": "78978951-8bc3-536e-ba79-a9e4b17da5d4",
+    "eventID": "a281e2b3-af09-56ac-bab0-41eaf6913f1a",
+    "readOnly": false,
+    "eventType": "AwsApiCall",
+    "managementEvent": true,
+    "recipientAccountId": "623242866475",
+    "eventCategory": "Management"
+  }
+}

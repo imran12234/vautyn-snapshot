@@ -1,0 +1,62 @@
+{
+  "queue_messages_received_purged_or_redriven": false,
+  "refresh_only": {
+    "changed_outputs": [],
+    "observed_drift": [],
+    "plan_sha256": "2de70cb05e94c2828ad88d616c2787db43a0731ef026bbd163d3bce93f03215a",
+    "resource_actions": []
+  },
+  "shutdown": {
+    "plan_sha256": "3ec561b605b5d8a6dac9cc30b0e3971e0d701987232aabb17328ca98b98fa4fb",
+    "resource_changes": [
+      {
+        "actions": [
+          "delete"
+        ],
+        "address": "aws_cloudwatch_event_target.iam_attach_role_policy_correlation[0]"
+      },
+      {
+        "actions": [
+          "update"
+        ],
+        "address": "aws_lambda_event_source_mapping.correlation"
+      }
+    ]
+  },
+  "status": {
+    "dlq": {
+      "approximate_current_backlog": 1,
+      "arn": "arn:aws:sqs:us-east-1:623242866475:vautyn-correlation-dlq",
+      "name": "vautyn-correlation-dlq"
+    },
+    "dlq_gross_new_arrivals": null,
+    "dlq_observed_net_growth": {
+      "baseline_at": "2026-10-03T15:50:00-05:00",
+      "baseline_backlog": 1.0,
+      "latest_at": "2026-10-03T16:03:00-05:00",
+      "latest_backlog": 1.0,
+      "net_change": 0.0
+    },
+    "eventbridge_queue_target_present": false,
+    "mapping_states": [
+      "Disabled"
+    ],
+    "metric_note": "Approximate gauges; net growth is not gross arrivals. Automatic DLQ transfers are excluded from NumberOfMessagesSent. Null means unknown or missing data.",
+    "metric_window": {
+      "end": "2026-10-03T21:04:17.326325+00:00",
+      "period_seconds": 60,
+      "start": "2026-10-03T20:49:17.326325+00:00"
+    },
+    "policy_mode": "required",
+    "processing": "Disabled",
+    "queue": {
+      "approximate_current_backlog": 0,
+      "arn": "arn:aws:sqs:us-east-1:623242866475:vautyn-correlation",
+      "name": "vautyn-correlation"
+    },
+    "queue_age": {
+      "observed_at": "2026-10-03T16:03:00-05:00",
+      "seconds": 0.0
+    }
+  }
+}

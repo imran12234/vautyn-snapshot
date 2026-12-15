@@ -1,0 +1,6 @@
+bucket              = "vautyn-tfstate-623242866475-us-east-1"
+key                 = "vautyn/operator/terraform.tfstate"
+region              = "us-east-1"
+encrypt             = true
+use_lockfile        = true
+allowed_account_ids = ["623242866475"]

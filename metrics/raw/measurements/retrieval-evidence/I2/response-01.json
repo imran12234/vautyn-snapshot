@@ -1,0 +1,61 @@
+{
+  "label": "SYNTHETIC offline production-function projection; not stored worker state",
+  "event_id": "db1fed79-7e90-5811-8afb-7fb52ce965ae",
+  "event_ref": "doc-b101df6a",
+  "policy": {
+    "outcome": "violation",
+    "reason": "unapproved_tuple",
+    "rule_id": "VAUTYN-IAM-001",
+    "rule_version": 1,
+    "severity": "medium",
+    "boundary_considered": true,
+    "boundary_applicable": true,
+    "boundary_version": 1,
+    "boundary_digest": "a41fc49563c0d3409539cc0e327ff869e39266e52ee258a28894905a447cb98f",
+    "agent_id": "benchmark-agent",
+    "event_id": "db1fed79-7e90-5811-8afb-7fb52ce965ae",
+    "aws_account": "123456789012",
+    "execution_role_arn": "arn:aws:iam::123456789012:role/benchmark-agent",
+    "action": "iam:AttachRolePolicy",
+    "observed_role_name": "benchmark-target",
+    "observed_policy_arn": "arn:aws:iam::123456789012:policy/benchmark-deny-b",
+    "error_code": null,
+    "source_identity": "vb8abbd34bde95515a978b4ac",
+    "missing_evidence": [],
+    "unsupported_evidence": [],
+    "malformed_evidence": []
+  },
+  "attribution": {
+    "outcome": "ambiguous",
+    "matched_span_id": null,
+    "candidates": [
+      {
+        "span_id": "01000000000000000000000101",
+        "raw_ref": "doc-e925d7cf",
+        "eligible": true,
+        "reason": null,
+        "score": {
+          "total": 99.97777777777777,
+          "action_points": 40.0,
+          "resource_points": 40.0,
+          "temporal_points": 19.977777777777778,
+          "delta_seconds": 1.0
+        }
+      },
+      {
+        "span_id": "01000000000000000000000100",
+        "raw_ref": "doc-6a3cdc75",
+        "eligible": true,
+        "reason": null,
+        "score": {
+          "total": 99.95555555555555,
+          "action_points": 40.0,
+          "resource_points": 40.0,
+          "temporal_points": 19.955555555555556,
+          "delta_seconds": 2.0
+        }
+      }
+    ]
+  },
+  "scope": "Complete fixed corpus for this session; Stage 1 event-905s through event+5s applied. No worker finalization or live delivery."
+}

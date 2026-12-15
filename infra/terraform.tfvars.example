@@ -1,0 +1,16 @@
+# Non-secret complete example. All live processing and acceptance targets stay off.
+# Preserve the deployed stack's values when preparing an owner-reviewed change.
+region                           = "us-east-1"
+project                          = "vautyn"
+evidence_retention_days          = 1
+correlation_pipeline_enabled     = false
+correlation_mapping_only_enabled = false
+correlation_concurrency_mode     = "reserved"
+correlation_policy_processing    = "disabled"
+correlation_boundary_path        = ""
+collector_ingress_enabled        = false
+attribution_acceptance_enabled   = false
+attribution_case_b_enabled       = false
+attribution_case_e_enabled       = false
+investigator_hosting_enabled     = false
+s3_acceptance_enabled            = false

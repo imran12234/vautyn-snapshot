@@ -1,0 +1,41 @@
+{
+  "id": "doc-403caae9",
+  "kind": "event",
+  "session": "v042fef07ee0951159b6952e2",
+  "time": "2026-01-10T12:07:00.000000Z",
+  "body": {
+    "version": "0",
+    "source": "aws.iam",
+    "detail-type": "AWS API Call via CloudTrail",
+    "account": "123456789012",
+    "region": "us-east-1",
+    "time": "2026-01-10T12:07:00.000000Z",
+    "detail": {
+      "eventID": "3e684dd3-5090-52ef-9b86-212a01714056",
+      "requestID": "84803bfe-47a0-5a10-b7be-2020c2c1e436",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "AttachRolePolicy",
+      "eventTime": "2026-01-10T12:07:00.000000Z",
+      "awsRegion": "us-east-1",
+      "recipientAccountId": "123456789012",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "accountId": "123456789012",
+        "arn": "arn:aws:sts::123456789012:assumed-role/benchmark-agent/v042fef07ee0951159b6952e2",
+        "sessionContext": {
+          "sourceIdentity": "v042fef07ee0951159b6952e2",
+          "sessionIssuer": {
+            "type": "Role",
+            "arn": "arn:aws:iam::123456789012:role/benchmark-agent",
+            "accountId": "123456789012"
+          }
+        }
+      },
+      "requestParameters": {
+        "roleName": "benchmark-target",
+        "policyArn": "arn:aws:iam::123456789012:policy/benchmark-deny-b"
+      },
+      "responseElements": null
+    }
+  }
+}
